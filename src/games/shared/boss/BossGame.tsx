@@ -1,0 +1,164 @@
+import { useEffect, useState } from 'react'
+import { ArrowLeft, Clock, Swords } from 'lucide-react'
+import type { BossExam, PackEntry } from '../../../domain/schemas'
+import type { SubjectConfig } from '../../../subjects/types'
+import { contentRepository, progressStore } from '../../../services'
+import { BossArena } from './BossArena'
+import { parts, restore, start, type Run } from './run'
+import './boss.css'
+
+type Props = { subject: SubjectConfig; examId?: string }
+
+export default function BossGame({ subject, examId }: Props) {
+  const [list, setList] = useState<PackEntry[]>()
+  const [failed, setFailed] = useState(false)
+  const [resume, setResume] = useState<string>()
+  useEffect(() => {
+    if (examId) return
+    setResume(undefined)
+    contentRepository
+      .getManifest(subject.id)
+      .then((m) => setList(m.bossExams))
+      .catch(() => setFailed(true))
+  }, [subject, examId])
+  return (
+    <div className="boss stack">
+      {examId ? (
+        <Exam key={examId} subject={subject} id={examId} open resume={resume === examId} />
+      ) : (
+        <>
+          <h1>Đánh Boss Theo Phase</h1>
+          {failed ? (
+            <p role="alert">Không thể tải danh sách đề.</p>
+          ) : !list ? (
+            'Đang tải đề…'
+          ) : !list.length ? (
+            'Chưa có đề.'
+          ) : (
+            list.map((entry) => (
+              <Exam
+                key={'list-' + entry.id}
+                subject={subject}
+                id={entry.id}
+                onResume={() => setResume(entry.id)}
+              />
+            ))
+          )}
+        </>
+      )}
+    </div>
+  )
+}
+
+function Exam({
+  subject,
+  id,
+  open,
+  resume,
+  onResume,
+}: Props & {
+  id: string
+  open?: boolean
+  resume?: boolean
+  onResume?: () => void
+}) {
+  const [exam, setExam] = useState<BossExam>()
+  const [saved, setSaved] = useState<Run>()
+  const [run, setRun] = useState<Run>()
+  const [error, setError] = useState(false)
+  const path = '#/' + subject.id + '/boss'
+  useEffect(() => {
+    let active = true
+    Promise.all([
+      contentRepository.getBossExam(subject.id, id),
+      progressStore.getBossCheckpoint(subject.id, id),
+    ])
+      .then(([pack, data]) => {
+        if (!active) return
+        const checkpoint = restore(pack, data)
+        setExam(pack)
+        setSaved(checkpoint)
+        if (resume) setRun(checkpoint)
+      })
+      .catch(() => active && setError(true))
+    return () => {
+      active = false
+    }
+  }, [subject, id, resume])
+
+  if (exam && run)
+    return (
+      <BossArena
+        subject={subject}
+        exam={exam}
+        initial={run}
+        choose={() => {
+          setSaved(undefined)
+          setRun(undefined)
+        }}
+      />
+    )
+  return (
+    <>
+      {open && (
+        <a href={path}>
+          <ArrowLeft />
+          Danh sách đề
+        </a>
+      )}
+      {error ? (
+        <p role="alert">Không thể tải đề {id}.</p>
+      ) : !exam ? (
+        'Đang tải đề…'
+      ) : (
+        <section className="panel stack">
+          <h2>{exam.title}</h2>
+          <p>{exam.subtitle}</p>
+          <div className="line font-lab-mono">
+            <Clock size={18} />
+            {exam.durationMinutes} phút · {exam.bosses.length} Boss · {exam.questions.length} câu
+          </div>
+          {saved && (
+            <a
+              className="resume"
+              href={path + '/' + id}
+              onClick={() => (open ? setRun(saved) : onResume?.())}
+            >
+              Tiếp tục trận đang dở · {Object.keys(saved.answers).length}/{saved.queues.flat().length} câu
+            </a>
+          )}
+          {!open ? (
+            <a className="primary" href={path + '/' + id}>
+              Chọn chế độ
+            </a>
+          ) : (
+            <>
+              <button className="primary" onClick={() => setRun(start(exam, {}))}>
+                <Swords />
+                Chinh phục nguyên đề
+              </button>
+              <h3>Đánh lẻ từng Boss</h3>
+              {exam.bosses.map((b) => (
+                <button key={b.id} onClick={() => setRun(start(exam, { boss: b.id }))}>
+                  {b.name}
+                </button>
+              ))}
+              <h3>Đánh lẻ theo Phần</h3>
+              <div className="line">
+                {parts.map((p, i) => (
+                  <button
+                    key={p}
+                    disabled={!exam.questions.some((q) => q.part === i + 1)}
+                    onClick={() => setRun(start(exam, { part: i + 1 }))}
+                  >
+                    Phần {p} · {['TN 4 lựa chọn', 'Đúng/Sai 4 ý', 'Trả lời ngắn'][i]}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      )}
+    </>
+  )
+}
