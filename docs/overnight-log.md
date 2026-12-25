@@ -11,7 +11,7 @@
 - [x] M2: Bắc Ninh HSG 12 research, Full 44-question 20pt exam & expanded packs (dual-verified) — **COMPLETE** (585 KaTeX/mhchem exprs + Python math audit = 0 errors)
 - [x] M3: Unified UI/UX upgrade (`docs/design-rules.md`) — **COMPLETE** (Shell, HomeHub & all 7 game stylesheets elevated; zero violet/emoji/uppercase)
 - [x] M4: `biochemx.me` DNS check & Live Chromium QA (`/tmp/biochemx-qa`) — **COMPLETE** (`biochemx.me` DNS live -> `public/CNAME` added; 0 JS/404/overflow issues across 1440/390/320 Light & Dark)
-- [ ] M5: Bounded improvement loop (Round 2/6 complete — Cycle 1 Rounds A & B done)
+- [ ] M5: Bounded improvement loop (Round 3/6 complete — Cycle 1 A→B→C complete)
 
 ---
 
@@ -55,11 +55,15 @@
   - `electrochem/chem12-cells.json` (+4 cases -> **12 total Electrochem cases**: Mg–Cu `2.696 V`, Fe–Ag `1.239 V`, AgNO₃ inert graphite, CuCl₂ active Cu anode).
   - `equilibrium/chem12-lechatelier.json` (+2 systems / 24 turns -> **5 systems / 60 total Le Chatelier turns**: Contact Process `SO₂+O₂⇌SO₃` & `N₂O₄⇌2NO₂` color shift).
   - Updated `ElectrochemGame.test.tsx`, `EquilibriumGame.test.tsx`, and `MemoryGame.test.tsx` to cover 100% of expanded datasets (all 50/50 tests green).
-- *(this commit)* **Round 2 (Cycle 1 · Round B — UX, Keyboard Shortcuts & Retry Recovery):**
+- `d77d26e` **Round 2 (Cycle 1 · Round B — UX, Keyboard Shortcuts & Retry Recovery):**
   - Added `1–9` reagent keyboard shortcuts + responsive desktop-only `Phím 1..3` hints and `Escape` exit in `DominoGame.tsx` (+2 unit tests -> **52/52 tests green**), plus `Escape` lobby return in `MemoryGame.tsx`, `DetectiveLab.tsx`, and `ImpostorGame.tsx`.
   - Added consistent `44px` `"Thử lại"` retry buttons inside load-error `[role="alert"]` states across all 7 games.
   - Polished `index.html` (`BioChemX` title, full 7-game Vietnamese description, Light/Dark `theme-color`).
   - Re-ran Playwright Chromium QA across all routes (`1440px` & `390px`) + live Domino keyboard navigation (`0` errors, `0` 404s, `0px` overflow); cleaned `/tmp/biochemx-qa`.
+- *(this commit)* **Round 3 (Cycle 1 · Round C — Audit, Edge-Case Tests & DNS Re-Check):**
+  - Re-checked `dig @8.8.8.8 +short A biochemx.me` (all 4 official GitHub Pages IPs healthy, `public/CNAME` & `dist/CNAME` verified).
+  - Added `src/domain/scoring/__tests__/examAudit.test.ts` (+4 integration tests -> **56/56 tests green**) auditing both shipped Bắc Ninh Boss exams end-to-end (`isFull20Scale === true`, `20.0/20.0`, Vietnamese comma decimals, tolerance bounds, spaced `statement_list`, stepped Part II curve `[0.1, 0.25, 0.5, 1.0]`).
+  - Re-ran full Python + KaTeX/mhchem audit across 100% of `public/data/chem/` (**686 expressions, 0 errors**, 100% schema/math checks passed).
 
 ## Chemistry Audit & `human-review-flags`
 Flags for quick teacher scan in the morning:
