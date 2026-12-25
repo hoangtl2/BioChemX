@@ -9,6 +9,10 @@
     {
       "id": "bac-ninh-2026-mock-44",
       "title": "Đề thi thử HSG Hóa học 12 tỉnh Bắc Ninh 2026"
+    },
+    {
+      "id": "bac-ninh-2026-mock-02",
+      "title": "Đề thi thử HSG Hóa học 12 tỉnh Bắc Ninh — Đề số 2"
     }
   ],
   "detectivePacks": [
@@ -35,9 +39,32 @@
     {
       "id": "chem12-chains",
       "title": "Sáu chuỗi chuyển hóa Hóa 12"
+    },
+    {
+      "id": "chem12-hsg-chains",
+      "title": "Bốn chuỗi chuyển hóa HSG Hóa 12"
     }
   ],
-  "memoryPacks": [{ "id": "chem12-cards", "title": "Thẻ ghi nhớ Hóa học 12" }],
-  "electrochemPacks": [{"id":"chem12-cells","title":"Pin điện và điện phân"}],
-  "equilibriumPacks": [{ "id": "chem12-lechatelier", "title": "Chuyển dịch cân bằng hóa học" }]
+  "memoryPacks": [
+    {
+      "id": "chem12-cards",
+      "title": "Thẻ ghi nhớ Hóa học 12"
+    },
+    {
+      "id": "chem12-organic-cards",
+      "title": "Thẻ hữu cơ và polymer Hóa 12"
+    }
+  ],
+  "electrochemPacks": [
+    {
+      "id": "chem12-cells",
+      "title": "Pin điện và điện phân"
+    }
+  ],
+  "equilibriumPacks": [
+    {
+      "id": "chem12-lechatelier",
+      "title": "Chuyển dịch cân bằng hóa học"
+    }
+  ]
 }

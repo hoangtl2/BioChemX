@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import manifest from '../../../../public/data/chem/manifest.json'
 import pack from '../../../../public/data/chem/memory/chem12-cards.json'
+import organicPack from '../../../../public/data/chem/memory/chem12-organic-cards.json'
 import type { MemoryPack, SubjectManifest } from '../../../domain/schemas'
 import { contentRepository, progressStore } from '../../../services'
 import { chem } from '../../../subjects/chem'
@@ -15,7 +16,8 @@ afterEach(() => {
 
 async function start(large = false) {
   vi.spyOn(contentRepository, 'getManifest').mockResolvedValue(manifest as SubjectManifest)
-  vi.spyOn(contentRepository, 'getMemoryPack').mockResolvedValue(pack as MemoryPack)
+  vi.spyOn(contentRepository, 'getMemoryPack').mockImplementation(async (_sub, id) =>
+    (id === organicPack.id ? organicPack : pack) as MemoryPack)
   render(<MemoryGame subject={chem}/>)
   const deck = await screen.findByText(pack.decks[0].title)
   if (large) fireEvent.click(screen.getByText(/4 × 4/))
@@ -25,9 +27,10 @@ async function start(large = false) {
   return screen.getAllByRole('button', { name: /^Thẻ / })
 }
 
-it('ships three complete decks with distinct answers', () => {
+it('ships five complete decks across both packs with distinct answers', () => {
   expect(pack.decks).toHaveLength(3)
-  for (const deck of pack.decks) {
+  expect(organicPack.decks).toHaveLength(2)
+  for (const deck of [...pack.decks, ...organicPack.decks]) {
     expect(deck.pairs).toHaveLength(8)
     for (const side of ['left', 'right'] as const)
       expect(new Set(deck.pairs.map(pair => pair[side].text)).size).toBe(8)

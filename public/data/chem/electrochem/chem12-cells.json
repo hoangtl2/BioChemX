@@ -311,6 +311,133 @@
         "correctIndex": 1
       },
       "explanation": "Ag⁺ nhận electron trước Cu²⁺, sau đó mới đến nước theo mô hình phổ thông. NO₃⁻ không phóng điện. Ở anode, 2H₂O → O₂ + 4H⁺ + 4e⁻ làm pH giảm."
+    },
+    {
+      "id": "mg-cu",
+      "title": "Pin Mg – Cu",
+      "prompt": "Lắp pin tự phát ở điều kiện chuẩn. Xác định chiều electron, chiều chuyển dịch ion và tính E°pin theo bảng đã cho.",
+      "mode": "galvani",
+      "couples": [
+        {
+          "id": "cu",
+          "metal": "Cu",
+          "couple": "Cu²⁺/Cu",
+          "e0": 0.34
+        },
+        {
+          "id": "mg",
+          "metal": "Mg",
+          "couple": "Mg²⁺/Mg",
+          "e0": -2.356
+        }
+      ],
+      "saltBridge": {
+        "cation": "K⁺",
+        "anion": "NO₃⁻"
+      },
+      "targetAnodeId": "mg",
+      "targetCathodeId": "cu",
+      "targetElectronDir": "left_to_right",
+      "targetVoltage": 2.696,
+      "explanation": "Mg nhường electron cho Cu²⁺ qua mạch ngoài. Theo bảng của trò chơi, E°pin = 0,340 − (−2,356) = 2,696 V. Nếu dùng bảng ghi −2,37 V cho Mg²⁺/Mg, kết quả là 2,71 V. NO₃⁻ đi về phía Mg, K⁺ đi về phía Cu."
+    },
+    {
+      "id": "fe-ag",
+      "title": "Pin Fe – Ag",
+      "prompt": "Lắp pin tự phát ở điều kiện chuẩn. Xác định chiều electron, chiều chuyển dịch ion và tính E°pin theo bảng đã cho.",
+      "mode": "galvani",
+      "couples": [
+        {
+          "id": "ag",
+          "metal": "Ag",
+          "couple": "Ag⁺/Ag",
+          "e0": 0.799
+        },
+        {
+          "id": "fe",
+          "metal": "Fe",
+          "couple": "Fe²⁺/Fe",
+          "e0": -0.44
+        }
+      ],
+      "saltBridge": {
+        "cation": "K⁺",
+        "anion": "NO₃⁻"
+      },
+      "targetAnodeId": "fe",
+      "targetCathodeId": "ag",
+      "targetElectronDir": "left_to_right",
+      "targetVoltage": 1.239,
+      "explanation": "Fe → Fe²⁺ + 2e⁻ ở anode. Hai ion Ag⁺ nhận hai electron ở cathode. Không nhân đôi thế điện cực. E°pin = 0,799 − (−0,440) = 1,239 V ≈ 1,24 V. NO₃⁻ đi về phía Fe, K⁺ đi về phía Ag."
+    },
+    {
+      "id": "silver-nitrate",
+      "title": "Điện phân silver nitrate",
+      "mode": "electrolysis",
+      "electrolyte": "AgNO₃ (aq)",
+      "electrodeType": "inert",
+      "prompt": "Dùng hai điện cực graphite trơ. Xếp thứ tự phóng điện theo mô hình phổ thông, bỏ qua ion không phóng điện.",
+      "cathodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Ag+}"
+      ],
+      "cathodeOrder": [
+        "\\ce{Ag+}",
+        "\\ce{H2O}"
+      ],
+      "anodeCandidates": [
+        "\\ce{NO3-}",
+        "\\ce{H2O}"
+      ],
+      "anodeOrder": [
+        "\\ce{H2O}"
+      ],
+      "productQuestion": {
+        "prompt": "Khi silver đang bám ở cathode, pH dung dịch thay đổi thế nào?",
+        "options": [
+          "Tăng",
+          "Giảm",
+          "Không đổi"
+        ],
+        "correctIndex": 1
+      },
+      "explanation": "Ở cathode, Ag⁺ + e⁻ → Ag xảy ra trước quá trình khử nước. Ở anode, NO₃⁻ không phóng điện. Phản ứng 2H₂O → O₂ + 4H⁺ + 4e⁻ làm pH giảm."
+    },
+    {
+      "id": "copper-chloride",
+      "title": "Copper(II) chloride với anode tan",
+      "mode": "electrolysis",
+      "electrolyte": "CuCl₂ (aq)",
+      "electrodeType": "active_cu",
+      "prompt": "Dùng anode bằng copper. Xếp thứ tự ưu tiên phóng điện, kể cả khi anode tan hết và còn dây dẫn trơ tiếp xúc với dung dịch.",
+      "cathodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Cu^2+}"
+      ],
+      "cathodeOrder": [
+        "\\ce{Cu^2+}",
+        "\\ce{H2O}"
+      ],
+      "anodeCandidates": [
+        "\\ce{Cl-}",
+        "\\ce{H2O}",
+        "\\ce{Cu (anode tan)}"
+      ],
+      "anodeOrder": [
+        "\\ce{Cu (anode tan)}",
+        "\\ce{Cl-}",
+        "\\ce{H2O}"
+      ],
+      "productQuestion": {
+        "prompt": "Khi anode copper còn tan, nồng độ Cu²⁺ thay đổi thế nào nếu thể tích không đổi và hiệu suất dòng điện là 100%?",
+        "options": [
+          "Giảm",
+          "Tăng",
+          "Không đổi"
+        ],
+        "correctIndex": 2
+      },
+      "explanation": "Ở anode, Cu → Cu²⁺ + 2e⁻ xảy ra trước khi Cl⁻ hoặc nước bị oxi hóa. Ở cathode, Cu²⁺ + 2e⁻ → Cu. Số mol Cu²⁺ tạo ra bằng số mol bị khử nên nồng độ không đổi."
     }
   ]
 }

@@ -9,16 +9,22 @@ import './electrochem.css'
 export default function ElectrochemGame() {
   const [pack, setPack] = useState<ElectrochemPack>()
   const [failed, fail] = useState(false)
+  const [attempt, retry] = useState(0)
   useEffect(() => {
+    fail(false)
+    let active = true
     contentRepository.getManifest('chem').then(m => {
       const entry = m.electrochemPacks?.[0]
       if (!entry) throw new Error('Thiếu gói')
       return contentRepository.getElectrochemPack('chem', entry.id)
-    }).then(setPack).catch(() => fail(true))
-  }, [])
+    }).then(data => { if (active) setPack(data) }).catch(() => { if (active) fail(true) })
+    return () => { active = false }
+  }, [attempt])
   return <section className="ec">
     <h1>Kỹ Sư Pin Điện &amp; Điện Phân</h1>
-    {failed ? <p role="alert">Không thể tải bài điện hóa.</p> : pack ? <Lab pack={pack}/> : 'Đang tải…'}
+    {failed ? <div role="alert">Không thể tải bài điện hóa.{' '}
+      <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
+    </div> : pack ? <Lab pack={pack}/> : 'Đang tải…'}
   </section>
 }
 

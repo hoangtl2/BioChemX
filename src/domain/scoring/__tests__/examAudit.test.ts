@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'vitest'
+import mock44 from '../../../../public/data/chem/boss-exams/bac-ninh-2026-mock-44.json'
+import mock02 from '../../../../public/data/chem/boss-exams/bac-ninh-2026-mock-02.json'
+import real0304 from '../../../../public/data/chem/boss-exams/bac-ninh-2025-0304.json'
+import type { BossExam, BossQuestion, ShortAnswerQuestion } from '../../schemas'
+import { gradeBossQuestion, summarizeBossRun, type BossAnswer } from '../bossScoring'
+
+function perfectAnswers(exam: BossExam): Record<string, BossAnswer> {
+  const answers: Record<string, BossAnswer> = {}
+  for (const q of exam.questions) {
+    if (q.type === 'mcq') answers[q.id] = q.correctIndex
+    else if (q.type === 'true_false') {
+      answers[q.id] = Object.fromEntries(q.statements.map((s) => [s.label, s.isTrue])) as Record<
+        'a' | 'b' | 'c' | 'd',
+        boolean
+      >
+    } else answers[q.id] = q.acceptedAnswers[0]
+  }
+  return answers
+}
+
+describe('shipped Bac Ninh Boss exams end-to-end audit', () => {
+  const fullExam = mock44 as BossExam
+  const fullExam2 = mock02 as BossExam
+  const officialSample = real0304 as BossExam
+
+  it('scores both 44-question mock exams as full 20-point provincial exams', () => {
+    for (const exam of [fullExam, fullExam2]) {
+      const summary = summarizeBossRun(exam.questions, perfectAnswers(exam), exam.scoring)
+      expect(summary.isFull20Scale).toBe(true)
+      expect(summary.part1).toEqual({ count: 30, earned: 9, max: 9 })
+      expect(summary.part2).toEqual({ count: 8, earned: 8, max: 8 })
+      expect(summary.part3).toEqual({ count: 6, earned: 3, max: 3 })
+      expect(summary.maxPossibleScore).toBe(20)
+      expect(summary.totalScore).toBe(20)
+      expect(summary.correctCount).toBe(44)
+      expect(summary.rank).toBe('S')
+    }
+  })
+
+  it('accepts Vietnamese decimal commas, tolerance bounds, and spaced statement lists on Part III', () => {
+    const byId = new Map<string, BossQuestion>(fullExam.questions.map((q) => [q.id, q]))
+    const biodiesel = byId.get('p3-q3') as ShortAnswerQuestion
+    const peptide = byId.get('p3-q5') as ShortAnswerQuestion
+    const organicList = byId.get('p3-q4') as ShortAnswerQuestion
+
+    expect(gradeBossQuestion(biodiesel, '105,4', fullExam.scoring).pointsEarned).toBe(0.5)
+    expect(gradeBossQuestion(biodiesel, '105,45', fullExam.scoring).pointsEarned).toBe(0.5)
+    expect(gradeBossQuestion(biodiesel, '105,5', fullExam.scoring).pointsEarned).toBe(0)
+
+    expect(gradeBossQuestion(peptide, '14,55', fullExam.scoring).pointsEarned).toBe(0.5)
+    expect(gradeBossQuestion(peptide, '14,554', fullExam.scoring).pointsEarned).toBe(0.5)
+    expect(gradeBossQuestion(peptide, '14,56', fullExam.scoring).pointsEarned).toBe(0)
+
+    expect(gradeBossQuestion(organicList, '1, 3, 4', fullExam.scoring).pointsEarned).toBe(0.5)
+    expect(gradeBossQuestion(organicList, '431', fullExam.scoring).pointsEarned).toBe(0)
+  })
+
+  it('applies Bac Ninh stepped scoring curve [0.1, 0.25, 0.5, 1.0] to Part II questions', () => {
+    const tf = fullExam.questions.find((q) => q.type === 'true_false')!
+    if (tf.type !== 'true_false') throw new Error('expected true_false')
+    const expected = [0, 0.1, 0.25, 0.5, 1]
+    for (let correct = 0; correct <= 4; correct++) {
+      const answer = Object.fromEntries(
+        tf.statements.map((s, idx) => [s.label, idx < correct ? s.isTrue : !s.isTrue]),
+      ) as Record<'a' | 'b' | 'c' | 'd', boolean>
+      const grade = gradeBossQuestion(tf, answer, fullExam.scoring)
+      expect(grade.pointsEarned).toBe(expected[correct])
+      expect(grade.keepsCombo).toBe(correct >= 3)
+      expect(grade.isFullyCorrect).toBe(correct === 4)
+    }
+  })
+
+  it('scores bac-ninh-2025-0304 sample exam accurately to full credit', () => {
+    const summary = summarizeBossRun(
+      officialSample.questions,
+      perfectAnswers(officialSample),
+      officialSample.scoring,
+    )
+    expect(summary.isFull20Scale).toBe(false)
+    expect(summary.totalScore).toBe(summary.maxPossibleScore)
+    expect(summary.correctCount).toBe(officialSample.questions.length)
+    expect(summary.percentage).toBe(100)
+  })
+})

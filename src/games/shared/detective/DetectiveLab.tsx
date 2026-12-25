@@ -13,12 +13,19 @@ export default function DetectiveLab({ subject }: { subject: SubjectConfig }) {
   const [entries, setEntries] = useState<PackEntry[]>()
   const [selection, select] = useState('')
   const [failed, fail] = useState(false)
+  const [attempt, retry] = useState(0)
   useEffect(() => {
-    contentRepository.getManifest(subject.id).then(m => setEntries(m.detectivePacks)).catch(() => fail(true))
-  }, [subject.id])
+    fail(false)
+    let active = true
+    contentRepository.getManifest(subject.id).then(m => { if (active) setEntries(m.detectivePacks) })
+      .catch(() => { if (active) fail(true) })
+    return () => { active = false }
+  }, [subject.id, attempt])
   const id = selection || entries?.[0]?.id
   return <div className="dl">
-    {failed ? <p role="alert">Không thể tải danh sách bộ lọ.</p> :
+    {failed ? <div role="alert">Không thể tải danh sách bộ lọ.{' '}
+      <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
+    </div> :
       !entries ? 'Đang tải…' : !id ? 'Chưa có bộ lọ.' :
       <Shelf key={id} subject={subject} id={id}>
         <h1>Thám Tử Phòng Lab</h1>
@@ -32,11 +39,15 @@ export default function DetectiveLab({ subject }: { subject: SubjectConfig }) {
 function Shelf({subject, id, children}: {subject: SubjectConfig; id: string; children: ReactNode}) {
   const [pack, setPack] = useState<DetectivePack>()
   const [failed, fail] = useState(false)
+  const [attempt, retry] = useState(0)
   const [best, setBest] = useState<Record<string, number>>({})
   const [index, open] = useState<number>()
   useEffect(() => {
-    contentRepository.getDetectivePack(subject.id, id).then(setPack).catch(() => fail(true))
-  }, [subject.id,id])
+    fail(false)
+    let active = true
+    contentRepository.getDetectivePack(subject.id, id).then(data => { if (active) setPack(data) }).catch(() => { if (active) fail(true) })
+    return () => { active = false }
+  }, [subject.id, id, attempt])
   useEffect(() => {
     let current = true
     if (index === undefined) progressStore.getSnapshot(subject.id).then(s => {
@@ -48,7 +59,9 @@ function Shelf({subject, id, children}: {subject: SubjectConfig; id: string; chi
     back={() => open(undefined)} next={() => open((index+1)%pack.cases.length)}/>
   return <section className="dl-stack">
     {children}
-    {failed ? <p role="alert">Không thể tải bộ lọ.</p> : !pack ? 'Đang tải bộ lọ…' : <>
+    {failed ? <div role="alert">Không thể tải bộ lọ.{' '}
+      <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
+    </div> : !pack ? 'Đang tải bộ lọ…' : <>
       <p>{pack.description}</p>
       <div className="dl-vials">{pack.cases.map((sample,i) => {
         const score = best[JSON.stringify([pack.id,sample.id])]
@@ -65,6 +78,18 @@ function Shelf({subject, id, children}: {subject: SubjectConfig; id: string; chi
 
 type Session = {pack: DetectivePack; index: number; back: () => void; next: () => void}
 function Investigation({pack,index,back,next}: Session) {
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.repeat || event.isComposing ||
+          event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (document.activeElement?.closest('input, select, textarea, dialog, [role="dialog"]') ||
+          document.querySelector('dialog[open], [role="dialog"]')) return
+      if (event.key === 'Escape') back()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [back])
+
   const sample = pack.cases[index]
   const [budget, setBudget] = useState<number>(costs.initialBudget)
   const [purchases, setPurchases] = useState<Record<string, number>>({})

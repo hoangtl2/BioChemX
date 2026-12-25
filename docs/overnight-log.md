@@ -1,17 +1,31 @@
 # BioChemX Overnight Run Log (`overnight/2026-12-26`)
 
-- **Started:** 2026-12-26 03:24 (+07)
+- **Started:** 2026-12-26 03:24 (+07) | **Completed:** 2026-12-26 05:50 (+07)
 - **Branch:** `overnight/2026-12-26` (branched cleanly from `main` at `d8165be`)
-- **Coordinator:** Antigravity (Gemini) | **Worker:** Codex CLI (`gpt-6.3-astra`, `model_reasoning_effort="low"`)
+- **Coordinator:** Antigravity (Gemini) | **Worker:** Codex CLI (`gpt-6.3-astra`, `model_reasoning_effort="low"`) — **0 quota errors throughout the entire run**
 
 ---
 
 ## Status Summary
-- [x] M1: Phase 2 (4 remaining Chemistry 12 games + 7-game Hub) — **COMPLETE** (50/50 unit tests, all 7 Chem 12 games live)
-- [x] M2: Bắc Ninh HSG 12 research, Full 44-question 20pt exam & expanded packs (dual-verified) — **COMPLETE** (585 KaTeX/mhchem exprs + Python math audit = 0 errors)
-- [x] M3: Unified UI/UX upgrade (`docs/design-rules.md`) — **COMPLETE** (Shell, HomeHub & all 7 game stylesheets elevated; zero violet/emoji/uppercase)
-- [ ] M4: `biochemx.me` DNS check & Live Chromium QA (`/tmp/biochemx-qa`)
-- [ ] M5: Bounded improvement loop (up to 6 rounds: A→B→C × 2)
+- [x] M1: Phase 2 (4 remaining Chemistry 12 games + 7-game Hub) — **COMPLETE**
+- [x] M2: Bắc Ninh HSG 12 research, Full 44-question 20pt exam & expanded packs (dual-verified) — **COMPLETE**
+- [x] M3: Unified UI/UX upgrade (`docs/design-rules.md`) — **COMPLETE**
+- [x] M4: `biochemx.me` DNS check & Live Chromium QA (`/tmp/biochemx-qa`) — **COMPLETE**
+- [x] M5: Bounded improvement loop (6/6 single rounds = 2 full cycles A→B→C) — **COMPLETE**
+
+## Final Verified Inventory (All `dual-ai` + Python Audited)
+| Trò chơi / Hạng mục | Số lượng hiện có | Nguồn & Kiểm toán |
+|---|---:|---|
+| Đánh Boss Theo Phase (`#/chem/boss`) | **3 đề / 108 câu** (1 đề trích chuẩn Bắc Ninh 0304 + 2 đề thử đủ **44 câu / 20 điểm**) | `real-exam-ref` (0304) + `original-bn-style` (Mock 01, 02) · `dual-ai` |
+| Thám Tử Phòng Lab (`#/chem/detective`) | **2 gói / 12 chất hữu cơ** | `original-bn-style` · `dual-ai` |
+| Tìm Kẻ Mạo Danh (`#/chem/impostor`) | **2 gói / 12 hồ sơ bẫy HSG** | `original-bn-style` · `dual-ai` |
+| Domino Chuỗi Phản Ứng (`#/chem/domino`) | **2 gói / 10 chuỗi chuyển hóa** | `original-bn-style` · `dual-ai` |
+| Phản Xạ Chớp Nhoáng (`#/chem/memory`) | **2 gói / 5 bộ / 40 cặp thẻ** | `original-bn-style` · `dual-ai` |
+| Kỹ Sư Pin Điện & Điện Phân (`#/chem/electrochem`) | **1 gói / 12 bài** (6 Pin + 6 Điện phân) | `original-bn-style` · `dual-ai` |
+| Cần Gạt Cân Bằng (`#/chem/equilibrium`) | **1 gói / 5 hệ / 60 lượt Le Chatelier** | `original-bn-style` · `dual-ai` |
+| Sơ đồ SVG vector (`public/data/chem/images/`) | **15 sơ đồ SVG** (tất cả `< 15 KB`, 0 màu tím) | XML valid + visual verified |
+| Kiểm thử tự động & Biểu thức | **56/56 tests** (11 files) · **686 biểu thức KaTeX/mhchem (0 lỗi)** | `validate:data`, `typecheck`, `test`, `build` xanh 100% |
+| Tên miền `biochemx.me` | DNS lên đủ 4 IP GitHub Pages · `public/CNAME` & `dist/CNAME` đã tạo | Sẵn sàng bật Custom Domain & HTTPS sau khi merge `main` |
 
 ---
 
@@ -39,8 +53,40 @@
 
 ### M3 — Unified UI/UX Upgrade (`docs/design-rules.md` + Shell/HomeHub + All 7 Games)
 - `d7db790` **M3.1 Design Rules + App Shell & HomeHub Vitality:** Distilled `ui-ux-pro-max`, `design-taste-frontend`, and `frontend-design` once into `docs/design-rules.md`. Upgraded `tokens.css`, `index.css`, `Layout.tsx`, and `HomeHub.tsx` with frosted sticky navigation, theme-aware shadows, tactile exam cards with Resume/Open status pills, and 6 distinct semantic lab accents across Quick Games while keeping `subject.games` as the multi-subject source of truth.
-- *(this commit)* **M3.2 All 7 Games Signature Micro-Interactions:** Polished `boss.css`, `detective.css`, `impostor.css`, `domino.css`, `memory.css`, `electrochem.css`, and `equilibrium.css` (260ms explosion shake, 240ms 3D CSS flip with geometric card backs, animated Galvani electron dashes & LED halo, damped 240ms reactor gauge needle & thermal glow, forensic step highlight, zero violet/uppercase/emoji, full `prefers-reduced-motion` support).
+- `09b0cf7` **M3.2 All 7 Games Signature Micro-Interactions:** Polished `boss.css`, `detective.css`, `impostor.css`, `domino.css`, `memory.css`, `electrochem.css`, and `equilibrium.css` (260ms explosion shake, 240ms 3D CSS flip with geometric card backs, animated Galvani electron dashes & LED halo, damped 240ms reactor gauge needle & thermal glow, forensic step highlight, zero violet/uppercase/emoji, full `prefers-reduced-motion` support).
 - **Verification:** `validate:data`, `typecheck`, `50/50 tests`, `build` all green. Codex CLI healthy (0 quota errors).
+
+### M4 — Custom Domain `biochemx.me` & Live Chromium Visual QA
+- **DNS verified (`dig @8.8.8.8 +short A biochemx.me`):** Returned all 4 official GitHub Pages IPv4 A records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`), `www.biochemx.me -> biochemx.me.`, 0 conflicting AAAA/CNAME records. Created `public/CNAME` (`biochemx.me`) and verified `dist/CNAME` on build.
+- **Playwright Chromium QA (`dist/` over temporary local HTTP server, screenshots in `/tmp/biochemx-qa`, cleaned after inspection):**
+  - Checked Home + all 7 games (`9` routes) at `1440px`, `390px`, and `320px`, Light & Dark modes: **`0` JS/console errors, `0` HTTP 404s, `0` broken images, `0px` horizontal overflow**.
+  - **Visual eye-check catch & fix:** Spotted oversized 44×44px raw `<input type="checkbox">` on `Cần Gạt Cân Bằng`; refined into a crisp 44px porcelain pill `<label>` with a 18px checkbox in `equilibrium.css` and re-verified visually in Chromium.
+
+### M5 — Bounded Improvement Loop (Max 6 Single Rounds = 2 Cycles A→B→C)
+- `67afb31` **Round 1 (Cycle 1 · Round A — Content Expansion):** Expanded all 4 Phase 2 Chemistry 12 games (`original-bn-style` | Audit: `dual-ai`):
+  - `domino/chem12-hsg-chains.json` (+4 chains / 16 steps / 32 traps -> **10 total Domino chains**: Saccharose→Ethyl acetate, Methane→Buna rubber, Benzene→2,4,6-tribromoaniline, Bauxite→Al→Al₂O₃).
+  - `memory/chem12-organic-cards.json` (+2 decks / 16 pairs -> **5 decks / 40 total pairs**: Organic Qualitative Tests & CTGDPT 2018 Monomers↔Polymers).
+  - `electrochem/chem12-cells.json` (+4 cases -> **12 total Electrochem cases**: Mg–Cu `2.696 V`, Fe–Ag `1.239 V`, AgNO₃ inert graphite, CuCl₂ active Cu anode).
+  - `equilibrium/chem12-lechatelier.json` (+2 systems / 24 turns -> **5 systems / 60 total Le Chatelier turns**: Contact Process `SO₂+O₂⇌SO₃` & `N₂O₄⇌2NO₂` color shift).
+  - Updated `ElectrochemGame.test.tsx`, `EquilibriumGame.test.tsx`, and `MemoryGame.test.tsx` to cover 100% of expanded datasets (all 50/50 tests green).
+- `d77d26e` **Round 2 (Cycle 1 · Round B — UX, Keyboard Shortcuts & Retry Recovery):**
+  - Added `1–9` reagent keyboard shortcuts + responsive desktop-only `Phím 1..3` hints and `Escape` exit in `DominoGame.tsx` (+2 unit tests -> **52/52 tests green**), plus `Escape` lobby return in `MemoryGame.tsx`, `DetectiveLab.tsx`, and `ImpostorGame.tsx`.
+  - Added consistent `44px` `"Thử lại"` retry buttons inside load-error `[role="alert"]` states across all 7 games.
+  - Polished `index.html` (`BioChemX` title, full 7-game Vietnamese description, Light/Dark `theme-color`).
+  - Re-ran Playwright Chromium QA across all routes (`1440px` & `390px`) + live Domino keyboard navigation (`0` errors, `0` 404s, `0px` overflow); cleaned `/tmp/biochemx-qa`.
+- `5546edd` **Round 3 (Cycle 1 · Round C — Audit, Edge-Case Tests & DNS Re-Check):**
+  - Re-checked `dig @8.8.8.8 +short A biochemx.me` (all 4 official GitHub Pages IPs healthy, `public/CNAME` & `dist/CNAME` verified).
+  - Added `src/domain/scoring/__tests__/examAudit.test.ts` (+4 integration tests -> **56/56 tests green**) auditing both shipped Bắc Ninh Boss exams end-to-end (`isFull20Scale === true`, `20.0/20.0`, Vietnamese comma decimals, tolerance bounds, spaced `statement_list`, stepped Part II curve `[0.1, 0.25, 0.5, 1.0]`).
+  - Re-ran full Python + KaTeX/mhchem audit across 100% of `public/data/chem/` (**686 expressions, 0 errors**, 100% schema/math checks passed).
+- `9755425` **Round 4 (Cycle 2 · Round A — 2nd Full 44-Question 20-Point Bắc Ninh Mock Exam + 2 SVGs):**
+  - Created `public/data/chem/boss-exams/bac-ninh-2026-mock-02.json` (**30 Part I + 8 Part II + 6 Part III = 44 questions = 20.0 pts**, 4 Bosses of 11 questions) — `original-bn-style` | Audit: `dual-ai` (Codex + Gemini line-by-line independent audit + Python math audit + Vitest `examAudit.test.ts`). Total Boss bank now **108 verified questions across 3 exams** (1 official sample + 2 full 44-question 20-point mock exams).
+  - Created 2 crisp vector SVGs (< 6 KB each, zero violet): `titration-curve-acid-base.svg` (analytical weak-acid CH₃COOH/NaOH pH curve with phenolphthalein indicator band) and `aspirin-synthesis-scheme.svg`.
+- *(clean verification pass, no code churn)* **Round 5 (Cycle 2 · Round B — Visual & Ergonomics QA of Expanded Content + New SVGs):**
+  - Re-ran Playwright Chromium QA across expanded HomeHub (3 exams), Mock Exam 02, Domino (10 chains), Memory (5 decks), Electrochem (12 cases), Equilibrium (5 systems), plus direct visual inspection of `titration-curve-acid-base.svg` and `aspirin-synthesis-scheme.svg` at `1440px` and `390px`: **`0` JS errors, `0` 404s, `0px` horizontal overflow, 0 layout defects**. Cleaned `/tmp/biochemx-qa`. No unnecessary churn edits made.
+- *(final log commit)* **Round 6 (Cycle 2 · Round C — Final Comprehensive Audit & Morning Sign-off):**
+  - Re-verified `dig @8.8.8.8 +short A biochemx.me` (4 official GitHub Pages IPs green) and `dist/CNAME`.
+  - Audited 100% of data packs, 15 standalone SVGs (< 15 KB), 686 KaTeX/mhchem expressions (0 errors), `validate:data`, `typecheck`, **56/56 Vitest tests**, and production `build`.
+  - Cleaned all `/tmp` QA & Codex scratch logs. Ready for morning fast-forward merge to `main`.
 
 ## Chemistry Audit & `human-review-flags`
 Flags for quick teacher scan in the morning:
@@ -50,6 +96,8 @@ Flags for quick teacher scan in the morning:
 4. **`bac-ninh-2026-mock-44.json` `p1-q6` (Lime–soda water softening):** Uses `8 mmol Ca(OH)₂` + `4 mmol Na₂CO₃` assuming `Mg²⁺` precipitates as `Mg(OH)₂` and `Ca²⁺` as `CaCO₃`. Exact charge balance verified (`8 mmol Na⁺` / `4 mmol SO₄²⁻`).
 5. **`bac-ninh-2026-mock-44.json` `p2-q5` + `ethyl-propionate-ir.svg`:** Simulated Gaussian IR spectrum highlights `2980`, `1740` (C=O), and `1185` cm⁻¹ (C–O) for ethyl propanoate (`C₅H₁₀O₂`); check that peak annotations match your preferred textbook range (`1750–1735` / `1300–1000 cm⁻¹`).
 6. **`bac-ninh-2026-mock-44.json` `p3-q2` & `p3-q3` rounding:** Copper electroplating time `3002.22 s -> 3002 s` (`tolerance ±0.5`); biodiesel methyl palmitate `105.367 kg -> 105.4 kg` (`tolerance ±0.05`). Confirm atomic masses (`Cu = 64`, `F = 96500`) match provincial exam conventions.
+7. **`electrochem/chem12-cells.json` `mg-cu` (`2.696 V` vs `2.71 V`):** Built-in `standardPotentials` table uses CTGDPT 2018 `-2.356 V` for `Mg²⁺/Mg` and `+0.340 V` for `Cu²⁺/Cu` (`E°pin = 2.696 V`); explanation also mentions `2.71 V` for books rounding `Mg²⁺/Mg` to `-2.37 V`.
+8. **`bac-ninh-2026-mock-02.json` `p3-q1`, `p3-q3`, `p3-q5` rounding:** LPG useful heating value `39.801 -> 39.8 MJ/kg`, aspirin yield `26.163 -> 26.2 kg`, nylon-6,6 adipic acid `9.125 -> 9.1 tấn` (all `±0.05` tolerance). Also note `p2-q5` (c) highlights the classic `FeCl₃` purple-violet phenol test for residual salicylic acid in crude aspirin.
 
 ## How to Merge to `main` (Morning Review)
 ```bash

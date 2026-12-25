@@ -14,7 +14,7 @@ afterEach(() => {
 
 it('checks both electrodes, flows and inclusive voltage limits for each pin', () => {
   const cells = pack.cases.filter(c => c.mode === 'galvani')
-  expect(cells.map(c => c.targetVoltage)).toEqual([1.103,.459,1.562,.780])
+  expect(cells.map(c => c.targetVoltage)).toEqual([1.103,.459,1.562,.780,2.696,1.239])
   cells.forEach(c => {
     const answer = { ...blank, anode:c.targetAnodeId, cathode:c.targetCathodeId,
       electrons:'anode_to_cathode', ions:'to_cathode', voltage:String(c.targetVoltage) }
@@ -31,7 +31,7 @@ it('checks both electrodes, flows and inclusive voltage limits for each pin', ()
 
 it('requires exact discharge sequences and product answers', () => {
   const cells = pack.cases.filter(c => c.mode === 'electrolysis')
-  expect(cells.map(c => c.productQuestion.correctIndex)).toEqual([1,2,0,1])
+  expect(cells.map(c => c.productQuestion.correctIndex)).toEqual([1,2,0,1,1,2])
   for (const c of cells) {
     const answer = { ...blank, anodeOrder:c.anodeOrder, cathodeOrder:c.cathodeOrder, product:c.productQuestion.correctIndex }
     expect(errors(c,answer)).toEqual([])

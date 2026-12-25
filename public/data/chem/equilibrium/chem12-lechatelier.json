@@ -259,6 +259,174 @@
           "explanation": "Tăng nhiệt độ ưu tiên chiều thu nhiệt tạo NO. Tách sản phẩm cũng ưu tiên chiều này."
         }
       ]
+    },
+    {
+      "id": "contact",
+      "title": "Oxi hóa SO₂ trong quy trình tiếp xúc",
+      "equation": "\\ce{2SO2(g) + O2(g) <=> 2SO3(g)}",
+      "deltaH": "\\Delta_r H^\\circ = -198\\text{ kJ}",
+      "enthalpyType": "exothermic",
+      "deltaNGas": -1,
+      "timePerTurnSec": 6,
+      "lives": 3,
+      "turns": [
+        {
+          "id": "heat",
+          "stimulus": "Tăng nhiệt độ ở áp suất không đổi.",
+          "direction": "backward",
+          "explanation": "Chiều phân hủy SO₃ thu nhiệt nên được ưu tiên khi tăng nhiệt độ."
+        },
+        {
+          "id": "cool",
+          "stimulus": "Hạ nhiệt độ ở áp suất không đổi.",
+          "direction": "forward",
+          "explanation": "Chiều tạo SO₃ tỏa nhiệt nên được ưu tiên khi làm lạnh."
+        },
+        {
+          "id": "compress",
+          "stimulus": "Nén hỗn hợp để tăng áp suất ở nhiệt độ không đổi.",
+          "direction": "forward",
+          "explanation": "Chiều thuận làm số mol khí giảm từ 3 xuống 2."
+        },
+        {
+          "id": "expand",
+          "stimulus": "Tăng thể tích bình ở nhiệt độ không đổi.",
+          "direction": "backward",
+          "explanation": "Áp suất giảm ưu tiên phía có 3 mol khí gồm SO₂ và O₂."
+        },
+        {
+          "id": "catalyst",
+          "stimulus": "Thêm xúc tác V₂O₅ ở nhiệt độ không đổi.",
+          "direction": "none",
+          "explanation": "V₂O₅ làm tăng tốc độ cả hai chiều mà không làm thay đổi hằng số cân bằng."
+        },
+        {
+          "id": "add-so2",
+          "stimulus": "Thêm SO₂ và tách bớt SO₃, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "forward",
+          "explanation": "Cả việc tăng nồng độ SO₂ và giảm nồng độ SO₃ đều ưu tiên chiều tạo SO₃."
+        },
+        {
+          "id": "remove-so2",
+          "stimulus": "Tách bớt SO₂, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "backward",
+          "explanation": "Một phần SO₃ phân hủy để bù lại SO₂."
+        },
+        {
+          "id": "add-o2",
+          "stimulus": "Bơm thêm O₂, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "forward",
+          "explanation": "Áp suất riêng phần của O₂ tăng khiến SO₂ bị oxi hóa thêm."
+        },
+        {
+          "id": "remove-o2",
+          "stimulus": "Tách bớt O₂, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "backward",
+          "explanation": "Chiều nghịch tạo thêm O₂ và SO₂."
+        },
+        {
+          "id": "add-so3",
+          "stimulus": "Thêm SO₃, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "backward",
+          "explanation": "Hệ tiêu thụ bớt SO₃ bằng phản ứng phân hủy."
+        },
+        {
+          "id": "inert-v",
+          "stimulus": "Thêm argon, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "none",
+          "explanation": "Áp suất tổng tăng nhưng áp suất riêng phần của từng khí phản ứng không đổi."
+        },
+        {
+          "id": "inert-p",
+          "stimulus": "Thêm argon, giữ nguyên nhiệt độ và áp suất tổng.",
+          "direction": "backward",
+          "explanation": "Bình giãn nở làm giảm các áp suất riêng phần. Cân bằng dịch về phía SO₂ và O₂ có nhiều mol khí hơn."
+        }
+      ]
+    },
+    {
+      "id": "nitrogen-dioxide",
+      "title": "Cân bằng giữa N₂O₄ không màu và NO₂ nâu đỏ",
+      "equation": "\\ce{N2O4(g) <=> 2NO2(g)}",
+      "deltaH": "\\Delta_r H^\\circ = +57\\text{ kJ}",
+      "enthalpyType": "endothermic",
+      "deltaNGas": 1,
+      "timePerTurnSec": 6,
+      "lives": 3,
+      "turns": [
+        {
+          "id": "heat",
+          "stimulus": "Làm nóng bình kín có thể tích cố định.",
+          "direction": "forward",
+          "explanation": "N₂O₄ phân li thu nhiệt tạo thêm NO₂ nên màu nâu đỏ đậm hơn."
+        },
+        {
+          "id": "cool",
+          "stimulus": "Làm lạnh bình cứng, giữ các chất ở thể khí.",
+          "direction": "backward",
+          "explanation": "Hai phân tử NO₂ kết hợp tỏa nhiệt tạo N₂O₄ không màu nên màu nâu đỏ nhạt đi."
+        },
+        {
+          "id": "compress",
+          "stimulus": "Nén khí để tăng áp suất ở nhiệt độ không đổi.",
+          "direction": "backward",
+          "explanation": "Chiều tạo N₂O₄ giảm số mol khí. Màu nhạt dần so với ngay sau khi nén."
+        },
+        {
+          "id": "expand",
+          "stimulus": "Tăng gấp đôi thể tích ở nhiệt độ không đổi.",
+          "direction": "forward",
+          "explanation": "Giãn nở ưu tiên phía có nhiều mol khí hơn. Màu đậm dần so với ngay sau khi giãn."
+        },
+        {
+          "id": "add-no2",
+          "stimulus": "Thêm NO₂, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "backward",
+          "explanation": "Một phần NO₂ nâu đỏ kết hợp tạo N₂O₄ không màu."
+        },
+        {
+          "id": "remove-no2",
+          "stimulus": "Tách bớt NO₂, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "forward",
+          "explanation": "N₂O₄ phân li để bù một phần NO₂ vừa mất."
+        },
+        {
+          "id": "add-n2o4",
+          "stimulus": "Thêm N₂O₄, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "forward",
+          "explanation": "Khí thêm vào không màu nhưng phân li tạo thêm NO₂ nâu đỏ."
+        },
+        {
+          "id": "remove-n2o4",
+          "stimulus": "Tách bớt N₂O₄, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "backward",
+          "explanation": "Hệ tiêu thụ NO₂ để tạo lại N₂O₄ nên màu nâu đỏ nhạt đi."
+        },
+        {
+          "id": "inert-v",
+          "stimulus": "Bơm helium vào bình cứng ở nhiệt độ không đổi.",
+          "direction": "none",
+          "explanation": "Nồng độ hai khí phản ứng không đổi nên màu nâu đỏ giữ nguyên."
+        },
+        {
+          "id": "inert-p",
+          "stimulus": "Thêm helium, giữ nguyên nhiệt độ và áp suất tổng.",
+          "direction": "forward",
+          "explanation": "Thể tích tăng ưu tiên chiều phân li một mol N₂O₄ thành hai mol NO₂."
+        },
+        {
+          "id": "catalyst",
+          "stimulus": "Giả sử thêm xúc tác ở nhiệt độ và thể tích không đổi.",
+          "direction": "none",
+          "explanation": "Xúc tác tăng tốc cả hai chiều nên không đổi thành phần hay màu của hệ đang cân bằng."
+        },
+        {
+          "id": "withdraw",
+          "stimulus": "Rút một nửa hỗn hợp khí khỏi bình cứng, giữ nhiệt độ không đổi.",
+          "direction": "forward",
+          "explanation": "Cả hai nồng độ giảm một nửa nên tỉ số [NO₂]²/[N₂O₄] giảm một nửa và nhỏ hơn Kc. Hệ tạo thêm NO₂."
+        }
+      ]
     }
   ]
 }
