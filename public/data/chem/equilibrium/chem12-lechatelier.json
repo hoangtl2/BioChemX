@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-lechatelier",
+  "title": "Chuyển dịch cân bằng hóa học",
+  "topicTags": [
+    "Cân bằng hóa học"
+  ],
+  "updatedAt": "2026-12-26",
+  "systems": [
+    {
+      "id": "haber",
+      "title": "Tổng hợp ammonia Haber–Bosch",
+      "equation": "\\ce{N2(g) + 3H2(g) <=> 2NH3(g)}",
+      "deltaH": "\\Delta_r H^\\circ = -92\\text{ kJ}",
+      "enthalpyType": "exothermic",
+      "deltaNGas": -2,
+      "timePerTurnSec": 6,
+      "lives": 3,
+      "turns": [
+        {
+          "id": "heat",
+          "stimulus": "Tăng nhiệt độ, giữ nguyên áp suất.",
+          "direction": "backward",
+          "explanation": "Tăng nhiệt độ ưu tiên chiều thu nhiệt, tức chiều nghịch."
+        },
+        {
+          "id": "cool",
+          "stimulus": "Giảm nhiệt độ, giữ nguyên áp suất.",
+          "direction": "forward",
+          "explanation": "Giảm nhiệt độ ưu tiên chiều tỏa nhiệt, tức chiều thuận."
+        },
+        {
+          "id": "compress",
+          "stimulus": "Nén khí để tăng áp suất ở nhiệt độ không đổi.",
+          "direction": "forward",
+          "explanation": "Nén khí ưu tiên phía có ít mol khí hơn. Vế trái có 4 mol khí, vế phải có 2 mol khí."
+        },
+        {
+          "id": "expand",
+          "stimulus": "Giãn khí để giảm áp suất ở nhiệt độ không đổi.",
+          "direction": "backward",
+          "explanation": "Giãn khí ưu tiên phía có nhiều mol khí hơn. Vế trái có 4 mol khí, vế phải có 2 mol khí."
+        },
+        {
+          "id": "add-n2",
+          "stimulus": "Thêm N₂.",
+          "direction": "forward",
+          "explanation": "Nồng độ N₂ tăng. Hệ tiêu thụ bớt N₂ để tạo thêm NH₃."
+        },
+        {
+          "id": "add-h2",
+          "stimulus": "Thêm H₂.",
+          "direction": "forward",
+          "explanation": "Nồng độ H₂ tăng nên cân bằng chuyển dịch theo chiều tiêu thụ H₂."
+        },
+        {
+          "id": "add-nh3",
+          "stimulus": "Thêm NH₃.",
+          "direction": "backward",
+          "explanation": "Thêm sản phẩm làm tăng tốc độ phản ứng nghịch. Một phần NH₃ phân hủy thành N₂ và H₂."
+        },
+        {
+          "id": "remove-nh3",
+          "stimulus": "Tách bớt NH₃.",
+          "direction": "forward",
+          "explanation": "Hệ tạo thêm NH₃ để bù một phần lượng sản phẩm đã tách."
+        },
+        {
+          "id": "iron",
+          "stimulus": "Thêm chất xúc tác Fe.",
+          "direction": "none",
+          "explanation": "Chất xúc tác làm tăng tốc độ cả hai chiều mà không làm thay đổi hằng số cân bằng."
+        },
+        {
+          "id": "inert",
+          "stimulus": "Thêm khí trơ Ar, giữ nguyên thể tích và nhiệt độ.",
+          "direction": "none",
+          "explanation": "Áp suất tổng tăng nhưng áp suất riêng phần của từng khí tham gia phản ứng không đổi."
+        },
+        {
+          "id": "surface",
+          "stimulus": "Tăng diện tích bề mặt xúc tác Fe.",
+          "direction": "none",
+          "explanation": "Có thêm vị trí xúc tác cho cả hai chiều. Thành phần cân bằng không đổi."
+        },
+        {
+          "id": "cool-compress",
+          "stimulus": "Vừa làm lạnh vừa tăng áp suất bằng cách nén khí.",
+          "direction": "forward",
+          "explanation": "Làm lạnh ưu tiên chiều tỏa nhiệt. Tăng áp suất ưu tiên phía ít mol khí hơn. Cả hai cùng ưu tiên tạo NH₃."
+        }
+      ]
+    },
+    {
+      "id": "lime",
+      "title": "Nung đá vôi",
+      "equation": "\\ce{CaCO3(s) <=> CaO(s) + CO2(g)}",
+      "deltaH": "\\Delta_r H^\\circ = +178\\text{ kJ}",
+      "enthalpyType": "endothermic",
+      "deltaNGas": 1,
+      "timePerTurnSec": 6,
+      "lives": 3,
+      "turns": [
+        {
+          "id": "heat",
+          "stimulus": "Tăng nhiệt độ, giữ nguyên áp suất.",
+          "direction": "forward",
+          "explanation": "Tăng nhiệt độ ưu tiên chiều thu nhiệt, tức chiều thuận."
+        },
+        {
+          "id": "cool",
+          "stimulus": "Giảm nhiệt độ, giữ nguyên áp suất.",
+          "direction": "backward",
+          "explanation": "Giảm nhiệt độ ưu tiên chiều tỏa nhiệt, tức chiều nghịch."
+        },
+        {
+          "id": "compress",
+          "stimulus": "Nén khí để tăng áp suất ở nhiệt độ không đổi.",
+          "direction": "backward",
+          "explanation": "Nén khí ưu tiên phía có ít mol khí hơn. Chỉ vế phải có khí CO₂. Không tính hai chất rắn."
+        },
+        {
+          "id": "expand",
+          "stimulus": "Giãn khí để giảm áp suất ở nhiệt độ không đổi.",
+          "direction": "forward",
+          "explanation": "Giãn khí ưu tiên phía có nhiều mol khí hơn. Chỉ vế phải có khí CO₂. Không tính hai chất rắn."
+        },
+        {
+          "id": "carbonate",
+          "stimulus": "Thêm CaCO₃ rắn.",
+          "direction": "none",
+          "explanation": "Khi còn cả hai pha rắn tinh khiết, áp suất cân bằng của CO₂ chỉ phụ thuộc nhiệt độ. Thêm CaCO₃ không làm đổi áp suất này."
+        },
+        {
+          "id": "oxide",
+          "stimulus": "Thêm CaO rắn.",
+          "direction": "none",
+          "explanation": "Hoạt độ của CaO rắn tinh khiết bằng 1, không phụ thuộc lượng CaO có mặt."
+        },
+        {
+          "id": "grind",
+          "stimulus": "Nghiền nhỏ CaCO₃.",
+          "direction": "none",
+          "explanation": "Diện tích tiếp xúc tăng có thể làm phản ứng nhanh hơn nhưng không làm đổi áp suất cân bằng của CO₂."
+        },
+        {
+          "id": "remove",
+          "stimulus": "Rút bớt CO₂.",
+          "direction": "forward",
+          "explanation": "Áp suất riêng phần của CO₂ giảm. CaCO₃ phân hủy thêm để tạo CO₂."
+        },
+        {
+          "id": "add",
+          "stimulus": "Bơm thêm CO₂.",
+          "direction": "backward",
+          "explanation": "Áp suất riêng phần của CO₂ tăng. CaO kết hợp với CO₂ tạo thêm CaCO₃."
+        },
+        {
+          "id": "absorb",
+          "stimulus": "Dùng dung dịch NaOH ở bình phụ hấp thụ bớt CO₂.",
+          "direction": "forward",
+          "explanation": "NaOH loại bớt CO₂ khỏi pha khí. Hệ phân hủy thêm CaCO₃ để bù CO₂."
+        },
+        {
+          "id": "catalyst",
+          "stimulus": "Thêm chất xúc tác.",
+          "direction": "none",
+          "explanation": "Chất xúc tác làm tăng tốc độ cả hai chiều mà không làm thay đổi hằng số cân bằng."
+        },
+        {
+          "id": "inert",
+          "stimulus": "Thêm khí trơ N₂, giữ nguyên thể tích và nhiệt độ.",
+          "direction": "none",
+          "explanation": "Áp suất tổng tăng nhưng áp suất riêng phần của từng khí tham gia phản ứng không đổi."
+        }
+      ]
+    },
+    {
+      "id": "no",
+      "title": "Tạo thành nitrogen monoxide",
+      "equation": "\\ce{N2(g) + O2(g) <=> 2NO(g)}",
+      "deltaH": "\\Delta_r H^\\circ = +180\\text{ kJ}",
+      "enthalpyType": "endothermic",
+      "deltaNGas": 0,
+      "timePerTurnSec": 6,
+      "lives": 3,
+      "turns": [
+        {
+          "id": "heat",
+          "stimulus": "Tăng nhiệt độ, giữ nguyên áp suất.",
+          "direction": "forward",
+          "explanation": "Tăng nhiệt độ ưu tiên chiều thu nhiệt, tức chiều thuận."
+        },
+        {
+          "id": "cool",
+          "stimulus": "Giảm nhiệt độ, giữ nguyên áp suất.",
+          "direction": "backward",
+          "explanation": "Giảm nhiệt độ ưu tiên chiều tỏa nhiệt, tức chiều nghịch."
+        },
+        {
+          "id": "compress",
+          "stimulus": "Nén khí để tăng áp suất ở nhiệt độ không đổi.",
+          "direction": "none",
+          "explanation": "Hai vế đều có 2 mol khí. Khi nén, các áp suất riêng phần tăng cùng tỉ lệ nên Q không đổi."
+        },
+        {
+          "id": "expand",
+          "stimulus": "Giãn khí để giảm áp suất ở nhiệt độ không đổi.",
+          "direction": "none",
+          "explanation": "Hai vế đều có 2 mol khí nên giãn khí không làm thay đổi thương số phản ứng Q."
+        },
+        {
+          "id": "add-n2",
+          "stimulus": "Thêm N₂.",
+          "direction": "forward",
+          "explanation": "Tăng riêng nồng độ N₂ làm Q giảm xuống dưới K. Hệ tạo thêm NO."
+        },
+        {
+          "id": "add-o2",
+          "stimulus": "Thêm O₂.",
+          "direction": "forward",
+          "explanation": "Hệ tiêu thụ bớt O₂ vừa thêm bằng cách tạo NO."
+        },
+        {
+          "id": "add-no",
+          "stimulus": "Thêm NO.",
+          "direction": "backward",
+          "explanation": "Tăng nồng độ sản phẩm NO làm Q lớn hơn K. Hệ tạo thêm N₂ và O₂."
+        },
+        {
+          "id": "remove",
+          "stimulus": "Tách bớt NO.",
+          "direction": "forward",
+          "explanation": "Nồng độ NO giảm. Hệ tạo thêm NO để bù một phần lượng đã tách."
+        },
+        {
+          "id": "pt",
+          "stimulus": "Thêm chất xúc tác Pt.",
+          "direction": "none",
+          "explanation": "Chất xúc tác làm tăng tốc độ cả hai chiều mà không làm thay đổi hằng số cân bằng."
+        },
+        {
+          "id": "inert",
+          "stimulus": "Thêm khí trơ Ar, giữ nguyên thể tích và nhiệt độ.",
+          "direction": "none",
+          "explanation": "Áp suất tổng tăng nhưng áp suất riêng phần của từng khí tham gia phản ứng không đổi."
+        },
+        {
+          "id": "double",
+          "stimulus": "Tăng thể tích lên gấp đôi, giữ nguyên nhiệt độ.",
+          "direction": "none",
+          "explanation": "Mọi nồng độ khí đều giảm một nửa. Tử và mẫu của Q = [NO]²/([N₂][O₂]) cùng giảm bốn lần."
+        },
+        {
+          "id": "heat-remove",
+          "stimulus": "Tăng nhiệt độ và tách bớt NO.",
+          "direction": "forward",
+          "explanation": "Tăng nhiệt độ ưu tiên chiều thu nhiệt tạo NO. Tách sản phẩm cũng ưu tiên chiều này."
+        }
+      ]
+    }
+  ]
+}

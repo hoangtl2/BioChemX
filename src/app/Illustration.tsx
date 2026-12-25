@@ -3,7 +3,36 @@ import type { GameId } from '../subjects/types'
 export function Illustration({ game }: { game: GameId }) {
   return <svg className="art" viewBox="0 0 180 180" aria-hidden="true" fill="none"
     stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    {game === 'boss' ? <>
+    {game === 'equilibrium' ? <>
+      <circle cx="90" cy="80" r="61" fill="var(--bg-surface)"/>
+      <path d="M43 80a47 47 0 0 1 94 0" strokeWidth="9" strokeDasharray="3 10"/>
+      <path d="M90 80l28-29" strokeWidth="6"/>
+      <circle cx="90" cy="80" r="7" fill="currentColor"/>
+      <path d="M60 100h60l-9-9m9 21H60l9 9M77 141v13h26v-13M45 154h90"/>
+    </> : game === 'electrochem'  ? <>
+      <path d="M41 85V39H139V85"/>
+      <circle cx="90" cy="39" r="21" fill="var(--bg-surface)"/>
+      <path d="M81 31l9 18 9-18M67 120V88Q67 66 90 66T113 88V120" strokeWidth="8"/>
+      {[14, 102].map(x => <g key={x} transform={`translate(${x} 0)`}>
+        <rect x="5" y="104" width="54" height="46" rx="6" fill="currentColor" opacity=".18"/>
+        <path d="M0 82v62q0 10 10 10h44q10 0 10-10V82"/>
+        <path d={x === 14 ? 'M27 74v58' : 'M37 74v58'} strokeWidth="11"/>
+      </g>)}
+    </> : game === 'memory' ? <>
+      {[ -1, 1 ].map(side => <g key={side} transform={`translate(${90 + side * 34} 92) rotate(${side * 13})`}>
+        <rect x="-33" y="-47" width="66" height="94" rx="10" fill="var(--bg-surface)"/>
+        <path d="M5 -25 -16 4H-3L-6 25 16 -5H3Z" fill="currentColor"/>
+      </g>)}
+      <path d="M90 14V29M67 20l8 12m38-12-8 12M82 159h16"/>
+    </> : game === 'domino' ? <>
+      <circle cx="90" cy="90" r="77" strokeDasharray="2 9"/>
+      {[0, 1, 2].map(i => <g key={i} transform={`translate(${32+i*42} ${50+i*8}) rotate(${i*12} 16 74)`}>
+        <rect width="32" height="74" rx="6" fill="var(--bg-surface)"/>
+        <path d="M5 37H27"/>
+        <circle cx="16" cy="19" r="4" fill="currentColor"/>
+        <circle cx="10" cy="49" r="3"/><circle cx="22" cy="62" r="3"/>
+      </g>)}
+    </> : game === 'boss' ? <>
       <circle cx="90" cy="90" r="78" strokeDasharray="1 8" strokeWidth="2"/>
       <path d="M90 23 147 49V91Q147 129 90 157Q33 129 33 91V49Z" fill="var(--bg-surface)"/>
       <path d="M90 32 139 54V91Q139 123 90 147Q41 123 41 91V54Z" fill="var(--soft)"/>

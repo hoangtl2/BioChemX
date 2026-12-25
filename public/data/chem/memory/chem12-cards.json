@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-cards",
+  "title": "Thẻ ghi nhớ Hóa học 12",
+  "topicTags": [
+    "Hóa vô cơ",
+    "Nhận biết chất",
+    "Hóa hữu cơ"
+  ],
+  "updatedAt": "2026-12-26",
+  "decks": [
+    {
+      "id": "colors",
+      "title": "Màu kết tủa & dung dịch phức chất",
+      "topic": "Hóa vô cơ",
+      "timeLimitSec": 90,
+      "pairs": [
+        {
+          "id": "cu",
+          "left": {
+            "text": "Cu(OH)₂"
+          },
+          "right": {
+            "text": "Xanh lam",
+            "colorHex": "#58B6EC"
+          },
+          "fact": "Ion Cu²⁺ gặp OH⁻ tạo kết tủa copper(II) hydroxide màu xanh lam."
+        },
+        {
+          "id": "ammine",
+          "left": {
+            "text": "[Cu(NH₃)₄]²⁺"
+          },
+          "right": {
+            "text": "Xanh thẫm",
+            "colorHex": "#103C99"
+          },
+          "fact": "Trong NH₃ dư, Cu(OH)₂ tan tạo dung dịch phức chất xanh thẫm."
+        },
+        {
+          "id": "fe2",
+          "left": {
+            "text": "Fe(OH)₂"
+          },
+          "right": {
+            "text": "Trắng xanh",
+            "colorHex": "#D2E5D6"
+          },
+          "fact": "Fe(OH)₂ mới kết tủa có màu trắng xanh và dễ bị oxygen trong không khí oxi hóa."
+        },
+        {
+          "id": "fe3",
+          "left": {
+            "text": "Fe(OH)₃"
+          },
+          "right": {
+            "text": "Nâu đỏ",
+            "colorHex": "#9D4024"
+          },
+          "fact": "Ion Fe³⁺ kết hợp với OH⁻ tạo kết tủa iron(III) hydroxide nâu đỏ."
+        },
+        {
+          "id": "cl",
+          "left": {
+            "text": "AgCl"
+          },
+          "right": {
+            "text": "Trắng",
+            "colorHex": "#FFFFFF"
+          },
+          "fact": "Kết tủa silver chloride tan trong dung dịch NH₃ loãng."
+        },
+        {
+          "id": "br",
+          "left": {
+            "text": "AgBr"
+          },
+          "right": {
+            "text": "Vàng nhạt",
+            "colorHex": "#FFF1B2"
+          },
+          "fact": "Silver bromide có màu vàng nhạt và tan trong dung dịch NH₃ đặc."
+        },
+        {
+          "id": "i",
+          "left": {
+            "text": "AgI"
+          },
+          "right": {
+            "text": "Vàng đậm",
+            "colorHex": "#F4C321"
+          },
+          "fact": "Silver iodide không tan trong dung dịch NH₃ đặc."
+        },
+        {
+          "id": "scn",
+          "left": {
+            "text": "[Fe(SCN)]²⁺"
+          },
+          "right": {
+            "text": "Đỏ máu",
+            "colorHex": "#AA101B"
+          },
+          "fact": "Ion SCN⁻ tạo phức chất màu đỏ máu với Fe³⁺."
+        }
+      ]
+    },
+    {
+      "id": "flame",
+      "title": "Màu ngọn lửa & nhận biết nhanh",
+      "topic": "Nhận biết chất",
+      "timeLimitSec": 90,
+      "pairs": [
+        {
+          "id": "li",
+          "left": {
+            "text": "Li⁺",
+            "subtext": "Ngọn lửa"
+          },
+          "right": {
+            "text": "Đỏ tía",
+            "colorHex": "#CF164B"
+          },
+          "fact": "Muối lithium cho màu đỏ tía đặc trưng khi thử màu ngọn lửa."
+        },
+        {
+          "id": "na",
+          "left": {
+            "text": "Na⁺",
+            "subtext": "Ngọn lửa"
+          },
+          "right": {
+            "text": "Vàng",
+            "colorHex": "#FFCC00"
+          },
+          "fact": "Ánh vàng của sodium rất mạnh, có thể che lấp màu của potassium."
+        },
+        {
+          "id": "k",
+          "left": {
+            "text": "K⁺",
+            "subtext": "Ngọn lửa"
+          },
+          "right": {
+            "text": "Tím nhạt",
+            "colorHex": "#D6B5F7"
+          },
+          "fact": "Kính cobalt giúp giảm ánh vàng của sodium khi nhận biết potassium."
+        },
+        {
+          "id": "ca",
+          "left": {
+            "text": "Ca²⁺",
+            "subtext": "Ngọn lửa"
+          },
+          "right": {
+            "text": "Đỏ cam",
+            "colorHex": "#FF502A"
+          },
+          "fact": "Muối calcium cho ngọn lửa đỏ cam, thường gọi là đỏ gạch."
+        },
+        {
+          "id": "ba",
+          "left": {
+            "text": "Ba²⁺",
+            "subtext": "Ngọn lửa"
+          },
+          "right": {
+            "text": "Lục vàng",
+            "colorHex": "#B5DA39"
+          },
+          "fact": "Màu lục vàng giúp phân biệt muối barium với muối calcium."
+        },
+        {
+          "id": "cu",
+          "left": {
+            "text": "Cu²⁺",
+            "subtext": "Ngọn lửa"
+          },
+          "right": {
+            "text": "Lục lam",
+            "colorHex": "#18BBA1"
+          },
+          "fact": "Copper(II) chloride cho ngọn lửa màu lục lam."
+        },
+        {
+          "id": "starch",
+          "left": {
+            "text": "Hồ tinh bột + I₂",
+            "subtext": "Nhận biết"
+          },
+          "right": {
+            "text": "Xanh tím",
+            "colorHex": "#363485"
+          },
+          "fact": "Iodine trong dung dịch KI tạo màu xanh tím với hồ tinh bột ở nhiệt độ thường."
+        },
+        {
+          "id": "phenol",
+          "left": {
+            "text": "Phenol + nước bromine",
+            "subtext": "Nhận biết"
+          },
+          "right": {
+            "text": "Kết tủa trắng",
+            "colorHex": "#FFFFFF"
+          },
+          "fact": "Phenol làm mất màu nước bromine và tạo kết tủa trắng 2,4,6-tribromophenol."
+        }
+      ]
+    },
+    {
+      "id": "organic",
+      "title": "Tên IUPAC, mùi đặc trưng & nhóm chức",
+      "topic": "Hóa hữu cơ",
+      "timeLimitSec": 90,
+      "pairs": [
+        {
+          "id": "banana",
+          "left": {
+            "text": "Isoamyl acetate"
+          },
+          "right": {
+            "text": "Mùi chuối chín"
+          },
+          "fact": "Isoamyl acetate còn có tên là 3-methylbutyl ethanoate."
+        },
+        {
+          "id": "pineapple",
+          "left": {
+            "text": "Ethyl butyrate"
+          },
+          "right": {
+            "text": "Mùi dứa"
+          },
+          "fact": "Ethyl butanoate là ester của butanoic acid và ethanol."
+        },
+        {
+          "id": "jasmine",
+          "left": {
+            "text": "Benzyl acetate"
+          },
+          "right": {
+            "text": "Mùi hoa nhài"
+          },
+          "fact": "Benzyl acetate có công thức thu gọn CH₃COOCH₂C₆H₅."
+        },
+        {
+          "id": "mint",
+          "left": {
+            "text": "Methyl salicylate"
+          },
+          "right": {
+            "text": "Mùi dầu gió"
+          },
+          "fact": "Methyl salicylate có cả nhóm ester và nhóm –OH phenol."
+        },
+        {
+          "id": "triol",
+          "left": {
+            "text": "Propane-1,2,3-triol"
+          },
+          "right": {
+            "text": "Glycerol"
+          },
+          "fact": "Glycerol có ba nhóm –OH gắn với ba nguyên tử carbon khác nhau."
+        },
+        {
+          "id": "formic",
+          "left": {
+            "text": "Methanoic acid"
+          },
+          "right": {
+            "text": "HCOOH"
+          },
+          "fact": "Methanoic acid là carboxylic acid đơn giản nhất."
+        },
+        {
+          "id": "acetic",
+          "left": {
+            "text": "Ethanoic acid"
+          },
+          "right": {
+            "text": "CH₃COOH"
+          },
+          "fact": "Ethanoic acid còn gọi là acetic acid, tạo vị chua của giấm."
+        },
+        {
+          "id": "amine",
+          "left": {
+            "text": "Phenylamine"
+          },
+          "right": {
+            "text": "C₆H₅NH₂"
+          },
+          "fact": "Phenylamine còn gọi là aniline, có nhóm –NH₂ gắn trực tiếp với vòng benzene."
+        }
+      ]
+    }
+  ]
+}

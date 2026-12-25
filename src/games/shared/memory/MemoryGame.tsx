@@ -1,0 +1,169 @@
+import { useEffect, useRef, useState } from 'react'
+import { ArrowLeft, Check, Timer, Trophy, Zap } from 'lucide-react'
+import { ChemText } from '../../../components/ChemText'
+import type { MemoryDeck, MemoryPack, MemoryPair } from '../../../domain/schemas'
+import { contentRepository, progressStore } from '../../../services'
+import type { SubjectConfig } from '../../../subjects/types'
+import './memory.css'
+
+function shuffle<T>(items: T[]) {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
+function deal(deck: MemoryDeck, count: number) {
+  return shuffle(shuffle(deck.pairs).slice(0, count).flatMap(pair =>
+    [pair.left, pair.right].map((face: MemoryPair['right']) => ({ pair, face }))))
+}
+
+export function scoreRound(found: number, total: number, moves: number, seconds: number, limit: number) {
+  if (!found) return 0
+  return Math.round(100 * found / total * (0.6 * found / moves + 0.4 * seconds / limit))
+}
+
+type Selection = { pack: MemoryPack; deck: MemoryDeck }
+
+export default function MemoryGame({ subject }: { subject: SubjectConfig }) {
+  const [packs, setPacks] = useState<MemoryPack[]>()
+  const [failed, setFailed] = useState(false)
+  const [best, setBest] = useState<Record<string, number>>({})
+  const [count, setCount] = useState<6 | 8>(6)
+  const [selection, select] = useState<Selection>()
+  useEffect(() => {
+    let active = true
+    contentRepository.getManifest(subject.id)
+      .then(m => Promise.all((m.memoryPacks ?? []).map(p => contentRepository.getMemoryPack(subject.id, p.id))))
+      .then(data => { if (active) setPacks(data) })
+      .catch(() => { if (active) setFailed(true) })
+    return () => { active = false }
+  }, [subject.id])
+  useEffect(() => {
+    let active = true
+    if (!selection) progressStore.getSnapshot(subject.id).then(s => { if (active) setBest(s.memoryBest) })
+    return () => { active = false }
+  }, [subject.id, selection])
+
+  return <section className="memory">
+    <h1>Phản Xạ Chớp Nhoáng</h1>
+    {selection ? <Round {...selection} count={count} back={() => select(undefined)}/> :
+      failed ? <p role="alert">Không thể tải bộ thẻ. Hãy tải lại trang.</p> :
+      !packs ? 'Đang tải…' : !packs.length ? 'Chưa có bộ thẻ.' : <>
+        <p>Chọn kích thước rồi chọn bộ thẻ để bắt đầu. Lật hai thẻ có nội dung tương ứng để ghép cặp.</p>
+        <div className="memory-options">
+          {([6, 8] as const).map(n => <button key={n} aria-pressed={count === n} onClick={() => setCount(n)}>
+            4 × {n / 2} · {n === 6 ? 60 : 90} giây
+          </button>)}
+        </div>
+        <div className="memory-decks">
+          {packs.map(pack => pack.decks.map(deck => {
+            const key = JSON.stringify([pack.id, deck.id])
+            return <button key={key} disabled={deck.pairs.length < count} onClick={() => select({ pack, deck })}>
+              <small>{deck.topic}</small>
+              <strong>{deck.title}</strong>
+              <span><Trophy size={18}/> Kỷ lục {best[key] === undefined ? '—' : best[key] + '/100'}</span>
+              {deck.pairs.length < count && <small>Chỉ chơi được 4 × 3</small>}
+            </button>
+          }))}
+        </div>
+      </>}
+  </section>
+}
+
+function Round({ pack, deck, count, back }: Selection & { count: number; back: () => void }) {
+  const limit = count === 6 ? 60 : 90
+  const [cards] = useState(() => deal(deck, count))
+  const [deadline] = useState(() => Date.now() + limit * 1000)
+  const [seconds, setSeconds] = useState(limit)
+  const [open, setOpen] = useState<number[]>([])
+  const [matched, setMatched] = useState<MemoryPair[]>([])
+  const [moves, setMoves] = useState(0)
+  const [combo, setCombo] = useState(0)
+  const [toast, setToast] = useState<MemoryPair>()
+  const [saveFailed, setSaveFailed] = useState(false)
+  const saved = useRef(false)
+  const won = matched.length === count
+  const done = won || seconds === 0
+  const score = scoreRound(matched.length, count, moves, seconds, limit)
+
+  useEffect(() => {
+    if (done) return
+    const timer = setInterval(() => setSeconds(Math.max(0, Math.ceil((deadline - Date.now()) / 1000))), 200)
+    return () => clearInterval(timer)
+  }, [deadline, done])
+  useEffect(() => {
+    if (open.length !== 2) return
+    const timer = setTimeout(() => setOpen([]), 900)
+    return () => clearTimeout(timer)
+  }, [open])
+  useEffect(() => {
+    if (!toast) return
+    const timer = setTimeout(() => setToast(undefined), 3500)
+    return () => clearTimeout(timer)
+  }, [toast])
+  useEffect(() => {
+    if (!done || saved.current) return
+    saved.current = true
+    Promise.all([
+      progressStore.recordGameBest(pack.subject, 'memory', pack.id, deck.id, score),
+      progressStore.touchStudyDay(pack.subject),
+    ]).catch(() => setSaveFailed(true))
+  }, [done, pack, deck, score])
+
+  function flip(index: number) {
+    const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
+    setSeconds(remaining)
+    if (!remaining) return
+    if (!open.length) return setOpen([index])
+    setMoves(m => m + 1)
+    const { pair } = cards[index]
+    if (pair === cards[open[0]].pair) {
+      setMatched([...matched, pair])
+      setCombo(c => c + 1)
+      setToast(pair)
+      setOpen([])
+    } else {
+      setCombo(0)
+      setOpen([...open, index])
+    }
+  }
+
+  return <>
+    <div className="memory-options">
+      <button onClick={back}><ArrowLeft size={18}/> Chọn bộ thẻ</button>
+      <strong>{deck.title}</strong>
+    </div>
+    <div className="memory-stats">
+      <span><Timer size={18}/>{seconds} giây</span>
+      <span>{moves} lượt</span><span>Chuỗi {combo}</span><span>{matched.length}/{count} cặp</span>
+    </div>
+    {done ? <div className="memory-result" role="status">
+      <Trophy/><h2>{won ? 'Đã ghép đủ cặp!' : 'Hết giờ!'}</h2>
+      <strong>{score}/100 điểm</strong>
+      {saveFailed && <p>Không thể lưu đầy đủ tiến độ.</p>}
+      <button onClick={back}>Chơi tiếp</button>
+    </div> : <div className="memory-grid">
+      {cards.map(({ pair, face }, i) => {
+        const found = matched.includes(pair)
+        const shown = found || open.includes(i)
+        return <button key={i} className="memory-card" aria-pressed={shown}
+          aria-label={shown ? undefined : 'Thẻ ' + (i + 1)}
+          disabled={shown || open.length === 2} onClick={() => flip(i)}>
+          <div className="memory-turn">
+            <div className="memory-back" aria-hidden="true"><Zap/></div>
+            <div className={found ? 'memory-face found' : 'memory-face'} aria-hidden={!shown}>
+              {found && <Check size={15}/>}
+              {face.colorHex && <i style={{ backgroundColor: face.colorHex }}/>}
+              <ChemText text={face.text}/>
+              {face.subtext && <small>{face.subtext}</small>}
+            </div>
+          </div>
+        </button>
+      })}
+    </div>}
+    <div className="memory-fact" role="status">{toast && <ChemText text={toast.fact}/>}</div>
+  </>
+}

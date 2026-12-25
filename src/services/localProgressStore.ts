@@ -39,21 +39,27 @@ function today() {
   return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000
 }
 
+const extraScores = () => ({ dominoBest: {}, memoryBest: {}, electrochemBest: {}, equilibriumBest: {} })
+
 function snapshot(id: SubjectId): Snapshot {
   const data = read(progress(id))
   if (data && [data.bossesCleared, data.correctAnswers, data.bossBest, data.streak].every(score)
     && scores(data.detectiveBest) && scores(data.impostorBest)
     && (data.lastStudyDay === null || Number.isInteger(data.lastStudyDay))) {
     const result = data as unknown as Snapshot
+    for (const key of Object.keys(extraScores())) {
+      if (!scores(data[key])) data[key] = {}
+    }
     if (result.lastStudyDay === null || today() - result.lastStudyDay > 1) result.streak = 0
     return result
   }
   if (data) write(progress(id), null)
-  return { bossesCleared: 0, correctAnswers: 0, bossBest: 0, detectiveBest: {}, impostorBest: {}, streak: 0, lastStudyDay: null }
+  return { ...extraScores(), bossesCleared: 0, correctAnswers: 0, bossBest: 0, detectiveBest: {}, impostorBest: {}, streak: 0, lastStudyDay: null }
 }
 
-function best(game: 'detectiveBest' | 'impostorBest'): ProgressStore['recordDetectiveBest'] {
+function best(game: `${Parameters<ProgressStore['recordGameBest']>[1]}Best`): ProgressStore['recordDetectiveBest'] {
   return async (id, pack, caseId, points) => {
+    if (!score(points)) return
     const current = snapshot(id)
     const key = JSON.stringify([pack, caseId])
     current[game][key] = Math.max(current[game][key] ?? 0, points)
@@ -73,6 +79,7 @@ export const localProgressStore: ProgressStore = {
   async saveBossCheckpoint(id, exam, state) { write(checkpoint(id, exam), state) },
   async getBossCheckpoint(id, exam) { return read(checkpoint(id, exam)) },
   async clearBossCheckpoint(id, exam) { write(checkpoint(id, exam), null) },
+  recordGameBest: (id, game, pack, item, points) => best(`${game}Best`)(id, pack, item, points),
   recordDetectiveBest: best('detectiveBest'),
   recordImpostorBest: best('impostorBest'),
   async touchStudyDay(id) {

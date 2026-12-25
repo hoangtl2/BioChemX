@@ -51,7 +51,8 @@ header {
 .switcher a, .switcher button { padding-inline: 12px; border-radius: 24px }
 .switcher [aria-current=true] { background: var(--bg-surface); color: var(--accent-primary) }
 button:disabled { cursor: help; font-weight: 500 }
-nav { gap: clamp(10px, 2vw, 28px) }
+header nav { order: 4; width: 100%; justify-content: space-between; flex-wrap: wrap }
+header .game-menu { display: none }
 nav a { border-bottom: 2px solid transparent }
 nav [aria-current] { border-color: var(--accent-primary) }
 nav [aria-current], nav a:hover, .theme:hover, h2 svg, .exam, .eyebrow, .art { color: var(--accent-primary) }
@@ -98,24 +99,28 @@ dd { font-size: 24px; font-weight: 600 }
 .rack { grid-template-columns: 1fr 1fr }
 .detective { --ink: var(--accent-success); --wash: var(--accent-success-soft) }
 .impostor { --ink: var(--accent-danger); --wash: var(--accent-danger-soft) }
+.quick:where(:not(.detective,.impostor)) { --ink: var(--accent-primary); --wash: var(--soft) }
+.quick.equilibrium { --ink: var(--accent-success); --wash: var(--accent-success-soft) }
 .quick { gap: 6%; font-weight: 400 }
 .quick:hover { border-color: var(--ink) }
 .quick .art { flex: none; width: 30%; background: var(--wash); border-radius: 50%; color: var(--ink) }
 .quick p { margin-block: 10px 18px; font-size: 15px }
 .quick span { font-weight: 600; font-size: 14px; color: var(--accent-primary) }
 footer { border-top: 1px solid var(--border-subtle); padding-block: 22px; font-size: 13px }
-@media (max-width: 1050px) {
-  nav { order: 4; width: 100%; justify-content: space-evenly }
-}
 @media (max-width: 800px) {
+  header { position: static }
+  header .game-menu { display: flex; justify-content: center; color: var(--accent-primary) }
+  .game-menu[aria-expanded=false] + nav { display: none }
+  header nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .bench, .rack { grid-template-columns: 1fr; gap: 14px }
   .quick .art { max-width: 140px }
 }
 @media (max-width: 610px) {
-  .toolbar { padding-bottom: 0 }
+  .brand { font-size: 18px }
+  .theme span { display: none }
+  .toolbar { gap: 4px }
   .switcher { order: 3; margin-inline: auto }
   .theme { margin-left: auto }
-  nav { gap: 8px; font-size: clamp(11px, 3.5vw, 14px); justify-content: space-between }
   .feature { padding-right: 20px }
   .feature .art { width: 22%; top: 12px; transform: none }
   .feature h1, .eyebrow { max-width: 78% }

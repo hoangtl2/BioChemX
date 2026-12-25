@@ -3,5 +3,9 @@
   "subject": "bio",
   "bossExams": [],
   "detectivePacks": [],
-  "impostorPacks": []
+  "impostorPacks": [],
+  "dominoPacks": [],
+  "memoryPacks": [],
+  "electrochemPacks": [],
+  "equilibriumPacks": []
 }

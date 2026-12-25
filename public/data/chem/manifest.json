@@ -18,5 +18,14 @@
       "id": "chem12-traps",
       "title": "Tìm lỗi sai • Sáu bẫy HSG Hóa 12"
     }
-  ]
+  ],
+  "dominoPacks": [
+    {
+      "id": "chem12-chains",
+      "title": "Sáu chuỗi chuyển hóa Hóa 12"
+    }
+  ],
+  "memoryPacks": [{ "id": "chem12-cards", "title": "Thẻ ghi nhớ Hóa học 12" }],
+  "electrochemPacks": [{"id":"chem12-cells","title":"Pin điện và điện phân"}],
+  "equilibriumPacks": [{ "id": "chem12-lechatelier", "title": "Chuyển dịch cân bằng hóa học" }]
 }

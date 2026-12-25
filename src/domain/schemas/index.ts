@@ -8,6 +8,10 @@ export interface SubjectManifest {
   bossExams: PackEntry[]
   detectivePacks: PackEntry[]
   impostorPacks: PackEntry[]
+  dominoPacks?: PackEntry[]
+  memoryPacks?: PackEntry[]
+  electrochemPacks?: PackEntry[]
+  equilibriumPacks?: PackEntry[]
 }
 
 export interface ProgressSnapshot {
@@ -16,6 +20,10 @@ export interface ProgressSnapshot {
   bossBest: number
   detectiveBest: Record<string, number>
   impostorBest: Record<string, number>
+  dominoBest: Record<string, number>
+  memoryBest: Record<string, number>
+  electrochemBest: Record<string, number>
+  equilibriumBest: Record<string, number>
   streak: number
   lastStudyDay: number | null
 }
@@ -175,4 +183,91 @@ export interface ImpostorCase {
 export interface ImpostorPack extends PackBase {
   description?: string
   cases: ImpostorCase[]
+}
+
+export interface DominoCard extends Chemical {
+  isTrap: boolean
+  trapSideProduct?: string
+}
+
+export interface DominoStep {
+  fromSpecies: string
+  toSpecies: string
+  correctCardId: string
+  explanation: string
+  trapIds?: string[]
+}
+
+export interface DominoChain extends PackEntry {
+  startSpecies: string
+  targetSpecies: string
+  steps: DominoStep[]
+  cards: DominoCard[]
+}
+
+export interface DominoPack extends PackBase {
+  chains: DominoChain[]
+}
+
+interface MemoryFace { text: string; subtext?: string }
+export interface MemoryPair {
+  id: string
+  left: MemoryFace
+  right: MemoryFace & { colorHex?: string }
+  fact: string
+}
+export interface MemoryDeck extends PackEntry {
+  topic: string
+  timeLimitSec: 60 | 90
+  pairs: MemoryPair[]
+}
+export interface MemoryPack extends PackBase {
+  decks: MemoryDeck[]
+}
+
+export interface StandardPotentialEntry { couple: string; e0: number }
+interface CellCase extends PackEntry { prompt: string; explanation: string }
+export interface GalvaniCase extends CellCase {
+  mode: 'galvani'
+  couples: (StandardPotentialEntry & { id: string; metal: string })[]
+  saltBridge: { cation: string; anion: string }
+  targetAnodeId: string
+  targetCathodeId: string
+  targetElectronDir: 'left_to_right' | 'right_to_left'
+  targetVoltage: number
+}
+export interface ElectrolysisCase extends CellCase {
+  mode: 'electrolysis'
+  electrolyte: string
+  electrodeType: 'inert' | 'active_cu'
+  cathodeCandidates: string[]
+  cathodeOrder: string[]
+  anodeCandidates: string[]
+  anodeOrder: string[]
+  productQuestion: { prompt: string; options: string[]; correctIndex: number }
+}
+export interface ElectrochemPack extends PackBase {
+  standardPotentials: StandardPotentialEntry[]
+  cases: (GalvaniCase | ElectrolysisCase)[]
+}
+
+export interface Perturbation {
+  id: string
+  stimulus: string
+  direction: 'forward' | 'backward' | 'none'
+  explanation: string
+}
+
+export interface EquilibriumSystem extends PackEntry {
+  equation: string
+  deltaH: string
+  enthalpyType: 'exothermic' | 'endothermic'
+  deltaNGas: number
+  timePerTurnSec: 6
+  lives: 3
+  turns: Perturbation[] & { length: 12 }
+}
+
+export interface EquilibriumPack extends PackBase {
+  systems: EquilibriumSystem[]
 }

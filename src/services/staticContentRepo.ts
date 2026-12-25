@@ -29,8 +29,13 @@ export const staticContentRepo: ContentRepository = {
     return (await load<{ subjects: SubjectInfo[] }>('subjects', data => Array.isArray(data.subjects))).subjects
   },
   getManifest: id => load<Manifest>(`${id}/manifest`, m => m.subject === id &&
-    [m.bossExams, m.detectivePacks, m.impostorPacks].every(list =>
+    [m.bossExams, m.detectivePacks, m.impostorPacks,
+      ...[m.dominoPacks, m.memoryPacks, m.electrochemPacks, m.equilibriumPacks].filter(list => list !== undefined)].every(list =>
       Array.isArray(list) && list.every(e => typeof e?.id === 'string' && typeof e.title === 'string'))),
+  getEquilibriumPack: (s, id) => pack(s, 'equilibrium', id),
+  getElectrochemPack: (s, id) => pack(s, 'electrochem', id),
+  getMemoryPack: (s, id) => pack(s, 'memory', id),
+  getDominoPack: (s, id) => pack(s, 'domino', id),
   getBossExam: (s, id) => pack(s, 'boss-exams', id),
   getDetectivePack: (s, id) => pack(s, 'detective', id),
   getImpostorPack: (s, id) => pack(s, 'impostor', id),

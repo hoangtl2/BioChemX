@@ -3,6 +3,7 @@ import { resolve, sep } from 'node:path'
 
 const root = resolve('public/data')
 const folders = { bossExams: 'boss-exams', detectivePacks: 'detective', impostorPacks: 'impostor' }
+const optionalFolders = { dominoPacks: 'domino', memoryPacks: 'memory', electrochemPacks: 'electrochem', equilibriumPacks: 'equilibrium' }
 const expected = new Map([['chem', 'active'], ['bio', 'coming_soon']])
 const text = value => typeof value === 'string' && value.trim() !== ''
 const identifier = value => text(value) && /^[\w-]+$/.test(value)
@@ -54,11 +55,116 @@ function images(value, subject) {
   }
 }
 
+function memory(data) {
+  check(entries(data.decks, 'decks').length, 'Thiếu bộ thẻ')
+  for (const deck of data.decks) {
+    check(text(deck.title) && text(deck.topic) && [60, 90].includes(deck.timeLimitSec), deck.id + ': sai thông tin bộ thẻ')
+    check(entries(deck.pairs, 'pairs').length >= 6, deck.id + ': cần ít nhất 6 cặp')
+    for (const { id, left, right, fact } of deck.pairs) {
+      check(text(fact) && [left, right].every(face => text(face?.text)
+        && (face.subtext === undefined || text(face.subtext))), id + ': thiếu nội dung thẻ')
+      const color = right.colorHex
+      check(color === undefined || (text(color) && /^#[0-9a-f]{6}$/i.test(color)), id + ': sai mã màu')
+    }
+  }
+}
+
+function domino(data) {
+  for (const chain of entries(data.chains, 'chains')) {
+    const { id, steps, startSpecies, targetSpecies } = chain
+    check([chain.title, startSpecies, targetSpecies].every(text) && Array.isArray(steps) && steps.length, id + ': thiếu dữ kiện')
+    const cards = entries(chain.cards, 'cards')
+    for (const card of cards) {
+      check(text(card.label) && text(card.formula) && typeof card.isTrap === 'boolean'
+        && (!card.isTrap || text(card.trapSideProduct)), id + ': thẻ sai hoặc thiếu giải thích ' + card.id)
+    }
+    const traps = cards.filter(c => c.isTrap).map(c => c.id)
+    let previous = startSpecies
+    for (const step of steps) {
+      check(step.fromSpecies === previous && text(step.toSpecies) && text(step.explanation), id + ': đứt chuỗi hoặc thiếu giải thích')
+      check(cards.some(c => !c.isTrap && c.id === step.correctCardId), id + ': sai thẻ đáp án')
+      const choices = step.trapIds === undefined ? traps : step.trapIds
+      check(Array.isArray(choices) && choices.length && choices.every(t => traps.includes(t))
+        && new Set(choices).size === choices.length, id + ': sai thẻ bẫy')
+      previous = step.toSpecies
+    }
+    check(previous === targetSpecies, id + ': sai chất đích')
+  }
+  check(data.chains.length, 'Thiếu chuỗi')
+}
+
+function electrochem(data) {
+  const table = new Map()
+  for (const { couple, e0 } of data.standardPotentials) {
+    check(text(couple) && !table.has(couple) && Number.isFinite(e0), 'Sai bảng thế điện cực')
+    table.set(couple, e0)
+  }
+  check(table.size && entries(data.cases, 'cases').length, 'Thiếu dữ liệu điện hóa')
+  for (const c of data.cases) {
+    check([c.title, c.prompt, c.explanation].every(text), c.id + ': thiếu nội dung')
+    if (c.mode === 'galvani') {
+      const pairs = entries(c.couples, c.id)
+      check(pairs.length >= 2 && pairs.length <= 4 && pairs.every(p =>
+        text(p.metal) && Number.isFinite(p.e0) && table.get(p.couple) === p.e0), c.id + ': sai cặp điện cực')
+      const a = pairs.find(p => p.id === c.targetAnodeId)
+      const b = pairs.find(p => p.id === c.targetCathodeId)
+      const potentials = pairs.map(p => p.e0)
+      check(a && b && a.e0 < b.e0 && a.e0 === Math.min(...potentials) && b.e0 === Math.max(...potentials)
+        && Number.isFinite(c.targetVoltage) && Math.abs(b.e0 - a.e0 - c.targetVoltage) <= .005000000001,
+      c.id + ': sai điện cực hoặc E°pin')
+      check(c.targetElectronDir === 'left_to_right' && text(c.saltBridge?.cation) && text(c.saltBridge?.anion),
+        c.id + ': sai chiều electron hoặc cầu muối')
+      continue
+    }
+    check(c.mode === 'electrolysis' && text(c.electrolyte) && ['inert','active_cu'].includes(c.electrodeType),
+      c.id + ': sai loại bình')
+    const water = '\\ce{H2O}'
+    const copper = '\\ce{Cu (anode tan)}'
+    const priorities = {
+      cathode: ['\\ce{Ag+}', '\\ce{Cu^2+}', water],
+      anode: [copper, '\\ce{Cl-}', water],
+    }
+    for (const side of ['anode', 'cathode']) {
+      const choices = c[side + 'Candidates']
+      const order = c[side + 'Order']
+      const active = side === 'anode' && c.electrodeType === 'active_cu'
+      check(Array.isArray(choices) && choices.every(text) && new Set(choices).size === choices.length
+        && choices.includes(active ? copper : water) && choices.includes(copper) === active, c.id + ': sai lựa chọn ' + side)
+      const expected = priorities[side].filter(x => choices.includes(x))
+      check(Array.isArray(order) && order.length === expected.length && expected.every((x,i) => order[i] === x),
+        c.id + ': sai thứ tự ' + side)
+    }
+    const q = c.productQuestion
+    check(text(q?.prompt) && Array.isArray(q.options) && q.options.length >= 2 && q.options.every(text)
+      && Number.isInteger(q.correctIndex) && text(q.options[q.correctIndex]), c.id + ': sai câu hỏi sản phẩm')
+  }
+}
+
+function equilibrium(data) {
+  check(entries(data.systems, 'systems').length, 'Thiếu hệ cân bằng')
+  for (const s of data.systems) {
+    check(text(s.title) && text(s.equation) && /^\\ce\{.+<=>.+\}$/.test(s.equation)
+      && text(s.deltaH) && ['exothermic', 'endothermic'].includes(s.enthalpyType)
+      && Number.isFinite(s.deltaNGas), s.id + ': sai dữ liệu cân bằng')
+    check(s.timePerTurnSec === 6 && s.lives === 3 && entries(s.turns, s.id).length === 12,
+      s.id + ': cần 12 lượt, 6 giây mỗi lượt và 3 mạng')
+    for (const t of s.turns) {
+      check(text(t.stimulus) && text(t.explanation) && ['forward', 'backward', 'none'].includes(t.direction),
+        s.id + '/' + t.id + ': sai tác động hoặc đáp án')
+    }
+  }
+}
+
 function pack(data, entry, subject, kind) {
   check(data.id === entry.id && data.subject === subject, 'id hoặc subject không khớp manifest')
   check(text(data.title) && Array.isArray(data.topicTags) && data.topicTags.every(text)
     && text(data.updatedAt) && Number.isFinite(Date.parse(data.updatedAt)), 'Kiểm tra title, topicTags, updatedAt')
   images(data, subject)
+  if (kind === 'equilibriumPacks') return equilibrium(data)
+  if (kind === 'electrochemPacks') return electrochem(data)
+  if (kind === 'memoryPacks') return memory(data)
+  if (kind === 'dominoPacks') return domino(data)
+  if (kind in optionalFolders) return
   if (kind !== 'bossExams') {
     check(entries(data.cases, 'cases').length, 'Thiếu hồ sơ')
     if (kind === 'detectivePacks') {
@@ -121,7 +227,8 @@ for (const dir of readdirSync(root, { withFileTypes: true })) {
 for (const subject of expected.keys()) {
   validate(subject + '/manifest.json', manifest => {
     check(manifest.subject === subject, 'Sai subject')
-    for (const [kind, folder] of Object.entries(folders)) {
+    for (const [kind, folder] of Object.entries({ ...folders, ...optionalFolders })) {
+      if (kind in optionalFolders && !(kind in manifest)) continue
       for (const entry of entries(manifest[kind], kind)) {
         check(text(entry.title), entry.id + ': thiếu title')
         const path = folder + '/' + entry.id + '.json'

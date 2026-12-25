@@ -6,7 +6,7 @@ interface Route { subject: SubjectConfig; page: 'home' | GameId; examId?: string
 
 export function parseHash(hash: string): Route {
   const fallback: Route = { subject: defaultSubject, page: 'home' }
-  const match = /^#\/([\w-]+)(?:\/(boss|detective|impostor)(?:\/([\w-]+))?)?\/?$/.exec(hash)
+  const match = /^#\/([\w-]+)(?:\/([\w-]+)(?:\/([\w-]+))?)?\/?$/.exec(hash)
   if (!match || !Object.hasOwn(subjects, match[1])) return fallback
   const subject = subjects[match[1] as SubjectId]
   const [, , page, examId] = match

@@ -1,0 +1,40 @@
+.ec { max-width: 1080px; margin: 2rem auto; display:grid; gap:1rem; grid-template-columns:minmax(0,1fr) }
+.ec h1 { font-size:clamp(1.5rem,4vw,2.4rem) }
+.ec h2 { font-size:1.4rem }
+.ec :is(button,input,select,summary) {
+  min-height:46px; min-width:44px; padding:.65rem .8rem; background:var(--bg-surface);
+  border:1px solid var(--border-strong); border-radius:12px; color:var(--text-primary)
+}
+.ec summary { cursor:pointer; color:var(--accent-primary) }
+.ec table { width:100%; text-align:left; font-variant-numeric:tabular-nums }
+.ec :is(td,th) { padding:.4rem 1rem; border-bottom:1px solid var(--border-subtle) }
+.ec :is(td,th):last-child { text-align:right }
+.ec-tabs,.ec-row { display:flex; gap:.5rem; flex-wrap:wrap }
+.ec-tabs button { flex:1; font-weight:700 }
+.ec-cases { display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem }
+.ec-cases button { text-align:left; font-weight:600 }
+.ec small { display:block; color:var(--text-secondary); margin-top:.35rem }
+.ec button[aria-pressed=true],.ec button:hover:enabled { background:var(--subject-chem-soft); color:var(--accent-primary); border-color:currentColor }
+.ec article { display:grid; grid-template-columns:1.25fr 1fr; gap:1.5rem; padding:clamp(.75rem,3vw,2rem);
+  background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:20px }
+.ec article > div,.ec fieldset { min-width:0 }
+.ec p { margin:.6rem 0; line-height:1.6 }
+.ec svg { width:100%; margin-top:1rem; background:radial-gradient(var(--border-subtle) 1px,transparent 1px) 0 0/16px 16px; border-radius:14px }
+.ec text { stroke:none; fill:var(--text-primary); font-size:17px; font-weight:600 }
+.ec fieldset,.ec label { display:grid; gap:.5rem; grid-template-columns:minmax(0,1fr) }
+.ec label { gap:.2rem }
+.ec-row { margin-top:.4rem }
+.ec .ec-check { width:100%; margin-top:1rem; background:var(--accent-success-soft); color:var(--accent-success); font-weight:700 }
+.ec-error,.ec-ok { border-radius:10px; padding:.8rem; background:var(--accent-danger-soft) }
+.ec-ok { background:var(--accent-success-soft) }
+.ec-lit { filter:drop-shadow(0 0 6px var(--accent-success)) }
+@media(max-width:760px) {
+  .ec article { grid-template-columns:100%; gap:.7rem }
+  .ec-cases { grid-template-columns:repeat(2,1fr) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .ec-flow { animation:ec-current 1s linear infinite }
+  .ec-bubble { animation:ec-rise 2s linear infinite }
+}
+@keyframes ec-current { to { stroke-dashoffset:-24 } }
+@keyframes ec-rise { to { transform:translateY(-42px); opacity:0 } }

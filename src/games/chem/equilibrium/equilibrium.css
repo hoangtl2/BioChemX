@@ -1,0 +1,42 @@
+.eq { text-align: center }
+.eq h1 { font-size: clamp(24px, 4vw, 36px); margin-bottom: 14px }
+.eq > p { max-width: 760px; margin: auto; color: var(--text-secondary) }
+.eq label, .eq-clock, .eq-status, .eq-status span {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.eq label { margin: 16px auto; min-height: 48px; cursor: pointer; width: fit-content }
+.eq input { width: 22px; height: 22px; flex: none; accent-color: var(--accent-primary) }
+.eq button { min-height: 44px; font-weight: 600 }
+.eq-systems, .eq-levers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px }
+.eq-systems button, .eq-reactor { display: grid; justify-items: center; gap: 12px; padding: 18px; grid-template-columns: minmax(0,1fr) }
+.eq-systems button:hover { border-color: var(--accent-primary) }
+.eq-formula { max-width: 100%; overflow-x: auto; font-size: clamp(12px, 3.6vw, 16px) }
+.eq-tag { font-size: 13px; background: var(--soft); color: var(--accent-primary); padding: 4px 10px; border-radius: 12px }
+.eq small { display: block; color: var(--text-secondary); font-weight: 500 }
+.eq-reactor { max-width: 680px; margin: auto }
+.eq-status { width: 100%; justify-content: space-between; flex-wrap: wrap; font-size: 14px }
+.eq-status span { gap: 3px }
+.eq-status svg { color: var(--accent-danger) }
+.eq-gauge { width: clamp(110px, 18vh, 158px); color: var(--text-secondary) }
+.eq-gauge g { transform-origin: 80px 71px; transition: transform .35s ease-out }
+.eq h2 { font-size: clamp(18px, 3vw, 24px) }
+.eq-clock { width: 100%; font-variant-numeric: tabular-nums }
+.eq-clock progress { width: 0; flex: 1; height: 16px; accent-color: var(--accent-primary) }
+.eq-levers { width: 100% }
+.eq-levers button {
+  min-height: 78px; background: var(--soft); border-radius: 12px; border: 1px solid var(--border-strong);
+  box-shadow: 0 4px var(--border-strong); padding: 6px; transition: transform .12s;
+}
+.eq-levers button:hover { border-color: var(--accent-primary) }
+.eq-levers button:active { transform: translateY(4px); box-shadow: none }
+.eq-feedback { padding: 16px; background: var(--bg-surface-muted); border-radius: 14px }
+.eq-feedback strong { color: var(--accent-danger) }
+.eq-reactor > button { color: var(--accent-primary) }
+@media (max-width: 1000px) {
+  .eq-systems { grid-template-columns: minmax(0, 1fr); max-width: 540px; margin: auto }
+}
+@media (max-width: 480px) {
+  .eq-reactor { padding: 10px; gap: 8px }
+  .eq-status, .eq-levers { font-size: 13px; gap: 5px }
+  .eq-levers button { padding: 4px }
+}
