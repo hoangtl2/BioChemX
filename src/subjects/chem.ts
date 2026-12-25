@@ -1,0 +1,16 @@
+import type { SubjectConfig } from './types'
+
+export const chem: SubjectConfig = {
+  id: 'chem', name: 'Hóa học 12', shortLabel: 'Hóa 12', status: 'active',
+  accentToken: '--subject-chem',
+  referenceSheet: {
+    title: 'Bảng Nguyên Tử Khối & Quy ước đề',
+    constants: 'H=1 C=12 N=14 O=16 Na=23 Mg=24 Al=27 P=31 S=32 Cl=35,5 K=39 Ca=40 Fe=56 Cu=64 Zn=65 Ag=108 Ba=137'.split(' '),
+    notes: ['s: rắn, l: lỏng, g: khí, aq: dung dịch nước.', 'Làm tròn theo yêu cầu của từng câu.'],
+  },
+  games: [
+    { id: 'boss', label: 'Đánh Boss', title: 'Đánh Boss Theo Phase', description: 'Chinh phục cả đề HSG hoặc chọn từng phần để luyện riêng.' },
+    { id: 'detective', label: 'Thám Tử', title: 'Thám Tử Phòng Lab', description: 'Đọc phổ, chọn thuốc thử và tìm tên chất trong lọ mất nhãn.' },
+    { id: 'impostor', label: 'Kẻ Mạo Danh', title: 'Tìm Kẻ Mạo Danh', description: 'Đóng vai giám khảo, khoanh lỗi sai và sửa lại lời giải.' },
+  ],
+}

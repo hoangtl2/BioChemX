@@ -1,0 +1,54 @@
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #F5F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #EEF2F7;
+  --border-subtle: #DCE3EE;
+  --border-strong: #B8C5D9;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --subject-chem: #0B5ED7;
+  --subject-chem-hover: #094BB0;
+  --subject-chem-soft: #E8F1FD;
+  --subject-bio: #15803D;
+  --subject-bio-hover: #166534;
+  --subject-bio-soft: #DCFCE7;
+  --accent-success: #0F766E;
+  --accent-success-soft: #CCFBF1;
+  --accent-amber: #D97706;
+  --accent-amber-soft: #FEF3C7;
+  --accent-danger: #DC2626;
+  --accent-danger-soft: #FEE2E2;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0D1520;
+  --bg-surface: #152030;
+  --bg-surface-muted: #1B293D;
+  --border-subtle: #243447;
+  --border-strong: #354A63;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --subject-chem: #38BDF8;
+  --subject-chem-hover: #7DD3FC;
+  --subject-chem-soft: #0F2940;
+  --subject-bio: #4ADE80;
+  --subject-bio-hover: #86EFAC;
+  --subject-bio-soft: #102B1F;
+  --accent-success: #2DD4BF;
+  --accent-success-soft: #0F2E2B;
+  --accent-amber: #FBBF24;
+  --accent-amber-soft: #2E230B;
+  --accent-danger: #F87171;
+  --accent-danger-soft: #311418;
+}
+[data-subject="chem"] {
+  --accent-primary: var(--subject-chem);
+  --hover: var(--subject-chem-hover);
+  --soft: var(--subject-chem-soft);
+}
+[data-subject="bio"] {
+  --accent-primary: var(--subject-bio);
+  --hover: var(--subject-bio-hover);
+  --soft: var(--subject-bio-soft);
+}

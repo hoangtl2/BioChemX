@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  body {
+    font: 400 16px/1.6 "Be Vietnam Pro", sans-serif;
+    color: var(--text-primary);
+    background: var(--bg-canvas);
+    overflow-wrap: anywhere;
+  }
+  a, button {
+    cursor: pointer;
+    transition: color 180ms, background-color 180ms, border-color 180ms;
+  }
+  :focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 2px }
+  h1, h2, h3 { line-height: 1.3; letter-spacing: -.035em; font-weight: 700 }
+}
+
+.font-lab-mono, .stats dd {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+header a, header button, .bench a, .bench button, .rack a, .toolbar, header nav, .switcher, .stats h2, .stats dt, .eyebrow, .quick span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header a, header button, .bench a, .bench button, .rack a {
+  min-height: 44px;
+  min-width: 44px;
+  font-weight: 600;
+}
+.wrap { width: min(1160px, 94%); margin-inline: auto }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.toolbar {
+  min-height: 80px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.brand { font-size: 22px; font-weight: 800; letter-spacing: -.05em; color: var(--text-primary) }
+.switcher { background: var(--bg-surface-muted); border-radius: 28px; padding: 3px; font-size: 13px }
+.switcher a, .switcher button { padding-inline: 12px; border-radius: 24px }
+.switcher [aria-current=true] { background: var(--bg-surface); color: var(--accent-primary) }
+button:disabled { cursor: help; font-weight: 500 }
+nav { gap: clamp(10px, 2vw, 28px) }
+nav a { border-bottom: 2px solid transparent }
+nav [aria-current] { border-color: var(--accent-primary) }
+nav [aria-current], nav a:hover, .theme:hover, h2 svg, .exam, .eyebrow, .art { color: var(--accent-primary) }
+.theme { border: 1px solid var(--border-subtle); border-radius: 12px; padding-inline: 12px }
+main { padding-block: clamp(20px, 5vw, 62px) }
+.bench, .rack { display: grid; gap: 22px; grid-template-columns: 1.9fr 1fr }
+.panel {
+  min-width: 0;
+  padding: clamp(20px, 2.6vw, 36px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  background: var(--bg-surface);
+}
+.feature {
+  position: relative;
+  background: linear-gradient(100deg, var(--bg-surface) 44%, transparent),
+    radial-gradient(var(--border-strong) .8px, transparent 1px) 0 0 / 16px 16px, var(--soft);
+  padding-right: 32%;
+}
+.feature .art { position: absolute; width: 30%; top: 50%; right: 2%; transform: translateY(-50%) }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .01em }
+.feature h1 { font-size: clamp(28px, 3vw, 40px); margin-block: 18px 10px; font-weight: 800 }
+.stats h2, .rack-title, .quick h3 { font-size: clamp(19px, 2vw, 23px) }
+.feature p, .quick p, .stats dt, footer { color: var(--text-secondary) }
+.empty { font-size: 14px; margin-top: 20px }
+.primary {
+  display: inline-flex;
+  margin-top: 18px;
+  border-radius: 12px;
+  padding: 12px 18px;
+  background: var(--accent-primary);
+  color: var(--bg-surface);
+}
+.primary:hover { background: var(--hover) }
+.stats { display: flex; flex-direction: column; gap: 16px }
+dl { flex: 1; display: grid }
+dl div { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-subtle); padding-block: 12px }
+dt { font-size: 15px }
+dt svg { color: var(--accent-primary); width: 20px }
+dl div:nth-child(2) svg { color: var(--accent-success) }
+dl div:last-child svg { color: var(--accent-amber) }
+dd { font-size: 24px; font-weight: 600 }
+.rack-title { margin-block: 38px 18px }
+.rack { grid-template-columns: 1fr 1fr }
+.detective { --ink: var(--accent-success); --wash: var(--accent-success-soft) }
+.impostor { --ink: var(--accent-danger); --wash: var(--accent-danger-soft) }
+.quick { gap: 6%; font-weight: 400 }
+.quick:hover { border-color: var(--ink) }
+.quick .art { flex: none; width: 30%; background: var(--wash); border-radius: 50%; color: var(--ink) }
+.quick p { margin-block: 10px 18px; font-size: 15px }
+.quick span { font-weight: 600; font-size: 14px; color: var(--accent-primary) }
+footer { border-top: 1px solid var(--border-subtle); padding-block: 22px; font-size: 13px }
+@media (max-width: 1050px) {
+  nav { order: 4; width: 100%; justify-content: space-evenly }
+}
+@media (max-width: 800px) {
+  .bench, .rack { grid-template-columns: 1fr; gap: 14px }
+  .quick .art { max-width: 140px }
+}
+@media (max-width: 610px) {
+  .toolbar { padding-bottom: 0 }
+  .switcher { order: 3; margin-inline: auto }
+  .theme { margin-left: auto }
+  nav { gap: 8px; font-size: clamp(11px, 3.5vw, 14px); justify-content: space-between }
+  .feature { padding-right: 20px }
+  .feature .art { width: 22%; top: 12px; transform: none }
+  .feature h1, .eyebrow { max-width: 78% }
+  .eyebrow { font-size: 11px }
+  .quick { align-items: flex-start; gap: 12px; padding: 16px }
+  .quick .art { width: 23% }
+  .quick p { font-size: 14px }
+  .primary { font-size: 14px }
+}
+@media (max-width: 610px) {
+  .switcher { flex-basis: 100%; justify-content: center }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

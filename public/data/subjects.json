@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "subjects": [
+    {"id":"chem","name":"Hóa học 12","shortLabel":"Hóa 12","status":"active"},
+    {"id":"bio","name":"Sinh học 12","shortLabel":"Sinh 12","status":"coming_soon"}
+  ]
+}
