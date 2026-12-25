@@ -3,7 +3,15 @@ import type { GameId } from '../subjects/types'
 export function Illustration({ game }: { game: GameId }) {
   return <svg className="art" viewBox="0 0 180 180" aria-hidden="true" fill="none"
     stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    {game === 'boss' ? <>
+    {game === 'domino' ? <>
+      <circle cx="90" cy="90" r="77" strokeDasharray="2 9"/>
+      {[0, 1, 2].map(i => <g key={i} transform={`translate(${32+i*42} ${50+i*8}) rotate(${i*12} 16 74)`}>
+        <rect width="32" height="74" rx="6" fill="var(--bg-surface)"/>
+        <path d="M5 37H27"/>
+        <circle cx="16" cy="19" r="4" fill="currentColor"/>
+        <circle cx="10" cy="49" r="3"/><circle cx="22" cy="62" r="3"/>
+      </g>)}
+    </> : game === 'boss' ? <>
       <circle cx="90" cy="90" r="78" strokeDasharray="1 8" strokeWidth="2"/>
       <path d="M90 23 147 49V91Q147 129 90 157Q33 129 33 91V49Z" fill="var(--bg-surface)"/>
       <path d="M90 32 139 54V91Q139 123 90 147Q41 123 41 91V54Z" fill="var(--soft)"/>

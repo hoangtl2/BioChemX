@@ -8,6 +8,10 @@ export interface SubjectManifest {
   bossExams: PackEntry[]
   detectivePacks: PackEntry[]
   impostorPacks: PackEntry[]
+  dominoPacks?: PackEntry[]
+  memoryPacks?: PackEntry[]
+  electrochemPacks?: PackEntry[]
+  equilibriumPacks?: PackEntry[]
 }
 
 export interface ProgressSnapshot {
@@ -16,6 +20,10 @@ export interface ProgressSnapshot {
   bossBest: number
   detectiveBest: Record<string, number>
   impostorBest: Record<string, number>
+  dominoBest: Record<string, number>
+  memoryBest: Record<string, number>
+  electrochemBest: Record<string, number>
+  equilibriumBest: Record<string, number>
   streak: number
   lastStudyDay: number | null
 }
@@ -175,4 +183,28 @@ export interface ImpostorCase {
 export interface ImpostorPack extends PackBase {
   description?: string
   cases: ImpostorCase[]
+}
+
+export interface DominoCard extends Chemical {
+  isTrap: boolean
+  trapSideProduct?: string
+}
+
+export interface DominoStep {
+  fromSpecies: string
+  toSpecies: string
+  correctCardId: string
+  explanation: string
+  trapIds?: string[]
+}
+
+export interface DominoChain extends PackEntry {
+  startSpecies: string
+  targetSpecies: string
+  steps: DominoStep[]
+  cards: DominoCard[]
+}
+
+export interface DominoPack extends PackBase {
+  chains: DominoChain[]
 }

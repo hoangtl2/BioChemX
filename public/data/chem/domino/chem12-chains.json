@@ -1,0 +1,947 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-chains",
+  "title": "Sáu chuỗi chuyển hóa Hóa 12",
+  "topicTags": [
+    "Ester",
+    "Amine",
+    "Polymer",
+    "Phenol",
+    "Oxi hóa – khử",
+    "Phức chất"
+  ],
+  "updatedAt": "2026-12-26",
+  "chains": [
+    {
+      "id": "ester",
+      "title": "Từ tinh bột đến sodium acetate",
+      "startSpecies": "Tinh bột",
+      "targetSpecies": "\\ce{CH3COONa}",
+      "steps": [
+        {
+          "fromSpecies": "Tinh bột",
+          "toSpecies": "\\ce{C6H12O6}",
+          "correctCardId": "c1-0",
+          "explanation": "Thủy phân hoàn toàn tinh bột trong môi trường acid thu được glucose.",
+          "trapIds": [
+            "c1-1",
+            "c1-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{C6H12O6}",
+          "toSpecies": "\\ce{C2H5OH}",
+          "correctCardId": "c2-0",
+          "explanation": "Một mol glucose lên men tạo hai mol ethanol và hai mol carbon dioxide.",
+          "trapIds": [
+            "c2-1",
+            "c2-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{C2H5OH}",
+          "toSpecies": "\\ce{CH3COOH}",
+          "correctCardId": "c3-0",
+          "explanation": "Vi khuẩn axetic oxi hóa ethanol thành acetic acid và nước.",
+          "trapIds": [
+            "c3-1",
+            "c3-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{CH3COOH}",
+          "toSpecies": "\\ce{CH3COOC2H5}",
+          "correctCardId": "c4-0",
+          "explanation": "Acetic acid và ethanol tạo ethyl acetate và nước trong phản ứng thuận nghịch.",
+          "trapIds": [
+            "c4-1",
+            "c4-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{CH3COOC2H5}",
+          "toSpecies": "\\ce{CH3COONa}",
+          "correctCardId": "c5-0",
+          "explanation": "Xà phòng hóa một mol ethyl acetate cần một mol sodium hydroxide, tạo sodium acetate và ethanol.",
+          "trapIds": [
+            "c5-1",
+            "c5-2"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "c1-0",
+          "label": "Đun nóng",
+          "formula": "\\ce{H2O} , \\ce{H+} ",
+          "isTrap": false
+        },
+        {
+          "id": "c1-1",
+          "label": "Dung dịch iodine",
+          "formula": "\\ce{I2} ",
+          "isTrap": true,
+          "trapSideProduct": "Iodine tạo phức màu xanh tím với amylose, chưa cắt liên kết glycoside."
+        },
+        {
+          "id": "c1-2",
+          "label": "Nước lạnh",
+          "formula": "\\ce{H2O} ",
+          "isTrap": true,
+          "trapSideProduct": "Tinh bột không tự thủy phân thành glucose trong nước lạnh."
+        },
+        {
+          "id": "c2-0",
+          "label": "Yếm khí, 30–35 °C",
+          "formula": "Men rượu",
+          "isTrap": false
+        },
+        {
+          "id": "c2-1",
+          "label": "Nước brom",
+          "formula": "\\ce{Br2} ",
+          "isTrap": true,
+          "trapSideProduct": "Nước brom oxi hóa glucose thành gluconic acid."
+        },
+        {
+          "id": "c2-2",
+          "label": "Nickel, đun nóng",
+          "formula": "\\ce{H2} ",
+          "isTrap": true,
+          "trapSideProduct": "Khử nhóm aldehyde của dạng mạch hở thu được sorbitol."
+        },
+        {
+          "id": "c3-0",
+          "label": "Men giấm, thoáng khí",
+          "formula": "\\ce{O2} ",
+          "isTrap": false
+        },
+        {
+          "id": "c3-1",
+          "label": "Đặc, 170 °C",
+          "formula": "\\ce{H2SO4} ",
+          "isTrap": true,
+          "trapSideProduct": "Ethanol tách nước tạo ethylene."
+        },
+        {
+          "id": "c3-2",
+          "label": "Đun nóng, tách hơi ngay",
+          "formula": "\\ce{CuO} ",
+          "isTrap": true,
+          "trapSideProduct": "Ethanol bị oxi hóa thành acetaldehyde, copper(II) oxide bị khử thành đồng."
+        },
+        {
+          "id": "c4-0",
+          "label": "Sulfuric acid đặc, đun nóng",
+          "formula": "\\ce{C2H5OH} ",
+          "isTrap": false
+        },
+        {
+          "id": "c4-1",
+          "label": "Sulfuric acid đặc, đun nóng",
+          "formula": "\\ce{CH3OH} ",
+          "isTrap": true,
+          "trapSideProduct": "Methanol tạo methyl acetate, thiếu một nguyên tử carbon so với ester cần tìm."
+        },
+        {
+          "id": "c4-2",
+          "label": "Dung dịch loãng",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Acid bị trung hòa thành sodium acetate và nước."
+        },
+        {
+          "id": "c5-0",
+          "label": "Dung dịch, đun nóng",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": false
+        },
+        {
+          "id": "c5-1",
+          "label": "Loãng, đun nóng",
+          "formula": "\\ce{HCl} ",
+          "isTrap": true,
+          "trapSideProduct": "Thủy phân trong acid tạo acetic acid và ethanol, không có ion natri."
+        },
+        {
+          "id": "c5-2",
+          "label": "Dung dịch, đun nóng",
+          "formula": "\\ce{KOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Muối thu được là potassium acetate."
+        }
+      ]
+    },
+    {
+      "id": "amine",
+      "title": "Aniline và phản ứng thế trên vòng thơm",
+      "startSpecies": "\\ce{C6H6}",
+      "targetSpecies": "\\ce{C6H2Br3NH2}",
+      "steps": [
+        {
+          "fromSpecies": "\\ce{C6H6}",
+          "toSpecies": "\\ce{C6H5NO2}",
+          "correctCardId": "c1-0",
+          "explanation": "Nhóm nitro thế một nguyên tử hydrogen trên vòng benzene.",
+          "trapIds": [
+            "c1-1",
+            "c1-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{C6H5NO2}",
+          "toSpecies": "\\ce{C6H5NH2}",
+          "correctCardId": "c2-0",
+          "explanation": "Khử chọn lọc nhóm nitro bằng ba mol hydrogen trên mỗi mol nitrobenzenee tạo aniline và nước.",
+          "trapIds": [
+            "c2-1",
+            "c2-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{C6H5NH2}",
+          "toSpecies": "\\ce{C6H5NH3Cl}",
+          "correctCardId": "c3-0",
+          "explanation": "Aniline nhận proton tạo muối phenylammonium chloride tan.",
+          "trapIds": [
+            "c3-1",
+            "c3-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{C6H5NH3Cl}",
+          "toSpecies": "\\ce{C6H5NH2}",
+          "correctCardId": "c4-0",
+          "explanation": "Ion hydroxide nhận proton từ ion phenylammonium, giải phóng aniline.",
+          "trapIds": [
+            "c4-1",
+            "c4-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{C6H5NH2}",
+          "toSpecies": "\\ce{C6H2Br3NH2}",
+          "correctCardId": "c5-0",
+          "explanation": "Nhóm amineo hoạt hóa vòng, định hướng thế ở các vị trí 2, 4 và 6. Kết tủa trắng là 2,4,6-tribromoanilinee.",
+          "trapIds": [
+            "c5-1",
+            "c5-2"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "c1-0",
+          "label": "Đặc, sulfuric acid đặc, 50–60 °C",
+          "formula": "\\ce{HNO3} ",
+          "isTrap": false
+        },
+        {
+          "id": "c1-1",
+          "label": "Khan, xúc tác iron(III) bromide",
+          "formula": "\\ce{Br2} ",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng thế tạo bromobenzenee và hydrogen bromide."
+        },
+        {
+          "id": "c1-2",
+          "label": "Nickel, nhiệt độ và áp suất cao",
+          "formula": "\\ce{H2} ",
+          "isTrap": true,
+          "trapSideProduct": "Hydrogen hóa hoàn toàn vòng benzene tạo cyclohexane."
+        },
+        {
+          "id": "c2-0",
+          "label": "Nickel, đun nóng vừa phải",
+          "formula": "\\ce{H2} ",
+          "isTrap": false
+        },
+        {
+          "id": "c2-1",
+          "label": "Đặc, sulfuric acid đặc, đun nóng mạnh",
+          "formula": "\\ce{HNO3} ",
+          "isTrap": true,
+          "trapSideProduct": "Nitro hóa tiếp cho chủ yếu 1,3-dinitrobenzeneee."
+        },
+        {
+          "id": "c2-2",
+          "label": "Loãng, để nguội",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Kiềm loãng không khử nhóm nitro thành nhóm amineo."
+        },
+        {
+          "id": "c3-0",
+          "label": "Dung dịch loãng",
+          "formula": "\\ce{HCl} ",
+          "isTrap": false
+        },
+        {
+          "id": "c3-1",
+          "label": "Nước brom dư",
+          "formula": "\\ce{Br2} ",
+          "isTrap": true,
+          "trapSideProduct": "Aniline tạo kết tủa trắng 2,4,6-tribromoanilinee."
+        },
+        {
+          "id": "c3-2",
+          "label": "Đun ấm",
+          "formula": "\\ce{(CH3CO)2O} ",
+          "isTrap": true,
+          "trapSideProduct": "Nhóm amineo bị acetyl hóa tạo acetanilide."
+        },
+        {
+          "id": "c4-0",
+          "label": "Dung dịch vừa đủ",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": false
+        },
+        {
+          "id": "c4-1",
+          "label": "Trong hydrochloric acid, 0–5 °C",
+          "formula": "\\ce{NaNO2} ",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng diazonium hóa tạo benzeneediazonium chloride."
+        },
+        {
+          "id": "c4-2",
+          "label": "Dung dịch dư",
+          "formula": "\\ce{HCl} ",
+          "isTrap": true,
+          "trapSideProduct": "Môi trường acid duy trì dạng phenylammonium, không giải phóng base tự do."
+        },
+        {
+          "id": "c5-0",
+          "label": "Nước brom dư",
+          "formula": "\\ce{Br2} ",
+          "isTrap": false
+        },
+        {
+          "id": "c5-1",
+          "label": "Dung dịch loãng",
+          "formula": "\\ce{HCl} ",
+          "isTrap": true,
+          "trapSideProduct": "Aniline nhận proton, tạo lại phenylammonium chloride."
+        },
+        {
+          "id": "c5-2",
+          "label": "Trong hydrochloric acid, 0–5 °C",
+          "formula": "\\ce{NaNO2} ",
+          "isTrap": true,
+          "trapSideProduct": "Aniline chuyển thành muối benzeneediazonium chloride, không có brom để thế vào vòng."
+        }
+      ]
+    },
+    {
+      "id": "pvc",
+      "title": "Từ methane đến nhựa PVC",
+      "startSpecies": "\\ce{CH3COONa}",
+      "targetSpecies": "PVC",
+      "steps": [
+        {
+          "fromSpecies": "\\ce{CH3COONa}",
+          "toSpecies": "\\ce{CH4}",
+          "correctCardId": "c1-0",
+          "explanation": "Tách nhóm carboxyl của sodium acetate thu được methane và sodium carbonate.",
+          "trapIds": [
+            "c1-1",
+            "c1-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{CH4}",
+          "toSpecies": "\\ce{C2H2}",
+          "correctCardId": "c2-0",
+          "explanation": "Hai phân tử methane tạo một phân tử axethylene và ba phân tử hydrogen. Làm lạnh nhanh hạn chế axethylene phân hủy.",
+          "trapIds": [
+            "c2-1",
+            "c2-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{C2H2}",
+          "toSpecies": "\\ce{CH2=CHCl}",
+          "correctCardId": "c3-0",
+          "explanation": "Cộng một phân tử hydrogen chloride vào liên kết ba tạo vinyl chloride.",
+          "trapIds": [
+            "c3-1",
+            "c3-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{CH2=CHCl}",
+          "toSpecies": "PVC",
+          "correctCardId": "c4-0",
+          "explanation": "Liên kết đôi mở ra tạo mạch poli(vinyl chloride) với mắt xích \\ce{-CH2-CHCl-} .",
+          "trapIds": [
+            "c4-1",
+            "c4-2"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "c1-0",
+          "label": "Vôi tôi xút, nung khan",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": false
+        },
+        {
+          "id": "c1-1",
+          "label": "Dung dịch loãng",
+          "formula": "\\ce{HCl} ",
+          "isTrap": true,
+          "trapSideProduct": "Acid hóa muối tạo acetic acid và sodium chloride."
+        },
+        {
+          "id": "c1-2",
+          "label": "Dung dịch loãng, để nguội",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Muối axetat không bị tách carboxyl trong kiềm loãng ở nhiệt độ thường."
+        },
+        {
+          "id": "c2-0",
+          "label": "1 500 °C, làm lạnh nhanh",
+          "formula": "Nhiệt phân",
+          "isTrap": false
+        },
+        {
+          "id": "c2-1",
+          "label": "Dư, đốt cháy",
+          "formula": "\\ce{O2} ",
+          "isTrap": true,
+          "trapSideProduct": "Cháy hoàn toàn tạo carbon dioxide và nước."
+        },
+        {
+          "id": "c2-2",
+          "label": "Methane dư, chiếu sáng",
+          "formula": "\\ce{Cl2} ",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng thế ưu tiên tạo chloromethane và hydrogen chloride."
+        },
+        {
+          "id": "c3-0",
+          "label": "Một đương lượng, xúc tác mercury(II) chloride, đun nóng",
+          "formula": "\\ce{HCl} ",
+          "isTrap": false
+        },
+        {
+          "id": "c3-1",
+          "label": "Kẽm axetat, đun nóng",
+          "formula": "\\ce{CH3COOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Cộng acetic acid tạo vinyl acetate, nguyên liệu sản xuất poli(vinyl acetate)."
+        },
+        {
+          "id": "c3-2",
+          "label": "Thủy ngân(II) sunfat, sulfuric acid, đun nóng",
+          "formula": "\\ce{H2O} ",
+          "isTrap": true,
+          "trapSideProduct": "Enol sinh ra chuyển hóa thành acetaldehyde."
+        },
+        {
+          "id": "c4-0",
+          "label": "Chất khơi mào gốc tự do, gia nhiệt",
+          "formula": "Trùng hợp",
+          "isTrap": false
+        },
+        {
+          "id": "c4-1",
+          "label": "Dung môi trơ, tránh sáng",
+          "formula": "\\ce{Br2} ",
+          "isTrap": true,
+          "trapSideProduct": "Brom cộng vào liên kết đôi tạo \\ce{CH2BrCHBrCl} ."
+        },
+        {
+          "id": "c4-2",
+          "label": "Xúc tác thích hợp, đun nóng",
+          "formula": "\\ce{HCl} ",
+          "isTrap": true,
+          "trapSideProduct": "Cộng hydrogen chloride theo quy tắc Markovnikov cho chủ yếu 1,1-dichloroethane."
+        }
+      ]
+    },
+    {
+      "id": "phenol",
+      "title": "Phenol và ester của phenol",
+      "startSpecies": "\\ce{C6H6}",
+      "targetSpecies": "\\ce{C6H5ONa}",
+      "steps": [
+        {
+          "fromSpecies": "\\ce{C6H6}",
+          "toSpecies": "\\ce{C6H5Br}",
+          "correctCardId": "c1-0",
+          "explanation": "Brom thế một nguyên tử hydrogen trên vòng tạo bromobenzenee.",
+          "trapIds": [
+            "c1-1",
+            "c1-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{C6H5Br}",
+          "toSpecies": "\\ce{C6H5ONa}",
+          "correctCardId": "c2-0",
+          "explanation": "Thế brom bằng nhóm hydroxyl trong điều kiện mạnh. Kiềm dư chuyển phenol thành sodium phenolate.",
+          "trapIds": [
+            "c2-1",
+            "c2-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{C6H5ONa}",
+          "toSpecies": "\\ce{C6H5OH}",
+          "correctCardId": "c3-0",
+          "explanation": "Ion phenolat nhận proton tạo phenol, một acid yếu.",
+          "trapIds": [
+            "c3-1",
+            "c3-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{C6H5OH}",
+          "toSpecies": "\\ce{CH3COOC6H5}",
+          "correctCardId": "c4-0",
+          "explanation": "Acetic anhydride acetyl hóa nhóm hydroxyl của phenol tạo phenyl acetate.",
+          "trapIds": [
+            "c4-1",
+            "c4-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{CH3COOC6H5}",
+          "toSpecies": "\\ce{C6H5ONa}",
+          "correctCardId": "c5-0",
+          "explanation": "Một mol phenyl acetate tiêu thụ hai mol kiềm, tạo sodium acetate, sodium phenolate và nước. Etyl axetat chỉ cần một mol kiềm.",
+          "trapIds": [
+            "c5-1",
+            "c5-2"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "c1-0",
+          "label": "Khan, xúc tác iron(III) bromide",
+          "formula": "\\ce{Br2} ",
+          "isTrap": false
+        },
+        {
+          "id": "c1-1",
+          "label": "Nước brom, không xúc tác",
+          "formula": "\\ce{Br2} ",
+          "isTrap": true,
+          "trapSideProduct": "Benzene không phản ứng với nước brom ở điều kiện thường. Brom có thể phân bố vào lớp benzene."
+        },
+        {
+          "id": "c1-2",
+          "label": "Xúc tác iron(III) chloride",
+          "formula": "\\ce{Cl2} ",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng thế tạo chlorobenzenee."
+        },
+        {
+          "id": "c2-0",
+          "label": "Đặc, dư, nhiệt độ và áp suất cao",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": false
+        },
+        {
+          "id": "c2-1",
+          "label": "Loãng, nhiệt độ thường",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Liên kết carbon–brom trên vòng thơm bền, bromobenzenee không bị thủy phân trong điều kiện này."
+        },
+        {
+          "id": "c2-2",
+          "label": "Ether khan",
+          "formula": "\\ce{Mg} ",
+          "isTrap": true,
+          "trapSideProduct": "Magnesium chèn vào liên kết carbon–brom, tạo phenylmagnesium bromide."
+        },
+        {
+          "id": "c3-0",
+          "label": "Dung dịch vừa đủ",
+          "formula": "\\ce{HCl} ",
+          "isTrap": false
+        },
+        {
+          "id": "c3-1",
+          "label": "Dung dịch dư",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Kiềm duy trì dạng phenolat, không giải phóng phenol."
+        },
+        {
+          "id": "c3-2",
+          "label": "Đun ấm trong dung môi thích hợp",
+          "formula": "\\ce{CH3I} ",
+          "isTrap": true,
+          "trapSideProduct": "Ion phenolat thế iodide tạo methoxybenzenee, một ether."
+        },
+        {
+          "id": "c4-0",
+          "label": "Xúc tác pyridine",
+          "formula": "\\ce{(CH3CO)2O} ",
+          "isTrap": false
+        },
+        {
+          "id": "c4-1",
+          "label": "Trộn ở nhiệt độ thường",
+          "formula": "\\ce{CH3COOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Phenol không tạo lượng ester đáng kể với acetic acid trong điều kiện này."
+        },
+        {
+          "id": "c4-2",
+          "label": "Nước brom dư",
+          "formula": "\\ce{Br2} ",
+          "isTrap": true,
+          "trapSideProduct": "Vòng thơm bị thế tạo kết tủa trắng 2,4,6-tribromophenol."
+        },
+        {
+          "id": "c5-0",
+          "label": "Hai đương lượng, đun nóng",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": false
+        },
+        {
+          "id": "c5-1",
+          "label": "Loãng, đun nóng",
+          "formula": "\\ce{HCl} ",
+          "isTrap": true,
+          "trapSideProduct": "Thủy phân trong acid tạo phenol và acetic acid, không tạo muối natri."
+        },
+        {
+          "id": "c5-2",
+          "label": "Hai đương lượng, đun nóng",
+          "formula": "\\ce{KOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Thu được potassium phenolate và potassium acetate, không có ion natri."
+        }
+      ]
+    },
+    {
+      "id": "pyrite",
+      "title": "Từ quặng pyrite đến kết tủa sắt(III)",
+      "startSpecies": "\\ce{FeS2}",
+      "targetSpecies": "\\ce{Fe(OH)3}",
+      "steps": [
+        {
+          "fromSpecies": "\\ce{FeS2}",
+          "toSpecies": "\\ce{SO2}",
+          "correctCardId": "c1-0",
+          "explanation": "Khi nung quặng pyrite, lưu huỳnh bị oxi hóa thành sulfur dioxide, chất rắn thu được là iron(III) oxide.",
+          "trapIds": [
+            "c1-1",
+            "c1-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{SO2}",
+          "toSpecies": "\\ce{SO3}",
+          "correctCardId": "c2-0",
+          "explanation": "Lưu huỳnh tăng số oxi hóa từ +4 lên +6 trong phản ứng thuận nghịch tạo sulfur trioxide.",
+          "trapIds": [
+            "c2-1",
+            "c2-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{SO3}",
+          "toSpecies": "\\ce{H2SO4}",
+          "correctCardId": "c3-0",
+          "explanation": "Sulfur trioxide kết hợp với nước tạo sulfuric acid. Trong công nghiệp, người ta hấp thụ khí vào acid đặc rồi pha loãng oleum để tránh sương acid.",
+          "trapIds": [
+            "c3-1",
+            "c3-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{H2SO4}",
+          "toSpecies": "\\ce{Fe2(SO4)3}",
+          "correctCardId": "c4-0",
+          "explanation": "Sắt(III) oxide tác dụng với acid tạo iron(III) sulfate và nước, số oxi hóa của sắt không đổi.",
+          "trapIds": [
+            "c4-1",
+            "c4-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{Fe2(SO4)3}",
+          "toSpecies": "\\ce{Fe(OH)3}",
+          "correctCardId": "c5-0",
+          "explanation": "Mỗi ion sắt(III) kết hợp với ba ion hydroxide tạo kết tủa nâu đỏ.",
+          "trapIds": [
+            "c5-1",
+            "c5-2"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "c1-0",
+          "label": "Nung trong không khí dư",
+          "formula": "\\ce{O2} ",
+          "isTrap": false
+        },
+        {
+          "id": "c1-1",
+          "label": "Loãng, nhiệt độ thường",
+          "formula": "\\ce{HCl} ",
+          "isTrap": true,
+          "trapSideProduct": "Pyrite không phản ứng đáng kể với hydrochloric acid loãng, khác với iron(II) sulfide."
+        },
+        {
+          "id": "c1-2",
+          "label": "Nung mạnh, không có oxi",
+          "formula": "\\ce{N2} ",
+          "isTrap": true,
+          "trapSideProduct": "Pyrite phân hủy thành sunfua sắt nghèo lưu huỳnh hơn và hơi lưu huỳnh."
+        },
+        {
+          "id": "c2-0",
+          "label": "Xúc tác vanadium(V) oxide, khoảng 450 °C",
+          "formula": "\\ce{O2} ",
+          "isTrap": false
+        },
+        {
+          "id": "c2-1",
+          "label": "Tỉ lệ mol 2 trên 1 với khí ban đầu",
+          "formula": "\\ce{H2S} ",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng oxi hóa – khử tạo lưu huỳnh và nước."
+        },
+        {
+          "id": "c2-2",
+          "label": "Dung dịch dư",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Khí bị hấp thụ tạo sodium sulfite và nước."
+        },
+        {
+          "id": "c3-0",
+          "label": "Hydrate hóa theo phương trình tổng quát",
+          "formula": "\\ce{H2O} ",
+          "isTrap": false
+        },
+        {
+          "id": "c3-1",
+          "label": "Khan",
+          "formula": "\\ce{CaO} ",
+          "isTrap": true,
+          "trapSideProduct": "Oxide base kết hợp với oxide acid tạo calcium sulfate."
+        },
+        {
+          "id": "c3-2",
+          "label": "Dung dịch dư",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Trung hòa oxide acid bằng kiềm dư thu được sodium sulfate và nước."
+        },
+        {
+          "id": "c4-0",
+          "label": "Acid loãng, đun ấm",
+          "formula": "\\ce{Fe2O3} ",
+          "isTrap": false
+        },
+        {
+          "id": "c4-1",
+          "label": "Acid loãng, không có không khí",
+          "formula": "\\ce{Fe} ",
+          "isTrap": true,
+          "trapSideProduct": "Sắt tan tạo iron(II) sulfate và khí hydrogen."
+        },
+        {
+          "id": "c4-2",
+          "label": "Acid đặc, nguội",
+          "formula": "\\ce{Fe} ",
+          "isTrap": true,
+          "trapSideProduct": "Sắt bị thụ động hóa nên không tạo lượng muối đáng kể."
+        },
+        {
+          "id": "c5-0",
+          "label": "Dung dịch vừa đủ",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": false
+        },
+        {
+          "id": "c5-1",
+          "label": "Dung dịch vừa đủ",
+          "formula": "\\ce{BaCl2} ",
+          "isTrap": true,
+          "trapSideProduct": "Ion bari tạo kết tủa trắng barium sulfate, ion sắt(III) vẫn ở trong dung dịch."
+        },
+        {
+          "id": "c5-2",
+          "label": "Bột sắt dư",
+          "formula": "\\ce{Fe} ",
+          "isTrap": true,
+          "trapSideProduct": "Sắt kim loại khử ion sắt(III) thành ion sắt(II), tạo iron(II) sulfate."
+        }
+      ]
+    },
+    {
+      "id": "dong",
+      "title": "Đồng và phức chất xanh thẫm",
+      "startSpecies": "\\ce{Cu}",
+      "targetSpecies": "\\ce{[Cu(NH3)4](OH)2}",
+      "steps": [
+        {
+          "fromSpecies": "\\ce{Cu}",
+          "toSpecies": "\\ce{Cu(NO3)2}",
+          "correctCardId": "c1-0",
+          "explanation": "Đồng bị oxi hóa thành copper(II) nitrate, đồng thời tạo khí nitrogen dioxide nâu đỏ và nước.",
+          "trapIds": [
+            "c1-1",
+            "c1-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{Cu(NO3)2}",
+          "toSpecies": "\\ce{CuO}",
+          "correctCardId": "c2-0",
+          "explanation": "Đồng(II) nitrat phân hủy tạo copper(II) oxide màu đen, nitrogen dioxide và oxi.",
+          "trapIds": [
+            "c2-1",
+            "c2-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{CuO}",
+          "toSpecies": "\\ce{CuSO4}",
+          "correctCardId": "c3-0",
+          "explanation": "Đồng(II) oxide là oxide base, tác dụng với sulfuric acid tạo copper(II) sulfate và nước.",
+          "trapIds": [
+            "c3-1",
+            "c3-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{CuSO4}",
+          "toSpecies": "\\ce{Cu(OH)2}",
+          "correctCardId": "c4-0",
+          "explanation": "Ion đồng(II) kết hợp với hai ion hydroxide tạo kết tủa xanh.",
+          "trapIds": [
+            "c4-1",
+            "c4-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{Cu(OH)2}",
+          "toSpecies": "\\ce{[Cu(NH3)4](OH)2}",
+          "correctCardId": "c5-0",
+          "explanation": "Kết tủa tan tạo dung dịch xanh thẫm. Công thức đích viết gọn, trong nước ion phức còn có hai phối tử nước, \\ce{[Cu(NH3)4(H2O)2]^2+} .",
+          "trapIds": [
+            "c5-1",
+            "c5-2"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "c1-0",
+          "label": "Đặc",
+          "formula": "\\ce{HNO3} ",
+          "isTrap": false
+        },
+        {
+          "id": "c1-1",
+          "label": "Loãng, không có oxi",
+          "formula": "\\ce{HCl} ",
+          "isTrap": true,
+          "trapSideProduct": "Đồng không đẩy được hydrogen khỏi hydrochloric acid loãng."
+        },
+        {
+          "id": "c1-2",
+          "label": "Đặc, nóng",
+          "formula": "\\ce{H2SO4} ",
+          "isTrap": true,
+          "trapSideProduct": "Đồng tạo copper(II) sulfate, sulfur dioxide và nước."
+        },
+        {
+          "id": "c2-0",
+          "label": "Cô cạn rồi nung",
+          "formula": "Nhiệt phân",
+          "isTrap": false
+        },
+        {
+          "id": "c2-1",
+          "label": "Dung dịch, không đun nóng",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Thu được kết tủa xanh copper(II) hydroxide. Cần đun nóng để chuyển thành oxide."
+        },
+        {
+          "id": "c2-2",
+          "label": "Cho vào dung dịch",
+          "formula": "\\ce{Fe} ",
+          "isTrap": true,
+          "trapSideProduct": "Sắt đẩy đồng khỏi muối, tạo đồng kim loại và iron(II) nitrate."
+        },
+        {
+          "id": "c3-0",
+          "label": "Loãng, đun ấm",
+          "formula": "\\ce{H2SO4} ",
+          "isTrap": false
+        },
+        {
+          "id": "c3-1",
+          "label": "Loãng",
+          "formula": "\\ce{HCl} ",
+          "isTrap": true,
+          "trapSideProduct": "Oxide tan tạo copper(II) chloride và nước."
+        },
+        {
+          "id": "c3-2",
+          "label": "Đun nóng",
+          "formula": "\\ce{H2} ",
+          "isTrap": true,
+          "trapSideProduct": "Hydrogen khử oxide thành đồng kim loại và tạo nước."
+        },
+        {
+          "id": "c4-0",
+          "label": "Dung dịch vừa đủ, để nguội",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": false
+        },
+        {
+          "id": "c4-1",
+          "label": "Thêm rồi đun sôi",
+          "formula": "\\ce{NaOH} ",
+          "isTrap": true,
+          "trapSideProduct": "Kết tủa copper(II) hydroxide phân hủy thành copper(II) oxide đen và nước."
+        },
+        {
+          "id": "c4-2",
+          "label": "Dung dịch dư",
+          "formula": "\\ce{NH3} ",
+          "isTrap": true,
+          "trapSideProduct": "Kết tủa ban đầu tan trong ammonia dư tạo phức đồng(II) màu xanh thẫm."
+        },
+        {
+          "id": "c5-0",
+          "label": "Dung dịch dư",
+          "formula": "\\ce{NH3} ",
+          "isTrap": false
+        },
+        {
+          "id": "c5-1",
+          "label": "Loãng, vừa đủ",
+          "formula": "\\ce{H2SO4} ",
+          "isTrap": true,
+          "trapSideProduct": "Kết tủa tan do trung hòa, tạo lại copper(II) sulfate và nước."
+        },
+        {
+          "id": "c5-2",
+          "label": "Đun nóng, không thêm thuốc thử",
+          "formula": "Nhiệt",
+          "isTrap": true,
+          "trapSideProduct": "Hydroxide phân hủy thành copper(II) oxide màu đen và nước."
+        }
+      ]
+    }
+  ]
+}

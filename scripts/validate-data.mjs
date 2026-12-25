@@ -3,6 +3,7 @@ import { resolve, sep } from 'node:path'
 
 const root = resolve('public/data')
 const folders = { bossExams: 'boss-exams', detectivePacks: 'detective', impostorPacks: 'impostor' }
+const optionalFolders = { dominoPacks: 'domino', memoryPacks: 'memory', electrochemPacks: 'electrochem', equilibriumPacks: 'equilibrium' }
 const expected = new Map([['chem', 'active'], ['bio', 'coming_soon']])
 const text = value => typeof value === 'string' && value.trim() !== ''
 const identifier = value => text(value) && /^[\w-]+$/.test(value)
@@ -54,11 +55,37 @@ function images(value, subject) {
   }
 }
 
+function domino(data) {
+  for (const chain of entries(data.chains, 'chains')) {
+    const { id, steps, startSpecies, targetSpecies } = chain
+    check([chain.title, startSpecies, targetSpecies].every(text) && Array.isArray(steps) && steps.length, id + ': thiếu dữ kiện')
+    const cards = entries(chain.cards, 'cards')
+    for (const card of cards) {
+      check(text(card.label) && text(card.formula) && typeof card.isTrap === 'boolean'
+        && (!card.isTrap || text(card.trapSideProduct)), id + ': thẻ sai hoặc thiếu giải thích ' + card.id)
+    }
+    const traps = cards.filter(c => c.isTrap).map(c => c.id)
+    let previous = startSpecies
+    for (const step of steps) {
+      check(step.fromSpecies === previous && text(step.toSpecies) && text(step.explanation), id + ': đứt chuỗi hoặc thiếu giải thích')
+      check(cards.some(c => !c.isTrap && c.id === step.correctCardId), id + ': sai thẻ đáp án')
+      const choices = step.trapIds === undefined ? traps : step.trapIds
+      check(Array.isArray(choices) && choices.length && choices.every(t => traps.includes(t))
+        && new Set(choices).size === choices.length, id + ': sai thẻ bẫy')
+      previous = step.toSpecies
+    }
+    check(previous === targetSpecies, id + ': sai chất đích')
+  }
+  check(data.chains.length, 'Thiếu chuỗi')
+}
+
 function pack(data, entry, subject, kind) {
   check(data.id === entry.id && data.subject === subject, 'id hoặc subject không khớp manifest')
   check(text(data.title) && Array.isArray(data.topicTags) && data.topicTags.every(text)
     && text(data.updatedAt) && Number.isFinite(Date.parse(data.updatedAt)), 'Kiểm tra title, topicTags, updatedAt')
   images(data, subject)
+  if (kind === 'dominoPacks') return domino(data)
+  if (kind in optionalFolders) return
   if (kind !== 'bossExams') {
     check(entries(data.cases, 'cases').length, 'Thiếu hồ sơ')
     if (kind === 'detectivePacks') {
@@ -121,7 +148,8 @@ for (const dir of readdirSync(root, { withFileTypes: true })) {
 for (const subject of expected.keys()) {
   validate(subject + '/manifest.json', manifest => {
     check(manifest.subject === subject, 'Sai subject')
-    for (const [kind, folder] of Object.entries(folders)) {
+    for (const [kind, folder] of Object.entries({ ...folders, ...optionalFolders })) {
+      if (kind in optionalFolders && !(kind in manifest)) continue
       for (const entry of entries(manifest[kind], kind)) {
         check(text(entry.title), entry.id + ': thiếu title')
         const path = folder + '/' + entry.id + '.json'

@@ -6,6 +6,7 @@ import { ThemeProvider } from './ThemeContext'
 
 const DetectiveLab = lazy(() => import('../games/shared/detective/DetectiveLab'))
 const ImpostorGame = lazy(() => import('../games/shared/impostor/ImpostorGame'))
+const DominoGame = lazy(() => import('../games/chem/domino/DominoGame'))
 const BossGame = lazy(() => import('../games/shared/boss/BossGame'))
 
 export function App() {
@@ -16,6 +17,7 @@ export function App() {
         {page === 'boss' ? <BossGame key={subject.id} subject={subject} examId={examId}/> :
           page === 'detective' ? <DetectiveLab key={subject.id} subject={subject}/> :
           page === 'impostor' ? <ImpostorGame key={subject.id} subject={subject}/> :
+          page === 'domino' ? <DominoGame key={subject.id} subject={subject}/> :
           <HomeHub key={subject.id} subject={subject}/>}
       </Suspense>
     </Layout>

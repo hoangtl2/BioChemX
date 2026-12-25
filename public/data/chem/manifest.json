@@ -18,5 +18,14 @@
       "id": "chem12-traps",
       "title": "Tìm lỗi sai • Sáu bẫy HSG Hóa 12"
     }
-  ]
+  ],
+  "dominoPacks": [
+    {
+      "id": "chem12-chains",
+      "title": "Sáu chuỗi chuyển hóa Hóa 12"
+    }
+  ],
+  "memoryPacks": [],
+  "electrochemPacks": [],
+  "equilibriumPacks": []
 }

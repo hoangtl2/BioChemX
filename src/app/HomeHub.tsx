@@ -2,14 +2,15 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, ChartNoAxesColumn, Crosshair, FilePenLine, Search, Flame, Swords, Trophy, Zap } from 'lucide-react'
 import { contentRepository, progressStore } from '../services'
 import type { PackEntry, Snapshot } from '../services/types'
-import type { SubjectConfig } from '../subjects/types'
+import type { GameId, SubjectConfig } from '../subjects/types'
 import { Illustration } from './Illustration'
 
 type Exam = PackEntry & { resume: boolean }
+type QuickGameId = Exclude<GameId, 'boss'>
 
 export function HomeHub({ subject }: { subject: SubjectConfig }) {
   const [stats, setStats] = useState<Snapshot>()
-  const [counts, setCounts] = useState<{ detective: number; impostor: number }>()
+  const [counts, setCounts] = useState<Partial<Record<QuickGameId, number>>>()
   const [exams, setExams] = useState<Exam[]>()
   const [error, setError] = useState('')
   const [attempt, retry] = useState(0)
@@ -25,7 +26,14 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
     }).catch(() => { if (active) setError('Không thể đọc tiến độ.') })
     contentRepository.getManifest(id).then(async m => {
       if (!active) return
-      setCounts({ detective: m.detectivePacks.length, impostor: m.impostorPacks.length })
+      setCounts({
+        detective: m.detectivePacks.length,
+        impostor: m.impostorPacks.length,
+        domino: m.dominoPacks?.length ?? 0,
+        memory: m.memoryPacks?.length ?? 0,
+        electrochem: m.electrochemPacks?.length ?? 0,
+        equilibrium: m.equilibriumPacks?.length ?? 0,
+      })
       const list = await Promise.all(m.bossExams.map(async exam => ({
         ...exam, resume: !!(await progressStore.getBossCheckpoint(id, exam.id)),
       })))

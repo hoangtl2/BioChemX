@@ -1,0 +1,51 @@
+.dm { max-width: 960px; margin: 2rem auto; display: grid; gap: 1rem; grid-template-columns: minmax(0,1fr) }
+.dm h1 { font-size: clamp(1.6rem,4vw,2.4rem) }
+.dm h2 { font-size: 1.2rem }
+.dm :is(button,select), .dm-result, .dm-line {
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: .8rem 1rem;
+  background: var(--bg-surface);
+  min-height: 48px;
+  min-width: 48px;
+  max-width: 100%;
+}
+.dm button, .dm-row, .dm-line, .dm-line > div, .dm-meter, .dm-note {
+  display: flex; gap: .65rem; align-items: center;
+}
+.dm-row, .dm-line { flex-wrap: wrap }
+.dm button:hover, .dm button[aria-pressed=true], .dm-line [aria-current] {
+  background: var(--soft); color: var(--accent-primary); border-color: currentColor;
+}
+.dm-chain { text-align: left }
+.dm-chain small, .dm-meter {
+  margin-left: auto; border-radius: 24px; padding: .35rem .7rem;
+  background: var(--soft); color: var(--accent-primary); flex: none;
+}
+.dm svg { flex: none; width: 20px }
+.dm-line { justify-content: center; background: var(--bg-surface-muted) }
+.dm-line > div { padding: .4rem; border-radius: 10px; max-width: 100% }
+.dm-link { display: grid; justify-items: center; font-size: .85rem; font-weight: bold; min-width: 36px }
+.dm-line [aria-current] .dm-link { border: 1px dashed; border-radius: 8px }
+.dm-tray { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: .8rem }
+.dm-tray button { flex-direction: column; border-bottom-width: 4px; justify-content: center }
+.dm-tray strong { color: var(--accent-primary); font-size: 1.1rem }
+.dm-note { padding: 1rem; border-radius: 12px; background: var(--accent-success-soft) }
+.dm-note svg { color: var(--accent-success); width: 32px; height: 32px }
+.dm-error { background: var(--accent-danger-soft) }
+.dm-error svg { color: var(--accent-danger) }
+.dm-result { display: grid; justify-items: center; gap: .75rem }
+.dm-result svg { width: 40px; height: 40px; color: var(--accent-amber) }
+@media (prefers-reduced-motion: no-preference) {
+  .dm-error svg { animation: dm-shake .36s ease-in-out }
+}
+@keyframes dm-shake {
+  20%,60% { transform: translateX(-4px) rotate(-20deg) }
+  40%,80% { transform: translateX(4px) rotate(20deg) }
+}
+@media (max-width: 560px) {
+  .dm-chain { flex-wrap: wrap }
+  .dm-chain span:nth-child(2) { flex: 1 1 75% }
+  .dm-row button { flex: 1 }
+  .dm-row h2 { order: 3; width: 100% }
+}

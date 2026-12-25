@@ -1,14 +1,15 @@
 import type {
-  BossExam, DetectivePack, ImpostorPack, SubjectManifest as Manifest, ProgressSnapshot as Snapshot,
+  BossExam, DominoPack, DetectivePack, ImpostorPack, SubjectManifest as Manifest, ProgressSnapshot as Snapshot,
 } from '../domain/schemas'
 export type { Manifest, Snapshot }
 export type { PackEntry } from '../domain/schemas'
-export type Pack = BossExam | DetectivePack | ImpostorPack
-import type { SubjectId, SubjectInfo } from '../subjects/types'
+export type Pack = BossExam | DetectivePack | ImpostorPack | DominoPack
+import type { GameId, SubjectId, SubjectInfo } from '../subjects/types'
 
 export interface ContentRepository {
   getSubjects(): Promise<SubjectInfo[]>
   getManifest(subjectId: SubjectId): Promise<Manifest>
+  getDominoPack(subjectId: SubjectId, packId: string): Promise<DominoPack>
   getBossExam(subjectId: SubjectId, examId: string): Promise<BossExam>
   getDetectivePack(subjectId: SubjectId, packId: string): Promise<DetectivePack>
   getImpostorPack(subjectId: SubjectId, packId: string): Promise<ImpostorPack>
@@ -23,5 +24,6 @@ export interface ProgressStore {
   clearBossCheckpoint(subjectId: SubjectId, examId: string): Promise<void>
   recordDetectiveBest(subjectId: SubjectId, packId: string, caseId: string, score: number): Promise<void>
   recordImpostorBest(subjectId: SubjectId, packId: string, caseId: string, score: number): Promise<void>
+  recordGameBest(subjectId: SubjectId, game: Exclude<GameId, 'boss'>, packId: string, itemId: string, score: number): Promise<void>
   touchStudyDay(subjectId: SubjectId): Promise<void>
 }

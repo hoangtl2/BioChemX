@@ -12,5 +12,6 @@ export const chem: SubjectConfig = {
     { id: 'boss', label: 'Đánh Boss', title: 'Đánh Boss Theo Phase', description: 'Chinh phục cả đề HSG hoặc chọn từng phần để luyện riêng.' },
     { id: 'detective', label: 'Thám Tử', title: 'Thám Tử Phòng Lab', description: 'Đọc phổ, chọn thuốc thử và tìm tên chất trong lọ mất nhãn.' },
     { id: 'impostor', label: 'Kẻ Mạo Danh', title: 'Tìm Kẻ Mạo Danh', description: 'Đóng vai giám khảo, khoanh lỗi sai và sửa lại lời giải.' },
+    { id: 'domino', label: 'Domino', title: 'Domino Chuỗi Phản Ứng', description: 'Chọn tác nhân, tránh bẫy và nối từng mắt xích phản ứng.' },
   ],
 }
