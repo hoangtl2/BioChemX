@@ -224,3 +224,29 @@ export interface MemoryDeck extends PackEntry {
 export interface MemoryPack extends PackBase {
   decks: MemoryDeck[]
 }
+
+export interface StandardPotentialEntry { couple: string; e0: number }
+interface CellCase extends PackEntry { prompt: string; explanation: string }
+export interface GalvaniCase extends CellCase {
+  mode: 'galvani'
+  couples: (StandardPotentialEntry & { id: string; metal: string })[]
+  saltBridge: { cation: string; anion: string }
+  targetAnodeId: string
+  targetCathodeId: string
+  targetElectronDir: 'left_to_right' | 'right_to_left'
+  targetVoltage: number
+}
+export interface ElectrolysisCase extends CellCase {
+  mode: 'electrolysis'
+  electrolyte: string
+  electrodeType: 'inert' | 'active_cu'
+  cathodeCandidates: string[]
+  cathodeOrder: string[]
+  anodeCandidates: string[]
+  anodeOrder: string[]
+  productQuestion: { prompt: string; options: string[]; correctIndex: number }
+}
+export interface ElectrochemPack extends PackBase {
+  standardPotentials: StandardPotentialEntry[]
+  cases: (GalvaniCase | ElectrolysisCase)[]
+}

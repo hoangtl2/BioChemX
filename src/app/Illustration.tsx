@@ -3,7 +3,16 @@ import type { GameId } from '../subjects/types'
 export function Illustration({ game }: { game: GameId }) {
   return <svg className="art" viewBox="0 0 180 180" aria-hidden="true" fill="none"
     stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    {game === 'memory' ? <>
+    {game === 'electrochem' ? <>
+      <path d="M41 85V39H139V85"/>
+      <circle cx="90" cy="39" r="21" fill="var(--bg-surface)"/>
+      <path d="M81 31l9 18 9-18M67 120V88Q67 66 90 66T113 88V120" strokeWidth="8"/>
+      {[14, 102].map(x => <g key={x} transform={`translate(${x} 0)`}>
+        <rect x="5" y="104" width="54" height="46" rx="6" fill="currentColor" opacity=".18"/>
+        <path d="M0 82v62q0 10 10 10h44q10 0 10-10V82"/>
+        <path d={x === 14 ? 'M27 74v58' : 'M37 74v58'} strokeWidth="11"/>
+      </g>)}
+    </> : game === 'memory' ? <>
       {[ -1, 1 ].map(side => <g key={side} transform={`translate(${90 + side * 34} 92) rotate(${side * 13})`}>
         <rect x="-33" y="-47" width="66" height="94" rx="10" fill="var(--bg-surface)"/>
         <path d="M5 -25 -16 4H-3L-6 25 16 -5H3Z" fill="currentColor"/>

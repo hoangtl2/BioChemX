@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "id": "chem12-cells",
+  "title": "Pin điện và điện phân",
+  "subject": "chem",
+  "topicTags": [
+    "Điện hóa"
+  ],
+  "updatedAt": "2026-12-26",
+  "standardPotentials": [
+    {
+      "couple": "Mg²⁺/Mg",
+      "e0": -2.356
+    },
+    {
+      "couple": "Al³⁺/Al",
+      "e0": -1.676
+    },
+    {
+      "couple": "Zn²⁺/Zn",
+      "e0": -0.763
+    },
+    {
+      "couple": "Fe²⁺/Fe",
+      "e0": -0.44
+    },
+    {
+      "couple": "Ni²⁺/Ni",
+      "e0": -0.257
+    },
+    {
+      "couple": "Pb²⁺/Pb",
+      "e0": -0.126
+    },
+    {
+      "couple": "2H⁺/H₂",
+      "e0": 0
+    },
+    {
+      "couple": "Cu²⁺/Cu",
+      "e0": 0.34
+    },
+    {
+      "couple": "Fe³⁺/Fe²⁺",
+      "e0": 0.771
+    },
+    {
+      "couple": "Ag⁺/Ag",
+      "e0": 0.799
+    },
+    {
+      "couple": "Au³⁺/Au",
+      "e0": 1.52
+    }
+  ],
+  "cases": [
+    {
+      "id": "zn-cu",
+      "title": "Pin Zn – Cu",
+      "prompt": "Lắp pin tự phát ở điều kiện chuẩn. Xác định chiều electron, chiều chuyển dịch ion và tính E°pin.",
+      "mode": "galvani",
+      "couples": [
+        {
+          "id": "cu",
+          "metal": "Cu",
+          "couple": "Cu²⁺/Cu",
+          "e0": 0.34
+        },
+        {
+          "id": "zn",
+          "metal": "Zn",
+          "couple": "Zn²⁺/Zn",
+          "e0": -0.763
+        }
+      ],
+      "saltBridge": {
+        "cation": "K⁺",
+        "anion": "NO₃⁻"
+      },
+      "targetAnodeId": "zn",
+      "targetCathodeId": "cu",
+      "targetElectronDir": "left_to_right",
+      "targetVoltage": 1.103,
+      "explanation": "Zn có thế khử chuẩn thấp nhất nên bị oxi hóa ở anode. Cu²⁺ nhận electron ở cathode. Electron đi từ Zn đến Cu qua dây dẫn. K⁺ đi về cathode, NO₃⁻ về anode để cân bằng điện tích. E°pin = 0,340 − (-0,763) = 1,103 V."
+    },
+    {
+      "id": "cu-ag",
+      "title": "Pin Cu – Ag",
+      "prompt": "Lắp pin tự phát ở điều kiện chuẩn. Xác định chiều electron, chiều chuyển dịch ion và tính E°pin.",
+      "mode": "galvani",
+      "couples": [
+        {
+          "id": "cu",
+          "metal": "Cu",
+          "couple": "Cu²⁺/Cu",
+          "e0": 0.34
+        },
+        {
+          "id": "ag",
+          "metal": "Ag",
+          "couple": "Ag⁺/Ag",
+          "e0": 0.799
+        }
+      ],
+      "saltBridge": {
+        "cation": "NH₄⁺",
+        "anion": "NO₃⁻"
+      },
+      "targetAnodeId": "cu",
+      "targetCathodeId": "ag",
+      "targetElectronDir": "left_to_right",
+      "targetVoltage": 0.459,
+      "explanation": "Cu có thế khử chuẩn thấp nhất nên bị oxi hóa ở anode. Ag⁺ nhận electron ở cathode. Electron đi từ Cu đến Ag qua dây dẫn. NH₄⁺ đi về cathode, NO₃⁻ về anode để cân bằng điện tích. E°pin = 0,799 − (0,340) = 0,459 V."
+    },
+    {
+      "id": "max",
+      "title": "Pin có E° lớn nhất",
+      "prompt": "Chọn hai trong ba cặp để được suất điện động chuẩn lớn nhất. Xác định chiều electron, chiều chuyển dịch ion và tính E°pin.",
+      "mode": "galvani",
+      "couples": [
+        {
+          "id": "fe",
+          "metal": "Fe",
+          "couple": "Fe²⁺/Fe",
+          "e0": -0.44
+        },
+        {
+          "id": "ag",
+          "metal": "Ag",
+          "couple": "Ag⁺/Ag",
+          "e0": 0.799
+        },
+        {
+          "id": "zn",
+          "metal": "Zn",
+          "couple": "Zn²⁺/Zn",
+          "e0": -0.763
+        }
+      ],
+      "saltBridge": {
+        "cation": "K⁺",
+        "anion": "NO₃⁻"
+      },
+      "targetAnodeId": "zn",
+      "targetCathodeId": "ag",
+      "targetElectronDir": "left_to_right",
+      "targetVoltage": 1.562,
+      "explanation": "Zn có thế khử chuẩn thấp nhất nên bị oxi hóa ở anode. Ag⁺ nhận electron ở cathode. Electron đi từ Zn đến Ag qua dây dẫn. K⁺ đi về cathode, NO₃⁻ về anode để cân bằng điện tích. E°pin = 0,799 − (-0,763) = 1,562 V."
+    },
+    {
+      "id": "fe-cu",
+      "title": "Pin Fe – Cu",
+      "prompt": "Lắp pin tự phát ở điều kiện chuẩn. Xác định chiều electron, chiều chuyển dịch ion và tính E°pin.",
+      "mode": "galvani",
+      "couples": [
+        {
+          "id": "fe",
+          "metal": "Fe",
+          "couple": "Fe²⁺/Fe",
+          "e0": -0.44
+        },
+        {
+          "id": "cu",
+          "metal": "Cu",
+          "couple": "Cu²⁺/Cu",
+          "e0": 0.34
+        }
+      ],
+      "saltBridge": {
+        "cation": "K⁺",
+        "anion": "NO₃⁻"
+      },
+      "targetAnodeId": "fe",
+      "targetCathodeId": "cu",
+      "targetElectronDir": "left_to_right",
+      "targetVoltage": 0.78,
+      "explanation": "Fe có thế khử chuẩn thấp nhất nên bị oxi hóa ở anode. Cu²⁺ nhận electron ở cathode. Electron đi từ Fe đến Cu qua dây dẫn. K⁺ đi về cathode, NO₃⁻ về anode để cân bằng điện tích. E°pin = 0,340 − (-0,440) = 0,780 V."
+    },
+    {
+      "id": "sulfate",
+      "title": "CuSO₄ · Điện cực trơ",
+      "mode": "electrolysis",
+      "electrolyte": "CuSO₄ (aq)",
+      "electrodeType": "inert",
+      "prompt": "Dùng hai điện cực graphite trơ. Xếp các chất có thể phóng điện theo thứ tự trước đến sau, bỏ qua ion không phóng điện trong nước.",
+      "cathodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Cu^2+}"
+      ],
+      "cathodeOrder": [
+        "\\ce{Cu^2+}",
+        "\\ce{H2O}"
+      ],
+      "anodeCandidates": [
+        "\\ce{SO4^2-}",
+        "\\ce{H2O}"
+      ],
+      "anodeOrder": [
+        "\\ce{H2O}"
+      ],
+      "productQuestion": {
+        "prompt": "Khi kim loại đang bám ở cathode, pH của dung dịch thay đổi thế nào?",
+        "options": [
+          "Tăng",
+          "Giảm",
+          "Không đổi"
+        ],
+        "correctIndex": 1
+      },
+      "explanation": "Cu²⁺ + 2e⁻ → Cu trước khi nước bị khử. SO₄²⁻ không phóng điện. Ở anode, 2H₂O → O₂ + 4H⁺ + 4e⁻ nên pH giảm."
+    },
+    {
+      "id": "brine",
+      "title": "NaCl · Có màng ngăn",
+      "mode": "electrolysis",
+      "electrolyte": "NaCl bão hòa (aq)",
+      "electrodeType": "inert",
+      "prompt": "Dùng hai điện cực graphite trơ. Xếp các chất có thể phóng điện theo thứ tự trước đến sau, bỏ qua ion không phóng điện trong nước.",
+      "cathodeCandidates": [
+        "\\ce{Na+}",
+        "\\ce{H2O}"
+      ],
+      "cathodeOrder": [
+        "\\ce{H2O}"
+      ],
+      "anodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Cl-}"
+      ],
+      "anodeOrder": [
+        "\\ce{Cl-}",
+        "\\ce{H2O}"
+      ],
+      "productQuestion": {
+        "prompt": "Khí ở cathode, khí ở anode và pH ngăn cathode lúc đầu là gì?",
+        "options": [
+          "Cl₂, H₂ và pH giảm",
+          "H₂, O₂ và pH tăng",
+          "H₂, Cl₂ và pH tăng"
+        ],
+        "correctIndex": 2
+      },
+      "explanation": "Na⁺ không phóng điện. 2H₂O + 2e⁻ → H₂ + 2OH⁻ làm pH ngăn cathode tăng. Trong nước muối bão hòa, 2Cl⁻ → Cl₂ + 2e⁻ được ưu tiên ở anode. Màng ngăn hạn chế Cl₂ tiếp xúc với kiềm."
+    },
+    {
+      "id": "refine",
+      "title": "Tinh luyện đồng",
+      "mode": "electrolysis",
+      "electrolyte": "CuSO₄ + H₂SO₄ (aq)",
+      "electrodeType": "active_cu",
+      "prompt": "Dùng anode bằng đồng và cathode bằng đồng tinh khiết. Xếp các chất có thể phóng điện theo thứ tự trước đến sau, bỏ qua ion không phóng điện trong nước.",
+      "cathodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Cu^2+}"
+      ],
+      "cathodeOrder": [
+        "\\ce{Cu^2+}",
+        "\\ce{H2O}"
+      ],
+      "anodeCandidates": [
+        "\\ce{SO4^2-}",
+        "\\ce{H2O}",
+        "\\ce{Cu (anode tan)}"
+      ],
+      "anodeOrder": [
+        "\\ce{Cu (anode tan)}",
+        "\\ce{H2O}"
+      ],
+      "productQuestion": {
+        "prompt": "Nếu chỉ có đồng hòa tan và bám lại, thể tích không đổi, nồng độ Cu²⁺ thay đổi thế nào?",
+        "options": [
+          "Gần như không đổi",
+          "Tăng gấp đôi",
+          "Giảm về 0"
+        ],
+        "correctIndex": 0
+      },
+      "explanation": "Anode tan trước khi nước bị oxi hóa. Cu → Cu²⁺ + 2e⁻ bù đúng lượng Cu²⁺ bị khử theo Cu²⁺ + 2e⁻ → Cu ở cathode nên nồng độ Cu²⁺ gần như không đổi."
+    },
+    {
+      "id": "mixed",
+      "title": "Hai muối nitrate",
+      "mode": "electrolysis",
+      "electrolyte": "Cu(NO₃)₂ + AgNO₃ (aq)",
+      "electrodeType": "inert",
+      "prompt": "Dùng hai điện cực graphite trơ. Xếp các chất có thể phóng điện theo thứ tự trước đến sau, bỏ qua ion không phóng điện trong nước.",
+      "cathodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Cu^2+}",
+        "\\ce{Ag+}"
+      ],
+      "cathodeOrder": [
+        "\\ce{Ag+}",
+        "\\ce{Cu^2+}",
+        "\\ce{H2O}"
+      ],
+      "anodeCandidates": [
+        "\\ce{NO3-}",
+        "\\ce{H2O}"
+      ],
+      "anodeOrder": [
+        "\\ce{H2O}"
+      ],
+      "productQuestion": {
+        "prompt": "Khi kim loại đang bám ở cathode, pH của dung dịch thay đổi thế nào?",
+        "options": [
+          "Tăng",
+          "Giảm",
+          "Không đổi"
+        ],
+        "correctIndex": 1
+      },
+      "explanation": "Ag⁺ nhận electron trước Cu²⁺, sau đó mới đến nước theo mô hình phổ thông. NO₃⁻ không phóng điện. Ở anode, 2H₂O → O₂ + 4H⁺ + 4e⁻ làm pH giảm."
+    }
+  ]
+}

@@ -93,11 +93,59 @@ function domino(data) {
   check(data.chains.length, 'Thiếu chuỗi')
 }
 
+function electrochem(data) {
+  const table = new Map()
+  for (const { couple, e0 } of data.standardPotentials) {
+    check(text(couple) && !table.has(couple) && Number.isFinite(e0), 'Sai bảng thế điện cực')
+    table.set(couple, e0)
+  }
+  check(table.size && entries(data.cases, 'cases').length, 'Thiếu dữ liệu điện hóa')
+  for (const c of data.cases) {
+    check([c.title, c.prompt, c.explanation].every(text), c.id + ': thiếu nội dung')
+    if (c.mode === 'galvani') {
+      const pairs = entries(c.couples, c.id)
+      check(pairs.length >= 2 && pairs.length <= 4 && pairs.every(p =>
+        text(p.metal) && Number.isFinite(p.e0) && table.get(p.couple) === p.e0), c.id + ': sai cặp điện cực')
+      const a = pairs.find(p => p.id === c.targetAnodeId)
+      const b = pairs.find(p => p.id === c.targetCathodeId)
+      const potentials = pairs.map(p => p.e0)
+      check(a && b && a.e0 < b.e0 && a.e0 === Math.min(...potentials) && b.e0 === Math.max(...potentials)
+        && Number.isFinite(c.targetVoltage) && Math.abs(b.e0 - a.e0 - c.targetVoltage) <= .005000000001,
+      c.id + ': sai điện cực hoặc E°pin')
+      check(c.targetElectronDir === 'left_to_right' && text(c.saltBridge?.cation) && text(c.saltBridge?.anion),
+        c.id + ': sai chiều electron hoặc cầu muối')
+      continue
+    }
+    check(c.mode === 'electrolysis' && text(c.electrolyte) && ['inert','active_cu'].includes(c.electrodeType),
+      c.id + ': sai loại bình')
+    const water = '\\ce{H2O}'
+    const copper = '\\ce{Cu (anode tan)}'
+    const priorities = {
+      cathode: ['\\ce{Ag+}', '\\ce{Cu^2+}', water],
+      anode: [copper, '\\ce{Cl-}', water],
+    }
+    for (const side of ['anode', 'cathode']) {
+      const choices = c[side + 'Candidates']
+      const order = c[side + 'Order']
+      const active = side === 'anode' && c.electrodeType === 'active_cu'
+      check(Array.isArray(choices) && choices.every(text) && new Set(choices).size === choices.length
+        && choices.includes(active ? copper : water) && choices.includes(copper) === active, c.id + ': sai lựa chọn ' + side)
+      const expected = priorities[side].filter(x => choices.includes(x))
+      check(Array.isArray(order) && order.length === expected.length && expected.every((x,i) => order[i] === x),
+        c.id + ': sai thứ tự ' + side)
+    }
+    const q = c.productQuestion
+    check(text(q?.prompt) && Array.isArray(q.options) && q.options.length >= 2 && q.options.every(text)
+      && Number.isInteger(q.correctIndex) && text(q.options[q.correctIndex]), c.id + ': sai câu hỏi sản phẩm')
+  }
+}
+
 function pack(data, entry, subject, kind) {
   check(data.id === entry.id && data.subject === subject, 'id hoặc subject không khớp manifest')
   check(text(data.title) && Array.isArray(data.topicTags) && data.topicTags.every(text)
     && text(data.updatedAt) && Number.isFinite(Date.parse(data.updatedAt)), 'Kiểm tra title, topicTags, updatedAt')
   images(data, subject)
+  if (kind === 'electrochemPacks') return electrochem(data)
   if (kind === 'memoryPacks') return memory(data)
   if (kind === 'dominoPacks') return domino(data)
   if (kind in optionalFolders) return

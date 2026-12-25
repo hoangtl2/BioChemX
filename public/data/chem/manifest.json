@@ -26,6 +26,6 @@
     }
   ],
   "memoryPacks": [{ "id": "chem12-cards", "title": "Thẻ ghi nhớ Hóa học 12" }],
-  "electrochemPacks": [],
+  "electrochemPacks": [{"id":"chem12-cells","title":"Pin điện và điện phân"}],
   "equilibriumPacks": []
 }
