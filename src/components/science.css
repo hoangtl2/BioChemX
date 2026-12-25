@@ -1,0 +1,46 @@
+.chem-text { min-width: 0; line-height: 1.7 }
+.chem-text > * + * { margin-top: .8rem }
+.chem-text p { white-space: pre-line; overflow-x: auto }
+.chem-text .katex-display { overflow-x: auto; padding-block: .25rem }
+.science-table, .science-thumbnail {
+  max-width: 100%;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: auto;
+  background: var(--bg-surface);
+}
+.science-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.science-table :is(th, td) { padding: .65rem 1rem; text-align: left; white-space: nowrap }
+.science-table th { background: var(--bg-surface-muted); font-weight: 600 }
+.science-table td { border-top: 1px solid var(--border-subtle) }
+.science-table :is(th, td) + * { border-left: 1px solid var(--border-subtle) }
+.science-thumbnail { cursor: zoom-in; min-width: 44px; min-height: 44px; padding: 8px; background: white }
+.science-thumbnail img { max-height: 18rem }
+.science-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  max-width: 96vw;
+  max-height: 94dvh;
+}
+.science-dialog::backdrop { background: rgb(6 15 30 / 82%) }
+.science-dialog button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg-surface);
+  border-radius: 50%;
+}
+.science-dialog button:hover { background: var(--bg-surface-muted) }
+.science-full { width: 96vw; height: calc(94dvh - 44px); object-fit: contain; background: white; color-scheme: light }
+.science-reference { width: min(68ch, 94vw); padding: 0 1.25rem 1.5rem }
+.science-reference h2 { font-size: 1.25rem; margin-bottom: 1rem }
+.science-reference ul { margin: 1rem 0 0 1.25rem; list-style: disc; color: var(--text-secondary) }

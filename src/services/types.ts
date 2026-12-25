@@ -1,39 +1,20 @@
+import type {
+  BossExam, DetectivePack, ImpostorPack, SubjectManifest as Manifest, ProgressSnapshot as Snapshot,
+} from '../domain/schemas'
+export type { Manifest, Snapshot }
+export type { PackEntry } from '../domain/schemas'
+export type Pack = BossExam | DetectivePack | ImpostorPack
 import type { SubjectId, SubjectInfo } from '../subjects/types'
 
-// Pack IDs double as filenames within each game's directory.
-export interface PackEntry { id: string; title: string }
-export interface Manifest {
-  schemaVersion: 1
-  subject: SubjectId
-  bossExams: PackEntry[]
-  detectivePacks: PackEntry[]
-  impostorPacks: PackEntry[]
-}
-export interface Pack extends PackEntry {
-  schemaVersion: 1
-  subject: SubjectId
-  topicTags: string[]
-  updatedAt: string
-  [field: string]: unknown
-}
 export interface ContentRepository {
   getSubjects(): Promise<SubjectInfo[]>
   getManifest(subjectId: SubjectId): Promise<Manifest>
-  getBossExam(subjectId: SubjectId, examId: string): Promise<Pack>
-  getDetectivePack(subjectId: SubjectId, packId: string): Promise<Pack>
-  getImpostorPack(subjectId: SubjectId, packId: string): Promise<Pack>
+  getBossExam(subjectId: SubjectId, examId: string): Promise<BossExam>
+  getDetectivePack(subjectId: SubjectId, packId: string): Promise<DetectivePack>
+  getImpostorPack(subjectId: SubjectId, packId: string): Promise<ImpostorPack>
 }
 export interface BossSummary { bossesCleared: number; correctAnswers: number; score: number }
 export type Checkpoint = Record<string, unknown>
-export interface Snapshot {
-  bossesCleared: number
-  correctAnswers: number
-  bossBest: number
-  detectiveBest: Record<string, number>
-  impostorBest: Record<string, number>
-  streak: number
-  lastStudyDay: number | null
-}
 export interface ProgressStore {
   getSnapshot(subjectId: SubjectId): Promise<Snapshot>
   recordBossRun(subjectId: SubjectId, summary: BossSummary): Promise<void>

@@ -1,0 +1,178 @@
+import type { SubjectId } from '../../subjects/types'
+
+// Pack IDs double as filenames within each game's directory.
+export interface PackEntry { id: string; title: string }
+export interface SubjectManifest {
+  schemaVersion: 1
+  subject: SubjectId
+  bossExams: PackEntry[]
+  detectivePacks: PackEntry[]
+  impostorPacks: PackEntry[]
+}
+
+export interface ProgressSnapshot {
+  bossesCleared: number
+  correctAnswers: number
+  bossBest: number
+  detectiveBest: Record<string, number>
+  impostorBest: Record<string, number>
+  streak: number
+  lastStudyDay: number | null
+}
+
+interface PackBase extends PackEntry {
+  schemaVersion: 1
+  subject: SubjectId
+  topicTags: string[]
+  updatedAt: string
+}
+
+export interface BossScoringConfig {
+  part1: number
+  part2: number
+  part2Curve: [number, number, number, number]
+  part3: number
+}
+
+export interface BossExamMeta {
+  referenceTitle: string
+  atomicMasses: string
+  notes: string[]
+}
+
+export interface BossPhase {
+  id: string
+  name: string
+  theme: string
+  subtitle: string
+  questionIds: string[]
+}
+
+export interface SubStatement {
+  label: string
+  text: string
+}
+
+export interface TrueFalseStatement extends SubStatement {
+  label: 'a' | 'b' | 'c' | 'd'
+  isTrue: boolean
+}
+
+export interface BossQuestionBase {
+  id: string
+  numberLabel: string
+  part: 1 | 2 | 3
+  prompt: string
+  images?: string[]
+  trapHint?: string
+  firstStepHint?: string
+  explanation: string
+}
+
+export interface McqQuestion extends BossQuestionBase {
+  type: 'mcq'
+  part: 1
+  subStatements?: SubStatement[]
+  options: [string, string, string, string]
+  correctIndex: 0 | 1 | 2 | 3
+}
+
+export interface TrueFalseQuestion extends BossQuestionBase {
+  type: 'true_false'
+  part: 2
+  statements: [TrueFalseStatement, TrueFalseStatement, TrueFalseStatement, TrueFalseStatement]
+}
+
+export interface ShortAnswerQuestion extends BossQuestionBase {
+  type: 'short_answer'
+  part: 3
+  subStatements?: SubStatement[]
+  shortAnswerMode: 'numeric' | 'statement_list'
+  acceptedAnswers: string[]
+  numericTolerance?: number
+  unit?: string
+  formatHint?: string
+}
+
+export type BossQuestion = McqQuestion | TrueFalseQuestion | ShortAnswerQuestion
+
+export interface BossExam extends PackBase {
+  subtitle?: string
+  durationMinutes: number
+  examMeta: BossExamMeta
+  scoring: BossScoringConfig
+  bosses: BossPhase[]
+  questions: BossQuestion[]
+}
+
+export interface IrPeak {
+  wavenumber: number
+  bond: string
+  intensity: 'mạnh' | 'trung bình' | 'rộng' | 'nhọn'
+}
+
+export interface MsData {
+  molarMass: number
+  fragments?: { mz: number; intensity: number; note?: string }[]
+}
+
+export interface ReagentOutcome {
+  phenomenon: string
+  visualEffect: 'precipitate' | 'gas' | 'mirror' | 'color_change' | 'dissolve' | 'none'
+  colorHex?: string
+}
+
+interface Chemical {
+  id: string
+  label: string
+  formula: string
+}
+
+export interface DetectiveCase {
+  id: string
+  codeName: string
+  formula: string
+  name: string
+  category: string
+  irPeaks: IrPeak[]
+  irImage?: string
+  msData: MsData
+  reagents: Record<string, ReagentOutcome>
+  extraHint: string
+  candidateChoices: Chemical[]
+  correctChoiceId: string
+  optimalPathNote: string
+}
+
+export interface DetectivePack extends PackBase {
+  description?: string
+  reagentCatalog: Chemical[]
+  cases: DetectiveCase[]
+}
+
+export interface ImpostorStep {
+  id: string
+  label: string
+  text: string
+  isImpostor: boolean
+  fixOptions?: string[]
+  correctFixIndex?: number
+  errorReason?: string
+  correctStatement?: string
+}
+
+export interface ImpostorCase {
+  id: string
+  title: string
+  topic: string
+  problemPrompt: string
+  images?: string[]
+  timeLimitSec: number
+  steps: ImpostorStep[]
+  takeaway: string
+}
+
+export interface ImpostorPack extends PackBase {
+  description?: string
+  cases: ImpostorCase[]
+}

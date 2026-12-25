@@ -19,9 +19,9 @@ function load<T>(path: string, valid: (value: T) => boolean): Promise<T> {
   return request
 }
 
-function pack(subject: string, folder: string, id: string) {
+function pack<T extends Pack>(subject: string, folder: string, id: string) {
   if (!/^[\w-]+$/.test(id)) return Promise.reject(new Error('Mã gói không hợp lệ.'))
-  return load<Pack>(`${subject}/${folder}/${id}`, p => p.subject === subject && p.id === id)
+  return load<T>(`${subject}/${folder}/${id}`, p => p.subject === subject && p.id === id)
 }
 
 export const staticContentRepo: ContentRepository = {
