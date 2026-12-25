@@ -11,12 +11,20 @@
     {
       "id": "chem12-core",
       "title": "Thám tử hóa học • Sáu mẫu chưa biết"
+    },
+    {
+      "id": "chem12-advanced",
+      "title": "Thám tử hóa học • Sáu mẫu hữu cơ nâng cao"
     }
   ],
   "impostorPacks": [
     {
       "id": "chem12-traps",
       "title": "Tìm lỗi sai • Sáu bẫy HSG Hóa 12"
+    },
+    {
+      "id": "chem12-advanced-traps",
+      "title": "Tìm lỗi sai • Sáu bẫy HSG chuyên sâu"
     }
   ],
   "dominoPacks": [
