@@ -10,7 +10,7 @@
 - [x] M1: Phase 2 (4 remaining Chemistry 12 games + 7-game Hub) — **COMPLETE** (50/50 unit tests, all 7 Chem 12 games live)
 - [x] M2: Bắc Ninh HSG 12 research, Full 44-question 20pt exam & expanded packs (dual-verified) — **COMPLETE** (585 KaTeX/mhchem exprs + Python math audit = 0 errors)
 - [x] M3: Unified UI/UX upgrade (`docs/design-rules.md`) — **COMPLETE** (Shell, HomeHub & all 7 game stylesheets elevated; zero violet/emoji/uppercase)
-- [ ] M4: `biochemx.me` DNS check & Live Chromium QA (`/tmp/biochemx-qa`)
+- [x] M4: `biochemx.me` DNS check & Live Chromium QA (`/tmp/biochemx-qa`) — **COMPLETE** (`biochemx.me` DNS live -> `public/CNAME` added; 0 JS/404/overflow issues across 1440/390/320 Light & Dark)
 - [ ] M5: Bounded improvement loop (up to 6 rounds: A→B→C × 2)
 
 ---
@@ -39,8 +39,14 @@
 
 ### M3 — Unified UI/UX Upgrade (`docs/design-rules.md` + Shell/HomeHub + All 7 Games)
 - `d7db790` **M3.1 Design Rules + App Shell & HomeHub Vitality:** Distilled `ui-ux-pro-max`, `design-taste-frontend`, and `frontend-design` once into `docs/design-rules.md`. Upgraded `tokens.css`, `index.css`, `Layout.tsx`, and `HomeHub.tsx` with frosted sticky navigation, theme-aware shadows, tactile exam cards with Resume/Open status pills, and 6 distinct semantic lab accents across Quick Games while keeping `subject.games` as the multi-subject source of truth.
-- *(this commit)* **M3.2 All 7 Games Signature Micro-Interactions:** Polished `boss.css`, `detective.css`, `impostor.css`, `domino.css`, `memory.css`, `electrochem.css`, and `equilibrium.css` (260ms explosion shake, 240ms 3D CSS flip with geometric card backs, animated Galvani electron dashes & LED halo, damped 240ms reactor gauge needle & thermal glow, forensic step highlight, zero violet/uppercase/emoji, full `prefers-reduced-motion` support).
+- `09b0cf7` **M3.2 All 7 Games Signature Micro-Interactions:** Polished `boss.css`, `detective.css`, `impostor.css`, `domino.css`, `memory.css`, `electrochem.css`, and `equilibrium.css` (260ms explosion shake, 240ms 3D CSS flip with geometric card backs, animated Galvani electron dashes & LED halo, damped 240ms reactor gauge needle & thermal glow, forensic step highlight, zero violet/uppercase/emoji, full `prefers-reduced-motion` support).
 - **Verification:** `validate:data`, `typecheck`, `50/50 tests`, `build` all green. Codex CLI healthy (0 quota errors).
+
+### M4 — Custom Domain `biochemx.me` & Live Chromium Visual QA
+- **DNS verified (`dig @8.8.8.8 +short A biochemx.me`):** Returned all 4 official GitHub Pages IPv4 A records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`), `www.biochemx.me -> biochemx.me.`, 0 conflicting AAAA/CNAME records. Created `public/CNAME` (`biochemx.me`) and verified `dist/CNAME` on build.
+- **Playwright Chromium QA (`dist/` over temporary local HTTP server, screenshots in `/tmp/biochemx-qa`, cleaned after inspection):**
+  - Checked Home + all 7 games (`9` routes) at `1440px`, `390px`, and `320px`, Light & Dark modes: **`0` JS/console errors, `0` HTTP 404s, `0` broken images, `0px` horizontal overflow**.
+  - **Visual eye-check catch & fix:** Spotted oversized 44×44px raw `<input type="checkbox">` on `Cần Gạt Cân Bằng`; refined into a crisp 44px porcelain pill `<label>` with a 18px checkbox in `equilibrium.css` and re-verified visually in Chromium.
 
 ## Chemistry Audit & `human-review-flags`
 Flags for quick teacher scan in the morning:
