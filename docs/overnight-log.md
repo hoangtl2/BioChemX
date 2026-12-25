@@ -1,17 +1,31 @@
 # BioChemX Overnight Run Log (`overnight/2026-12-26`)
 
-- **Started:** 2026-12-26 03:24 (+07)
+- **Started:** 2026-12-26 03:24 (+07) | **Completed:** 2026-12-26 05:50 (+07)
 - **Branch:** `overnight/2026-12-26` (branched cleanly from `main` at `d8165be`)
-- **Coordinator:** Antigravity (Gemini) | **Worker:** Codex CLI (`gpt-6.3-astra`, `model_reasoning_effort="low"`)
+- **Coordinator:** Antigravity (Gemini) | **Worker:** Codex CLI (`gpt-6.3-astra`, `model_reasoning_effort="low"`) — **0 quota errors throughout the entire run**
 
 ---
 
 ## Status Summary
-- [x] M1: Phase 2 (4 remaining Chemistry 12 games + 7-game Hub) — **COMPLETE** (50/50 unit tests, all 7 Chem 12 games live)
-- [x] M2: Bắc Ninh HSG 12 research, Full 44-question 20pt exam & expanded packs (dual-verified) — **COMPLETE** (585 KaTeX/mhchem exprs + Python math audit = 0 errors)
-- [x] M3: Unified UI/UX upgrade (`docs/design-rules.md`) — **COMPLETE** (Shell, HomeHub & all 7 game stylesheets elevated; zero violet/emoji/uppercase)
-- [x] M4: `biochemx.me` DNS check & Live Chromium QA (`/tmp/biochemx-qa`) — **COMPLETE** (`biochemx.me` DNS live -> `public/CNAME` added; 0 JS/404/overflow issues across 1440/390/320 Light & Dark)
-- [ ] M5: Bounded improvement loop (Round 4/6 complete — Cycle 2 Round A done: 2nd full 44-question 20pt exam added)
+- [x] M1: Phase 2 (4 remaining Chemistry 12 games + 7-game Hub) — **COMPLETE**
+- [x] M2: Bắc Ninh HSG 12 research, Full 44-question 20pt exam & expanded packs (dual-verified) — **COMPLETE**
+- [x] M3: Unified UI/UX upgrade (`docs/design-rules.md`) — **COMPLETE**
+- [x] M4: `biochemx.me` DNS check & Live Chromium QA (`/tmp/biochemx-qa`) — **COMPLETE**
+- [x] M5: Bounded improvement loop (6/6 single rounds = 2 full cycles A→B→C) — **COMPLETE**
+
+## Final Verified Inventory (All `dual-ai` + Python Audited)
+| Trò chơi / Hạng mục | Số lượng hiện có | Nguồn & Kiểm toán |
+|---|---:|---|
+| Đánh Boss Theo Phase (`#/chem/boss`) | **3 đề / 108 câu** (1 đề trích chuẩn Bắc Ninh 0304 + 2 đề thử đủ **44 câu / 20 điểm**) | `real-exam-ref` (0304) + `original-bn-style` (Mock 01, 02) · `dual-ai` |
+| Thám Tử Phòng Lab (`#/chem/detective`) | **2 gói / 12 chất hữu cơ** | `original-bn-style` · `dual-ai` |
+| Tìm Kẻ Mạo Danh (`#/chem/impostor`) | **2 gói / 12 hồ sơ bẫy HSG** | `original-bn-style` · `dual-ai` |
+| Domino Chuỗi Phản Ứng (`#/chem/domino`) | **2 gói / 10 chuỗi chuyển hóa** | `original-bn-style` · `dual-ai` |
+| Phản Xạ Chớp Nhoáng (`#/chem/memory`) | **2 gói / 5 bộ / 40 cặp thẻ** | `original-bn-style` · `dual-ai` |
+| Kỹ Sư Pin Điện & Điện Phân (`#/chem/electrochem`) | **1 gói / 12 bài** (6 Pin + 6 Điện phân) | `original-bn-style` · `dual-ai` |
+| Cần Gạt Cân Bằng (`#/chem/equilibrium`) | **1 gói / 5 hệ / 60 lượt Le Chatelier** | `original-bn-style` · `dual-ai` |
+| Sơ đồ SVG vector (`public/data/chem/images/`) | **15 sơ đồ SVG** (tất cả `< 15 KB`, 0 màu tím) | XML valid + visual verified |
+| Kiểm thử tự động & Biểu thức | **56/56 tests** (11 files) · **686 biểu thức KaTeX/mhchem (0 lỗi)** | `validate:data`, `typecheck`, `test`, `build` xanh 100% |
+| Tên miền `biochemx.me` | DNS lên đủ 4 IP GitHub Pages · `public/CNAME` & `dist/CNAME` đã tạo | Sẵn sàng bật Custom Domain & HTTPS sau khi merge `main` |
 
 ---
 
@@ -64,9 +78,15 @@
   - Re-checked `dig @8.8.8.8 +short A biochemx.me` (all 4 official GitHub Pages IPs healthy, `public/CNAME` & `dist/CNAME` verified).
   - Added `src/domain/scoring/__tests__/examAudit.test.ts` (+4 integration tests -> **56/56 tests green**) auditing both shipped Bắc Ninh Boss exams end-to-end (`isFull20Scale === true`, `20.0/20.0`, Vietnamese comma decimals, tolerance bounds, spaced `statement_list`, stepped Part II curve `[0.1, 0.25, 0.5, 1.0]`).
   - Re-ran full Python + KaTeX/mhchem audit across 100% of `public/data/chem/` (**686 expressions, 0 errors**, 100% schema/math checks passed).
-- *(this commit)* **Round 4 (Cycle 2 · Round A — 2nd Full 44-Question 20-Point Bắc Ninh Mock Exam + 2 SVGs):**
+- `9755425` **Round 4 (Cycle 2 · Round A — 2nd Full 44-Question 20-Point Bắc Ninh Mock Exam + 2 SVGs):**
   - Created `public/data/chem/boss-exams/bac-ninh-2026-mock-02.json` (**30 Part I + 8 Part II + 6 Part III = 44 questions = 20.0 pts**, 4 Bosses of 11 questions) — `original-bn-style` | Audit: `dual-ai` (Codex + Gemini line-by-line independent audit + Python math audit + Vitest `examAudit.test.ts`). Total Boss bank now **108 verified questions across 3 exams** (1 official sample + 2 full 44-question 20-point mock exams).
   - Created 2 crisp vector SVGs (< 6 KB each, zero violet): `titration-curve-acid-base.svg` (analytical weak-acid CH₃COOH/NaOH pH curve with phenolphthalein indicator band) and `aspirin-synthesis-scheme.svg`.
+- *(clean verification pass, no code churn)* **Round 5 (Cycle 2 · Round B — Visual & Ergonomics QA of Expanded Content + New SVGs):**
+  - Re-ran Playwright Chromium QA across expanded HomeHub (3 exams), Mock Exam 02, Domino (10 chains), Memory (5 decks), Electrochem (12 cases), Equilibrium (5 systems), plus direct visual inspection of `titration-curve-acid-base.svg` and `aspirin-synthesis-scheme.svg` at `1440px` and `390px`: **`0` JS errors, `0` 404s, `0px` horizontal overflow, 0 layout defects**. Cleaned `/tmp/biochemx-qa`. No unnecessary churn edits made.
+- *(final log commit)* **Round 6 (Cycle 2 · Round C — Final Comprehensive Audit & Morning Sign-off):**
+  - Re-verified `dig @8.8.8.8 +short A biochemx.me` (4 official GitHub Pages IPs green) and `dist/CNAME`.
+  - Audited 100% of data packs, 15 standalone SVGs (< 15 KB), 686 KaTeX/mhchem expressions (0 errors), `validate:data`, `typecheck`, **56/56 Vitest tests**, and production `build`.
+  - Cleaned all `/tmp` QA & Codex scratch logs. Ready for morning fast-forward merge to `main`.
 
 ## Chemistry Audit & `human-review-flags`
 Flags for quick teacher scan in the morning:
