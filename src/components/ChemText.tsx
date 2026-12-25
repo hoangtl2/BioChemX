@@ -13,7 +13,7 @@ function formulaEnd(text: string, start: number) {
   return text.length
 }
 
-function inline(text: string) {
+export function renderChemInline(text: string) {
   const nodes: ReactNode[] = []
   const tokens = /\$\$[\s\S]+?\$\$|\$[^$\n]+\$|\\ce\{/g
   let cursor = 0
@@ -44,7 +44,7 @@ export function ChemText({ text }: { text: string }) {
   const blocks: ReactNode[] = []
   let paragraph: string[] = []
   function flush() {
-    if (paragraph.length) blocks.push(<p key={blocks.length}>{inline(paragraph.join('\n'))}</p>)
+    if (paragraph.length) blocks.push(<p key={blocks.length}>{renderChemInline(paragraph.join('\n'))}</p>)
     paragraph = []
   }
   for (let i = 0; i < lines.length; i++) {
@@ -59,9 +59,9 @@ export function ChemText({ text }: { text: string }) {
       while (isRow(lines[i + 1])) rows.push(cells(lines[++i]))
       blocks.push(<div className="science-table" key={blocks.length} tabIndex={0}>
         <table>
-          <thead><tr>{cells(line).map((cell, j) => <th scope="col" key={j}>{inline(cell)}</th>)}</tr></thead>
+          <thead><tr>{cells(line).map((cell, j) => <th scope="col" key={j}>{renderChemInline(cell)}</th>)}</tr></thead>
           <tbody>{rows.map((row, j) => <tr key={j}>
-            {row.map((cell, k) => <td key={k}>{inline(cell)}</td>)}
+            {row.map((cell, k) => <td key={k}>{renderChemInline(cell)}</td>)}
           </tr>)}</tbody>
         </table>
       </div>)

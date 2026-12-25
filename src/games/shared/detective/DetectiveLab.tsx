@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Activity, ArrowLeft, ArrowRight, ChartNoAxesColumn, Check, FlaskRound, Lightbulb, Microscope, TestTubes } from 'lucide-react'
-import { ChemText } from '../../../components/ChemText'
+import { ChemText, renderChemInline } from '../../../components/ChemText'
 import { ScienceDialog } from '../../../components/ScienceDialog'
 import type { DetectivePack, PackEntry } from '../../../domain/schemas'
 import { calculateDetectiveRank, deductDetectivePoints, DETECTIVE_COSTS as costs } from '../../../domain/scoring/detectiveScoring'
@@ -54,7 +54,7 @@ function Shelf({subject, id, children}: {subject: SubjectConfig; id: string; chi
         const score = best[JSON.stringify([pack.id,sample.id])]
         return <button key={sample.id} onClick={() => open(i)}>
           <FlaskRound size={54} strokeWidth={1.4} fill="var(--soft)"/>
-          <strong>{sample.codeName}</strong>
+          <strong>{renderChemInline(sample.codeName)}</strong>
           <span className="dl-tag">{sample.category}</span>
           <small className="font-lab-mono">{score == null ? 'Chưa thử' : 'Kỷ lục · '+score+'đ'}</small>
         </button>
@@ -110,14 +110,14 @@ function Investigation({pack,index,back,next}: Session) {
   return <div className="dl-stack">
     <div className="dl-bar">
       <button onClick={back}><ArrowLeft/> Kệ lọ</button>
-      <h1>Lọ bí mật · {sample.codeName}</h1>
+      <h1>Lọ bí mật · {renderChemInline(sample.codeName)}</h1>
       {balance}
       {!finished && <button className="primary" onClick={() => choose(true)}>Chốt danh tính chất</button>}
     </div>
     {finished ? <section className="panel dl-stack" aria-live="polite">
       <h2>{won ? 'Chính xác!' : 'Đã hết vốn · Cùng xem lời giải'}</h2>
       <strong className="dl-mass font-lab-mono">{budget} điểm · Hạng {calculateDetectiveRank(budget)}</strong>
-      <h2>{sample.name}</h2>
+      <h2>{renderChemInline(sample.name)}</h2>
       <ChemText text={sample.formula}/>
       <span className="dl-tag">{sample.category}</span>
       <p>{bought.length} manh mối (−{spent}đ) · {removed.length} lần đoán sai</p>
@@ -130,11 +130,11 @@ function Investigation({pack,index,back,next}: Session) {
         <div className="dl-stack dl-dialog">
           <h2>Chốt danh tính chất</h2>
           {balance}
-          {removed.length ? <p className="dl-error" role="alert">Đã loại {sample.candidateChoices.find(c => c.id === removed.at(-1))?.label}. Trừ {costs.wrongGuess} điểm.</p> :
+          {removed.length ? <p className="dl-error" role="alert">Đã loại {renderChemInline(sample.candidateChoices.find(c => c.id === removed.at(-1))?.label ?? "")}. Trừ {costs.wrongGuess} điểm.</p> :
             <p>Mỗi lần đoán sai mất {costs.wrongGuess} điểm.</p>}
           <div className="dl-grid">{sample.candidateChoices.map(c =>
             <button key={c.id} aria-label={c.label} disabled={removed.includes(c.id)} onClick={() => guess(c.id)}>
-              {c.label}<ChemText text={c.formula}/>
+              {renderChemInline(c.label)}<ChemText text={c.formula}/>
             </button>)}</div>
         </div>
       </ScienceDialog>}

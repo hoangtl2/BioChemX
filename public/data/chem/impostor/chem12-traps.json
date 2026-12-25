@@ -204,7 +204,7 @@
     },
     {
       "id": "imp-05",
-      "title": "Tinh chế đồng trong dung dịch \\ce{CuSO4}",
+      "title": "Tinh chế đồng trong dung dịch CuSO₄",
       "topic": "Điện phân",
       "problemPrompt": "Mô tả quá trình chuyển đồng từ tấm đồng thô sang lá đồng tinh khiết.",
       "timeLimitSec": 60,

@@ -8,7 +8,7 @@
     "Nhận biết"
   ],
   "updatedAt": "2026-12-26",
-  "description": "Dữ liệu phổ mô phỏng. Dùng phần mẫu mới cho mỗi phép thử.",
+  "description": "Dữ liệu phổ IR & MS chuẩn chương trình Hóa 12 (CTGDPT 2018). Dùng phần mẫu mới cho mỗi phép thử.",
   "reagentCatalog": [
     {
       "id": "tollens",
@@ -233,14 +233,9 @@
           "intensity": "mạnh"
         },
         {
-          "wavenumber": 2820,
-          "bond": "C–H formyl (mô phỏng)",
-          "intensity": "trung bình"
-        },
-        {
-          "wavenumber": 2720,
-          "bond": "C–H formyl (mô phỏng)",
-          "intensity": "trung bình"
+          "wavenumber": 1185,
+          "bond": "C–O ester",
+          "intensity": "mạnh"
         }
       ],
       "msData": {
@@ -278,7 +273,7 @@
           "colorHex": "#8051AD"
         }
       },
-      "extraHint": "Dải C–H giả lập không đủ để kết luận có aldehyde tự do.",
+      "extraHint": "Phân tử có nhóm chức ester chứa gốc formate (\\ce{HCOO-}) nên vẫn tham gia phản ứng tráng bạc.",
       "candidateChoices": [
         {
           "id": "a",
@@ -489,104 +484,109 @@
     },
     {
       "id": "det-06",
-      "codeName": "Dung dịch lam",
-      "name": "Dung dịch \\ce{CuSO4} (ion \\ce{[Cu(H2O)6]^{2+}})",
-      "formula": "\\ce{CuSO4}",
-      "category": "Muối vô cơ",
+      "codeName": "Tinh thể trắng P",
+      "name": "Phenol",
+      "formula": "\\ce{C6H5OH}",
+      "category": "Hợp chất phenol",
       "irPeaks": [
         {
-          "wavenumber": 3400,
-          "bond": "O–H",
+          "wavenumber": 3350,
+          "bond": "O–H phenol",
           "intensity": "rộng"
         },
         {
-          "wavenumber": 1100,
-          "bond": "S–O sulfate",
+          "wavenumber": 1600,
+          "bond": "C=C vòng thơm",
           "intensity": "trung bình"
+        },
+        {
+          "wavenumber": 1230,
+          "bond": "C–O phenol",
+          "intensity": "mạnh"
         }
       ],
       "msData": {
-        "molarMass": 160,
+        "molarMass": 94,
         "fragments": [
           {
-            "mz": 63,
-            "intensity": 100,
-            "note": "Ion nguyên tử đồng trong phổ nguyên tố mô phỏng"
+            "mz": 66,
+            "intensity": 42,
+            "note": "Mảnh mất CO (M − 28)"
           },
           {
-            "mz": 65,
-            "intensity": 45,
-            "note": "Đồng vị đồng thứ hai"
+            "mz": 39,
+            "intensity": 28,
+            "note": "Mảnh khung hydrocarbon"
           }
         ]
       },
       "reagents": {
         "tollens": {
-          "phenomenon": "Trong môi trường ammonia dư tạo phức xanh thẫm \\ce{[Cu(NH3)4]^{2+}}, không có gương bạc.",
-          "visualEffect": "dissolve",
-          "colorHex": "#1741AA"
-        },
-        "br2": {
-          "phenomenon": "Không làm mất màu brom do phản ứng khử.",
+          "phenomenon": "Không tạo gương bạc.",
           "visualEffect": "none",
           "colorHex": "#CBD5E1"
         },
-        "cuoh2": {
-          "phenomenon": "Ion đồng gặp kiềm tạo thêm kết tủa xanh lơ.",
+        "br2": {
+          "phenomenon": "Mất màu nước brom và xuất hiện ngay kết tủa trắng 2,4,6-tribromophenol.",
           "visualEffect": "precipitate",
-          "colorHex": "#60BFFA"
+          "colorHex": "#FFFFFF"
+        },
+        "cuoh2": {
+          "phenomenon": "Không hòa tan \\ce{Cu(OH)2} tạo phức xanh lam.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
         },
         "naoh": {
-          "phenomenon": "Ban đầu tạo \\ce{Cu(OH)2} xanh lơ, đun nóng chuyển thành \\ce{CuO} đen.",
-          "visualEffect": "precipitate",
-          "colorHex": "#60BFFA"
+          "phenomenon": "Tan tạo dung dịch trong suốt chứa sodium phenolate (\\ce{C6H5ONa}).",
+          "visualEffect": "dissolve",
+          "colorHex": "#E0F2FE"
         },
         "hcl": {
-          "phenomenon": "Dung dịch vẫn xanh khi thêm ít acid loãng.",
+          "phenomenon": "Ít tan trong nước lạnh, không phản ứng với \\ce{HCl} loãng.",
           "visualEffect": "none",
           "colorHex": "#CBD5E1"
         },
         "quytim": {
-          "phenomenon": "Dung dịch đủ đậm đặc làm quỳ ngả đỏ do thủy phân.",
-          "visualEffect": "color_change",
-          "colorHex": "#DC5266"
+          "phenomenon": "Không làm đổi màu quỳ tím do tính acid rất yếu.",
+          "visualEffect": "none",
+          "colorHex": "#8051AD"
         }
       },
-      "extraHint": "M tính cho muối khan. Màu xanh lam do phức aqua của Cu(II).",
+      "extraHint": "Nhóm \\ce{-OH} gắn trực tiếp vào nguyên tử carbon của vòng benzene; phản ứng thế brom xảy ra rất dễ dàng ở các vị trí ortho và para.",
       "candidateChoices": [
         {
           "id": "a",
-          "label": "Iron(II) sulfate",
-          "formula": "\\ce{FeSO4}"
+          "label": "Phenol",
+          "formula": "\\ce{C6H5OH}"
         },
         {
           "id": "b",
-          "label": "Zinc sulfate",
-          "formula": "\\ce{ZnSO4}"
+          "label": "Benzyl alcohol",
+          "formula": "\\ce{C6H5CH2OH}"
         },
         {
           "id": "c",
-          "label": "Copper(II) chloride",
-          "formula": "\\ce{CuCl2}"
+          "label": "Aniline",
+          "formula": "\\ce{C6H5NH2}"
         },
         {
           "id": "d",
-          "label": "Nickel(II) sulfate",
-          "formula": "\\ce{NiSO4}"
+          "label": "Benzoic acid",
+          "formula": "\\ce{C6H5COOH}"
         },
         {
           "id": "e",
-          "label": "Copper(II) nitrate",
-          "formula": "\\ce{Cu(NO3)2}"
+          "label": "o-Cresol",
+          "formula": "\\ce{CH3C6H4OH}"
         },
         {
           "id": "f",
-          "label": "Dung dịch \\ce{CuSO4} (ion \\ce{[Cu(H2O)6]^{2+}})",
-          "formula": "\\ce{CuSO4}"
+          "label": "Anisole",
+          "formula": "\\ce{C6H5OCH3}"
         }
       ],
-      "correctChoiceId": "f",
-      "optimalPathNote": "Dùng tín hiệu sulfate và màu xanh lam để chọn ngay. Nếu thiếu phổ, dùng ammonia dư nhận diện Cu(II), rồi đối chiếu M khan bằng 160."
+      "correctChoiceId": "a",
+      "optimalPathNote": "Thử nước brom thấy kết tủa trắng ngay loại hết trừ phenol và aniline; thêm 1 phép đo M = 94 (hoặc thử NaOH thấy tan) là chốt chính xác Phenol với 70 điểm còn lại."
     }
   ]
 }

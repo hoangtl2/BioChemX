@@ -9,7 +9,7 @@
     "Hóa học ứng dụng"
   ],
   "updatedAt": "2026-12-26",
-  "subtitle": "Biên soạn lại theo dữ kiện đề 0304",
+  "subtitle": "Trích chuẩn xác 20 câu tiêu biểu từ đề chính thức Bắc Ninh 2025–2026 (Mã 0304)",
   "durationMinutes": 90,
   "examMeta": {
     "referenceTitle": "Bảng Nguyên Tử Khối & Quy Ước Đề Bắc Ninh 0304",
@@ -85,31 +85,31 @@
       "type": "mcq",
       "prompt": "Hình mô tả quá trình giặt rửa bằng xà phòng trong nước. Có bao nhiêu phát biểu đúng?",
       "trapHint": "Phân biệt sulfate với carboxylate.",
-      "firstStepHint": "Theo dõi vị trí đầu tròn qua bốn hình.",
-      "explanation": "(a) sai vì sodium lauryl sulfate là chất giặt rửa tổng hợp. Đầu ion tiếp xúc với nước, đuôi nằm trong dầu nên (b), (c) đúng. Khi vò, dầu tách thành giọt có đầu ion bao ngoài, xác nhận (d), (e). Có 4 ý đúng.",
+      "firstStepHint": "So sánh nhóm ưa nước của hai chất ở (a) với nhóm carboxylate của xà phòng.",
+      "explanation": "(a) sai vì cả sulfonate và sulfate trên đều là chất giặt rửa tổng hợp. (b) đúng vì đầu ưa nước nối với đuôi hydrocarbon kị nước. (c) đúng vì saponin tạo bọt và giúp giặt rửa. (d) đúng vì \\ce{Ca^{2+}} và \\ce{Mg^{2+}} tạo muối khó tan với anion của xà phòng. (e) đúng vì sức căng bề mặt giảm giúp nước thấm ướt vải. Có 4 phát biểu đúng.",
       "images": [
         "images/soap-micelle.svg"
       ],
       "subStatements": [
         {
           "label": "a",
-          "text": "\\ce{C12H25OSO3Na} là thành phần chính của xà phòng truyền thống."
+          "text": "Các chất \\ce{CH3[CH2]10CH2-C6H4-SO3Na} và \\ce{CH3[CH2]10CH2OSO3Na} là xà phòng."
         },
         {
           "label": "b",
-          "text": "Đầu \\ce{-COO^-} của ion stearate ưa nước."
+          "text": "Cấu tạo chung của xà phòng và chất giặt rửa phổ biến gồm hai phần: một phần ưa nước nối với một phần kị nước, trong đó phần kị nước là các gốc hydrocarbon mạch dài (R) không tan trong nước."
         },
         {
           "label": "c",
-          "text": "Đuôi hydrocarbon dễ đi vào lớp dầu."
+          "text": "Saponin trong quả bồ hòn và quả bồ kết có khả năng giặt rửa. Khi tiếp xúc với nước, saponin tạo ra lớp bọt nhẹ tương tự xà phòng."
         },
         {
           "label": "d",
-          "text": "Khi vò, dầu tách dần khỏi bề mặt vải."
+          "text": "Xà phòng bị giảm tác dụng giặt rửa khi dùng với nước cứng vì tạo kết tủa với cation \\ce{Ca^{2+}}, \\ce{Mg^{2+}}."
         },
         {
           "label": "e",
-          "text": "Trong micelle, đầu ưa nước hướng ra môi trường nước."
+          "text": "Khi cho xà phòng, chất giặt rửa vào nước sẽ tạo thành dung dịch có sức căng bề mặt nhỏ làm cho vật cần giặt rửa dễ thấm ướt."
         }
       ],
       "options": [
@@ -145,26 +145,26 @@
       "prompt": "Trong nước, maltose chuyển hóa giữa dạng vòng (I) và dạng mở ở đầu khử (II) theo cân bằng (1). Có bao nhiêu phát biểu đúng?",
       "trapHint": "Liên kết đôi chỉ có một liên kết σ.",
       "firstStepHint": "Đếm số vòng còn lại sau khi mở đầu khử.",
-      "explanation": "Cả hai dạng có 8 nhóm hydroxyl và cầu α-1,4 nên (a) đúng, (c) sai. \\ce{C12H22O11} có 45 nguyên tử. Khung liên thông cần 44 liên kết σ, mỗi vòng thêm một, nên (I) có 46 và (II) có 45, bác bỏ (b). Nhóm \\ce{-CHO} ở (II) giải thích (d). Có 2 ý đúng.",
+      "explanation": "Cả hai dạng có 8 nhóm hydroxyl và cầu α-1,4 nên (a) đúng, (c) sai. \\ce{C12H22O11} có 45 nguyên tử. Khung liên thông cần 44 liên kết σ, mỗi vòng thêm một, nên (I) có 46 và (II) có 45, bác bỏ (b). Nước bromine oxi hóa nhóm \\ce{-CHO} của (II), làm giảm nồng độ (II) nên cân bằng dịch theo chiều thuận, xác nhận (d). Có 2 ý đúng.",
       "images": [
         "images/maltose-equilibrium.svg"
       ],
       "subStatements": [
         {
           "label": "a",
-          "text": "Mỗi dạng đều có 8 nhóm \\ce{-OH}."
+          "text": "Hai dạng cấu tạo (I) và (II) của maltose đều chứa 8 nhóm hydroxy (\\ce{-OH}) trong phân tử."
         },
         {
           "label": "b",
-          "text": "Hai dạng có cùng số liên kết $\\sigma$."
+          "text": "Dạng cấu tạo (I) có ít liên kết $\\sigma$ (xích ma) hơn dạng cấu tạo (II)."
         },
         {
           "label": "c",
-          "text": "Hai gốc glucose nối qua liên kết β-1,4-glycoside."
+          "text": "Liên kết giữa hai đơn vị monosaccharide trong phân tử maltose là liên kết $\\alpha$-1,2-glycoside."
         },
         {
           "label": "d",
-          "text": "Maltose có phản ứng tráng bạc."
+          "text": "Khi cho nước bromine vào dung dịch maltose thì cân bằng (1) chuyển dịch theo chiều thuận."
         }
       ],
       "options": [
@@ -183,27 +183,27 @@
       "prompt": "Tinh chế đồng thô bằng điện phân dung dịch \\ce{CuSO4} trong \\ce{H2SO4} với lá đồng tinh khiết và tấm đồng thô. Có bao nhiêu phát biểu đúng?",
       "trapHint": "Dấu điện cực phụ thuộc loại thiết bị.",
       "firstStepHint": "Xác định nơi đồng cần bám lên.",
-      "explanation": "Cathode âm nhận đồng theo \\ce{Cu^{2+} + 2e- -> Cu}, nên (a), (b) đúng. Anode dương hòa tan theo \\ce{Cu -> Cu^{2+} + 2e-}, nên (c), (e) sai. Vàng khó bị oxi hóa, tạo bùn như (d). Có 3 ý đúng.",
+      "explanation": "Anode là đồng thô nối với cực dương, tại đó \\ce{Cu -> Cu^{2+} + 2e-}. Cathode là đồng tinh khiết nối với cực âm, tại đó \\ce{Cu^{2+} + 2e- -> Cu}. Đồng tinh khiết bám lên cathode. Có 3 ý đúng là (a), (b), (d).",
       "subStatements": [
         {
           "label": "a",
-          "text": "Lá đồng tinh khiết làm cathode."
+          "text": "Anode là đồng thô."
         },
         {
           "label": "b",
-          "text": "Khối lượng cathode tăng."
+          "text": "Cathode là đồng tinh khiết."
         },
         {
           "label": "c",
-          "text": "Tại anode xảy ra sự khử ion \\ce{Cu^{2+}}."
+          "text": "Tại anode, xảy ra quá trình: \\ce{Cu^{2+}(aq) + 2e- -> Cu(s)}."
         },
         {
           "label": "d",
-          "text": "Tạp chất Au không tan, rơi xuống tạo bùn anode."
+          "text": "Kết thúc quá trình điện phân, đồng tinh khiết thu được tại cathode."
         },
         {
           "label": "e",
-          "text": "Tấm đồng thô nối cực âm của nguồn."
+          "text": "Để quá trình điện phân xảy ra người ta nối anode của bình điện phân với cực âm của nguồn điện và cathode của bình điện phân với cực dương của nguồn điện."
         }
       ],
       "options": [
@@ -219,30 +219,30 @@
       "part": 1,
       "numberLabel": "Phần I • Câu 5",
       "type": "mcq",
-      "prompt": "Cationite dạng \\ce{R-SO3Na} chứa 7,94% S theo khối lượng, toàn bộ S thuộc nhóm trao đổi ion. Xét 1,50 kg nhựa với các vị trí trao đổi đều hoạt động. Có bao nhiêu phát biểu đúng?",
+      "prompt": "Xét các phương pháp làm mềm nước cứng. Có bao nhiêu phát biểu đúng?",
       "trapHint": "Đếm số điện tích trên từng vị trí.",
       "firstStepHint": "Tính số mol S trong 1500 g nhựa.",
-      "explanation": "Ca và Mg gây độ cứng, bicarbonate bị phân hủy khi đun nên (a), (b) đúng. Hai nhóm sulfonate giữ một cation hóa trị II bất kể anion đi kèm, nên (c) đúng, (d) sai. Dung lượng $1500×0{,}0794/(32×2)≈1{,}86$ mol xác nhận (e). Có 4 ý đúng.",
+      "explanation": "(a), (b), (c) đúng vì vôi vừa đủ loại độ cứng tạm thời và carbonate dư kết tủa các ion gây độ cứng vĩnh cửu. Trao đổi ion loại được cả hai loại độ cứng nên (d) sai. Hai nhóm sulfonate giữ một cation hóa trị II nên dung lượng là $1500×0{,}0794/(32×2)≈1{,}86$ mol. (e) đúng, tổng cộng 4 ý đúng.",
       "subStatements": [
         {
           "label": "a",
-          "text": "\\ce{Ca^{2+}} và \\ce{Mg^{2+}} gây độ cứng của nước."
+          "text": "Nguyên tắc làm mềm nước cứng là làm giảm nồng độ các cation \\ce{Ca^{2+}} và \\ce{Mg^{2+}} trong nước cứng."
         },
         {
           "label": "b",
-          "text": "Đun sôi làm giảm độ cứng tạm thời."
+          "text": "Dùng \\ce{Ca(OH)2} với lượng vừa đủ có thể làm mất tính cứng tạm thời của nước."
         },
         {
           "label": "c",
-          "text": "Một ion \\ce{M^{2+}} thay thế hai ion \\ce{Na^+} trên nhựa."
+          "text": "Dùng \\ce{Na2CO3} dư có thể làm mất tính cứng vĩnh cửu của nước."
         },
         {
           "label": "d",
-          "text": "Nhựa này chỉ làm mềm được nước cứng tạm thời."
+          "text": "Phương pháp trao đổi ion làm giảm được tính cứng tạm thời nhưng không thể làm giảm được tính cứng vĩnh cửu của nước."
         },
         {
           "label": "e",
-          "text": "Nhựa có thể giữ tối đa khoảng 1,86 mol ion hóa trị II."
+          "text": "Vật liệu trao đổi ion thường được làm từ các loại nhựa. Cationite làm mềm nước cứng theo phương trình: \\ce{M^{2+} + 2R-SO3X -> (R-SO3)2M + 2X^+} (\\ce{M^{2+}} là \\ce{Ca^{2+}, Mg^{2+}}; \\ce{X^+} là \\ce{H^+} hoặc \\ce{Na^+}). Khi dùng 1,50 kg một loại cationite (chứa 7,94% S theo khối lượng; S chỉ tồn tại ở dạng \\ce{R-SO3X}) có thể loại bỏ tối đa 1,86 mol \\ce{M^{2+}}."
         }
       ],
       "options": [
@@ -258,29 +258,29 @@
       "part": 1,
       "numberLabel": "Phần I • Câu 7",
       "type": "mcq",
-      "prompt": "Methyl anthranilate X có cấu tạo như hình. Đun 1,51 g X với 0,020 mol \\ce{NaOH} đến khi thủy phân hoàn toàn, sau đó thêm vừa đủ \\ce{HCl} để trung hòa kiềm dư, proton hóa carboxylate và chuyển toàn bộ nhóm amino thành muối. Có bao nhiêu phát biểu đúng?",
+      "prompt": "Methyl anthranilate X có cấu tạo như hình. Có bao nhiêu phát biểu đúng?",
       "trapHint": "Tính cả sodium chloride từ kiềm dư.",
       "firstStepHint": "Viết sản phẩm sau khi proton hóa cả hai nhóm chức.",
-      "explanation": "Đếm nguyên tử được \\ce{C8H9NO2}, nên có 0,010 mol X. Một nhóm ester dùng một đương lượng kiềm và cho \\ce{CH3OH}. Sau acid hóa có 0,010 mol muối hydrochloride và 0,020 mol \\ce{NaCl} từ toàn bộ Na ban đầu. Khối lượng là $0{,}01×173{,}5+0{,}02×58{,}5=2{,}905$ g. Chỉ (a), (c) đúng.",
+      "explanation": "Đếm nguyên tử được \\ce{C8H9NO2}, phân tử khối 151 nên có 0,010 mol X. Một nhóm ester dùng một đương lượng kiềm và cho \\ce{CH3OH}. Nhóm amino nhận proton của HCl. Sau acid hóa có 0,010 mol muối hydrochloride và 0,020 mol \\ce{NaCl} từ toàn bộ Na ban đầu. Khối lượng là $0{,}01×173{,}5+0{,}02×58{,}5=2{,}905$ g. Chỉ (a), (c) đúng.",
       "images": [
         "images/methyl-anthranilate.svg"
       ],
       "subStatements": [
         {
           "label": "a",
-          "text": "X có công thức \\ce{C8H9NO2}, M = 151 g/mol."
+          "text": "Phân tử khối của X là 151."
         },
         {
           "label": "b",
-          "text": "Một mol X thủy phân tiêu thụ 2 mol \\ce{NaOH}."
+          "text": "X phản ứng với \\ce{NaOH} theo tỉ lệ mol 1 : 2."
         },
         {
           "label": "c",
-          "text": "Thủy phân X giải phóng methanol."
+          "text": "X phản ứng với dung dịch \\ce{HCl} tạo muối."
         },
         {
           "label": "d",
-          "text": "Tổng khối lượng muối sau khi thêm acid là 2,54 g."
+          "text": "Đun nóng 1,51 g X với 200 mL dung dịch \\ce{NaOH} 0,10 M đến khi phản ứng hoàn toàn, sau đó thêm dung dịch \\ce{HCl} dư, thu được m gam muối. Giá trị của m là 2,54."
         }
       ],
       "options": [
@@ -298,27 +298,27 @@
       "type": "mcq",
       "prompt": "Cho ba hợp chất thơm A, B, C như hình. Có bao nhiêu phát biểu đúng?",
       "trapHint": "Phân biệt OH phenol, alcohol và carboxyl.",
-      "firstStepHint": "Tìm nhóm carbonyl gắn trực tiếp với H.",
-      "explanation": "Cộng các nhóm thế vào \\ce{C6H4} được cùng công thức (a). B có \\ce{-CHO} nên (b) đúng. Chỉ acid C đẩy được \\ce{CO2} khỏi bicarbonate, nên (c) sai. Cả ba có H linh động của OH nên (d) đúng. Tổng cộng 3 ý.",
+      "firstStepHint": "Xác định nhóm chức và vị trí nhóm OH trong từng chất.",
+      "explanation": "Cả ba là đồng phân có công thức \\ce{C8H8O2}. A có nhóm OH phenol và C có nhóm carboxyl nên cả hai phản ứng với \\ce{NaOH}. Chỉ C phản ứng với \\ce{NaHCO3}. Chỉ A có nhóm \\ce{-COCH3} cho kết tủa iodoform \\ce{CHI3} màu vàng. Có 3 ý đúng là (a), (b), (d).",
       "images": [
         "images/isomers-abc.svg"
       ],
       "subStatements": [
         {
           "label": "a",
-          "text": "Cả ba là đồng phân cấu tạo có công thức \\ce{C8H8O2}."
+          "text": "Ba chất A, B, C là đồng phân của nhau."
         },
         {
           "label": "b",
-          "text": "B có phản ứng tráng bạc."
+          "text": "Có 2 chất phản ứng với dung dịch \\ce{NaOH}."
         },
         {
           "label": "c",
-          "text": "Cả A và C đều giải phóng khí khi cho vào dung dịch \\ce{NaHCO3}."
+          "text": "Có 3 chất phản ứng với dung dịch \\ce{NaHCO3}."
         },
         {
           "label": "d",
-          "text": "Mỗi chất có một nhóm OH có thể giải phóng hydrogen khi tác dụng với Na dư."
+          "text": "Có 1 chất phản ứng với iodine trong môi trường kiềm tạo kết tủa màu vàng."
         }
       ],
       "options": [
@@ -337,19 +337,19 @@
       "prompt": "Trong sáu phản ứng sau, có bao nhiêu phản ứng không thuộc loại oxi hóa – khử?",
       "trapHint": "Trong oxide hỗn hợp, xét riêng Fe(II) và Fe(III).",
       "firstStepHint": "Đánh dấu nguyên tố thay đổi số oxi hóa.",
-      "explanation": "Mg, Cl, Fe và O trong peroxide đổi số oxi hóa lần lượt ở (a), (b), (c), (g). Ở (d), O luôn có số oxi hóa 0. Ở (e), một Fe(II) và hai Fe(III) được bảo toàn. Có 2 phản ứng thỏa mãn.",
+      "explanation": "N, Cl, S và Br đổi số oxi hóa lần lượt ở (a), (b), (c), (g). Ở (d), O luôn có số oxi hóa 0. Ở (e), một Fe(II) và hai Fe(III) được bảo toàn. Có 2 phản ứng thỏa mãn.",
       "subStatements": [
         {
           "label": "a",
-          "text": "\\ce{2Mg + O2 -> 2MgO}"
+          "text": "\\ce{2NO2 + 2NaOH -> NaNO3 + NaNO2 + H2O}"
         },
         {
           "label": "b",
-          "text": "\\ce{Cl2 + 2NaOH -> NaCl + NaClO + H2O}"
+          "text": "\\ce{Ca(OH)2 + Cl2 -> CaOCl2 + H2O}"
         },
         {
           "label": "c",
-          "text": "\\ce{Fe + CuSO4 -> FeSO4 + Cu}"
+          "text": "\\ce{4S + 6NaOH(đặc) ->[t^\\circ] 2Na2S + Na2S2O3 + 3H2O}"
         },
         {
           "label": "d",
@@ -357,11 +357,11 @@
         },
         {
           "label": "e",
-          "text": "\\ce{Fe3O4 + 4H2SO4 -> Fe2(SO4)3 + FeSO4 + 4H2O} (acid loãng)"
+          "text": "\\ce{Fe3O4 + 4H2SO4(loãng) -> Fe2(SO4)3 + FeSO4 + 4H2O}"
         },
         {
           "label": "g",
-          "text": "\\ce{2H2O2 -> 2H2O + O2}"
+          "text": "\\ce{CH2=CH2 + Br2 -> BrCH2-CH2Br}"
         }
       ],
       "options": [
@@ -380,30 +380,30 @@
       "prompt": "PBAT được điều chế trực tiếp từ ba monomer X, Y, Z trong hình, đồng thời tách nước. Có bao nhiêu phát biểu đúng?",
       "trapHint": "Theo dõi phân tử nhỏ bị tách ra.",
       "firstStepHint": "Đếm nhóm chức của mỗi monomer.",
-      "explanation": "X có hai carboxyl ở vị trí para, Y có hai OH đầu mạch bốn carbon, Z là adipic acid. Trùng ngưng tạo liên kết ester dễ thủy phân trong acid hoặc kiềm nóng. Vì vậy (a), (b) sai và (c), (d), (e) đúng, được 3 ý.",
+      "explanation": "PBAT là chất dẻo polyester tạo thành bằng phản ứng trùng ngưng. Liên kết ester bị thủy phân trong cả môi trường acid và base nên (a), (b) sai. PBAT có khả năng phân hủy sinh học trong điều kiện thích hợp nên thân thiện với môi trường hơn LDPE. Có 3 ý đúng là (c), (d), (e).",
       "images": [
         "images/pbat-monomers.svg"
       ],
       "subStatements": [
         {
           "label": "a",
-          "text": "PBAT bền khi đun lâu trong cả acid mạnh và kiềm mạnh."
+          "text": "PBAT kém bền trong môi trường base nhưng bền trong môi trường acid."
         },
         {
           "label": "b",
-          "text": "Phản ứng điều chế là trùng hợp cộng."
+          "text": "PBAT được điều chế bằng phản ứng trùng hợp."
         },
         {
           "label": "c",
-          "text": "X là terephthalic acid."
+          "text": "PBAT thân thiện với môi trường hơn LDPE."
         },
         {
           "label": "d",
-          "text": "Y là butane-1,4-diol."
+          "text": "PBAT chứa nhóm chức ester."
         },
         {
           "label": "e",
-          "text": "PBAT là polyester có cả đoạn mạch thơm và đoạn mạch no."
+          "text": "PBAT thuộc loại chất dẻo."
         }
       ],
       "options": [
@@ -422,27 +422,27 @@
       "prompt": "Bốn chất methyl formate, ethanol, acetic acid và ethyl formate được kí hiệu ngẫu nhiên như sau.\n\n| Chất | X | Y | Z | T |\n|---|---|---|---|---|\n| Nhiệt độ sôi (°C, 1 atm) | 31,5 | 78,3 | 117,9 | 54,2 |\n\nCó bao nhiêu phát biểu đúng?",
       "trapHint": "Hai ester có khối lượng mol khác nhau.",
       "firstStepHint": "Xếp acid và alcohol theo khả năng tạo liên kết hydrogen.",
-      "explanation": "Acid tạo dimer nên Z là acetic acid, Y là ethanol. Ester nhẹ hơn X là methyl formate, T là ethyl formate. Z có tính acid và T cho ethanol nên (a), (d) đúng. Y là alcohol, X và T khác công thức, X thiếu OH nên ba ý còn lại sai.",
+      "explanation": "Y là ethanol, tan tốt trong nước nhưng không hòa tan cặn \\ce{CaCO3}. Z là acetic acid, dung dịch 2%–5% dùng làm giấm ăn. X là methyl formate có nhiệt độ sôi thấp hơn ethyl formate T. Thủy phân T trong kiềm cho sodium formate và ethanol. Chỉ (a), (d) đúng.",
       "subStatements": [
         {
           "label": "a",
-          "text": "Z làm quỳ tím hóa đỏ."
+          "text": "Y tan tốt trong nước."
         },
         {
           "label": "b",
-          "text": "Y là ethyl formate."
+          "text": "X là ethyl formate."
         },
         {
           "label": "c",
-          "text": "X và T là đồng phân."
+          "text": "Thủy phân T trong dung dịch \\ce{NaOH} thu được muối sodium acetate."
         },
         {
           "label": "d",
-          "text": "Thủy phân T trong kiềm thu được Y."
+          "text": "Dung dịch Z có nồng độ 2%–5% được dùng làm giấm ăn."
         },
         {
           "label": "e",
-          "text": "X có thể tự tạo liên kết hydrogen giữa các phân tử như Y."
+          "text": "Có thể dùng dung dịch Y để loại bỏ cặn \\ce{CaCO3}."
         }
       ],
       "options": [
@@ -525,32 +525,32 @@
       "part": 2,
       "numberLabel": "Phần II • Câu 5",
       "type": "true_false",
-      "prompt": "Xét cellulose mạch dài như hình. Khi nitrate hóa, một số nhóm \\ce{-OH} chuyển thành \\ce{-ONO2}. Bỏ qua hai đầu mạch và tạp chất.",
+      "prompt": "Xét cellulose X mạch dài như hình. Khi nitrate hóa X thu được hỗn hợp Y, một số nhóm \\ce{-OH} chuyển thành \\ce{-ONO2}. Bỏ qua hai đầu mạch và tạp chất.",
       "trapHint": "Mỗi lần thế làm tăng khối lượng mắt xích thêm 45.",
       "firstStepHint": "Gọi x là số nhóm nitrate trung bình trên một mắt xích.",
-      "explanation": "Mắt xích \\ce{C6H10O5} có ba OH tự do và nối theo β-1,4 nên (a) sai, (b), (c) đúng. Từ $14x/(162+45x)=0{,}1337$ suy ra $x≈2{,}71$. Thế giá trị chưa làm tròn vào $(80+32x)/(162+45x)$ được khoảng 58,72%, xác nhận (d).",
+      "explanation": "Cellulose là polysaccharide có công thức \\ce{(C6H10O5)_n}. Mỗi mắt xích \\ce{C6H10O5} có ba nhóm \\ce{-OH} tự do nên (a) sai, (b), (c) đúng. Từ $14x/(162+45x)=0{,}1337$ suy ra $x≈2{,}71$. Thế giá trị chưa làm tròn vào $(80+32x)/(162+45x)$ được khoảng 58,72%, xác nhận (d).",
       "images": [
         "images/cellulose-chain.svg"
       ],
       "statements": [
         {
           "label": "a",
-          "text": "Công thức của cellulose là \\ce{(C6H12O6)_{n}}.",
+          "text": "Công thức phân tử của X là \\ce{C6H10O5}.",
           "isTrue": false
         },
         {
           "label": "b",
-          "text": "Các gốc β-glucose nối với nhau bằng liên kết β-1,4-glycoside.",
+          "text": "Trong mỗi mắt xích của X có 3 nhóm \\ce{-OH}.",
           "isTrue": true
         },
         {
           "label": "c",
-          "text": "Mỗi mắt xích ban đầu có ba OH tự do.",
+          "text": "Carbohydrate X thuộc loại polysaccharide.",
           "isTrue": true
         },
         {
           "label": "d",
-          "text": "Mẫu cellulose nitrate chứa 13,37% N có khoảng 58,72% O theo khối lượng.",
+          "text": "Hỗn hợp Y gồm cellulose trinitrate và cellulose dinitrate; nếu phần trăm khối lượng nitrogen trong Y là 13,37% thì phần trăm khối lượng oxygen là 58,72%.",
           "isTrue": true
         }
       ]
@@ -660,29 +660,29 @@
       "numberLabel": "Phần III • Câu 1",
       "type": "short_answer",
       "prompt": "Dựa vào bảng ở 25 °C, liệt kê theo thứ tự tăng dần các phát biểu đúng.\n\n| Acid | $K_a$ |\n|---|---|\n| Phenol | $1{,}0×10^{-10}$ |\n| 2,4-Dinitrophenol | $1{,}1×10^{-4}$ |\n| Picric acid | 0,4 |\n| Formic acid | $1{,}8×10^{-4}$ |\n| Acetic acid | $1{,}8×10^{-5}$ |\n| \\ce{H2CO3} | $5{,}0×10^{-7}$ (nấc 1) và $5{,}0×10^{-11}$ (nấc 2) |",
-      "trapHint": "Khi bicarbonate nhường proton, dùng nấc hai.",
+      "trapHint": "So sánh hằng số phân li của các acid với cả hai nấc của carbonic acid.",
       "firstStepHint": "So sánh số mũ trước rồi so hệ số.",
-      "explanation": "0,4 lớn nhất, tỉ số hai hằng số của acid carboxylic bằng 10 và $1{,}1×10^{-4}>5×10^{-7}$ nên (1)–(3) đúng. Phenol yếu hơn acetic acid nhưng mạnh hơn bicarbonate vì $5×10^{-11}<10^{-10}<1{,}8×10^{-5}$. Loại (4), (5).",
+      "explanation": "(1) đúng vì carbonic acid đẩy phenol ít tan ra khỏi muối, làm dung dịch vẩn đục. (2) đúng vì picric acid dư tác dụng với carbonate giải phóng \\ce{CO2}. (3) đúng vì $[H^+]≈\\sqrt{1{,}1×10^{-4}×0{,}1}$ mol/L, pH ≈ 2,48 nên quỳ tím hóa đỏ. (4) sai vì formic acid có $K_a$ gấp 10 lần acetic acid. (5) sai vì picric acid có $K_a$ lớn nhất.",
       "subStatements": [
         {
           "label": "1",
-          "text": "Picric acid mạnh nhất bảng."
+          "text": "Khi sục khí \\ce{CO2} vào dung dịch muối sodium phenolate (trong suốt) thấy dung dịch bị vẩn đục."
         },
         {
           "label": "2",
-          "text": "Formic acid có hằng số phân li gấp 10 lần acetic acid."
+          "text": "Khi cho picric acid (dư) vào dung dịch muối sodium carbonate thấy có bọt khí thoát ra."
         },
         {
           "label": "3",
-          "text": "2,4-Dinitrophenol mạnh hơn \\ce{H2CO3} ở nấc một."
+          "text": "Khi cho quỳ tím vào dung dịch 2,4-dinitrophenol 0,1 M, thấy quỳ tím chuyển sang màu đỏ."
         },
         {
           "label": "4",
-          "text": "Phenol mạnh hơn acetic acid."
+          "text": "Lực acid của acetic acid mạnh hơn lực acid của formic acid."
         },
         {
           "label": "5",
-          "text": "\\ce{HCO3^-} nhường proton dễ hơn phenol."
+          "text": "Trong các chất đã cho ở trên, picric acid có lực acid yếu nhất."
         }
       ],
       "acceptedAnswers": [
@@ -696,26 +696,26 @@
       "part": 3,
       "numberLabel": "Phần III • Câu 3",
       "type": "short_answer",
-      "prompt": "Một cây cà phê được bón ba lần theo bảng. Chỉ số NPK biểu thị phần trăm khối lượng N, \\ce{P2O5} và \\ce{K2O} tương đương. Liệt kê các phát biểu đúng theo thứ tự tăng dần.\n\n| Giai đoạn | Khối lượng phân (kg) | NPK |\n|---|---|---|\n| Thúc ra hoa | 0,5 | 10.12.5 |\n| Đậu quả | 0,7 | 12.8.2 |\n| Thúc quả lớn | 0,6 | 16.16.16 |",
+      "prompt": "Phân NPK được trộn từ \\ce{NH4NO3}, \\ce{(NH4)2HPO4}, \\ce{KCl} và phụ gia trơ. Một cây cà phê được bón ba lần theo bảng. Chỉ số NPK biểu thị phần trăm khối lượng N, \\ce{P2O5} và \\ce{K2O} tương đương. Liệt kê các phát biểu đúng theo thứ tự tăng dần.\n\n| Giai đoạn | Khối lượng phân (kg) | NPK |\n|---|---|---|\n| Thúc ra hoa | 0,5 | 10.12.5 |\n| Đậu quả | 0,7 | 12.8.2 |\n| Thúc quả lớn | 0,6 | 16.16.16 |",
       "trapHint": "Hai chỉ số cuối quy về oxide.",
       "firstStepHint": "Đổi khối lượng phân sang gam rồi nhân từng tỉ lệ.",
-      "explanation": "Lượng N lần lượt là 50, 84 và 96 g, tổng 230 g, lớn nhất ở lần cuối. Tổng \\ce{P2O5} là 60 + 56 + 96 = 212 g, cần nhân 62/142 để ra P. Lần đầu có 25 g \\ce{K2O}, tương ứng $25×78/94$ g K. Chỉ (1) đúng.",
+      "explanation": "Lượng N là 50 + 84 + 96 = 230 g, nên (1) đúng. Lượng \\ce{P2O5} tương đương lần lượt là 60, 56 và 96 g nên P nhiều nhất khi thúc quả lớn. Khi đó 96 g \\ce{K2O} tương đương $96×149/94≈152$ g \\ce{KCl}. Khi thúc ra hoa, \\ce{(NH4)2HPO4} cung cấp $60×56/142$ g N nên khối lượng \\ce{NH4NO3} là $(50-60×56/142)×80/28≈72$ g. Các ý (2), (3), (4) sai.",
       "subStatements": [
         {
           "label": "1",
-          "text": "Tổng lượng N bón là 230 g."
+          "text": "Tổng khối lượng nguyên tố nitrogen đã cung cấp cho mỗi cây cà phê trong cả 3 thời kì là 0,23 kg."
         },
         {
           "label": "2",
-          "text": "Lần đậu quả cung cấp nhiều N nhất."
+          "text": "Thời kì cây cà phê được cung cấp nguyên tố phosphorus nhiều nhất trong 3 thời kì là thời kì bón đậu quả."
         },
         {
           "label": "3",
-          "text": "Tổng khối lượng P nguyên tố là 212 g."
+          "text": "Khối lượng muối \\ce{KCl} có trong lượng NPK đã bón cho mỗi cây cà phê ở thời kì bón thúc quả lớn là 0,096 kg."
         },
         {
           "label": "4",
-          "text": "Lần thúc ra hoa cung cấp 25 g K nguyên tố."
+          "text": "Khối lượng muối \\ce{NH4NO3} có trong lượng NPK đã bón cho mỗi cây cà phê ở thời kì bón thúc ra hoa là 0,075 kg."
         }
       ],
       "acceptedAnswers": [
@@ -749,10 +749,10 @@
       "part": 3,
       "numberLabel": "Phần III • Câu 6",
       "type": "short_answer",
-      "prompt": "Hệ nitrit hóa một phần kết hợp Anammox xử lý 750 m³ nước, giảm nồng độ \\ce{NH4^+} từ 192 xuống 5 mg/L (tính theo ion). Dùng mô hình tổng quát \\ce{2NH4^+ + 1.5O2 -> N2 + 2H^+ + 3H2O}. Trung hòa lượng acid sinh ra bằng \\ce{NaHCO3} tinh khiết, cấp dư 10% so với lý thuyết. Cần bao nhiêu kg muối, làm tròn đến hàng đơn vị?",
+      "prompt": "Xử lý 750 m³ nước thải để giảm nồng độ \\ce{NH4^+} từ 192 mg/L xuống 5 mg/L (tính theo ion) bằng quá trình nitrit hóa một phần kết hợp Anammox.\nGiai đoạn 1: \\ce{NH4^+ + 3/2 O2 + 2HCO3^- -> NO2^- + 2CO2 + 3H2O}\nGiai đoạn 2: \\ce{NH4^+ + NO2^- -> N2 + 2H2O}\nToàn bộ \\ce{NO2^-} tạo ra ở giai đoạn 1 được tiêu thụ ở giai đoạn 2. Cần dùng bao nhiêu kg \\ce{NaHCO3} tinh khiết để cung cấp lượng \\ce{HCO3^-} dư 10% so với lý thuyết? Làm tròn kết quả đến hàng đơn vị.",
       "trapHint": "Nồng độ tính theo ion, không quy về N.",
       "firstStepHint": "Tính khối lượng ion bị loại trong 750 000 L.",
-      "explanation": "Loại $(192-5)×750000/10^6=140{,}25$ kg \\ce{NH4^+}. Mỗi mol ion tạo một mol proton, tiêu thụ một mol \\ce{HCO3^-} theo \\ce{H^+ + HCO3^- -> CO2 + H2O}. Cần $140{,}25×84/18×1{,}10=719{,}95$ kg \\ce{NaHCO3}, làm tròn 720 kg.",
+      "explanation": "Loại $(192-5)×750000/10^6=140{,}25$ kg \\ce{NH4^+}. Cộng hai phương trình, cứ 2 mol \\ce{NH4^+} bị loại thì cần 2 mol \\ce{HCO3^-}. Cần $140{,}25×84/18×1{,}10=719{,}95$ kg \\ce{NaHCO3}, làm tròn 720 kg.",
       "acceptedAnswers": [
         "720"
       ],

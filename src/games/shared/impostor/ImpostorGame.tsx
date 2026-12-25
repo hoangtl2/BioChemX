@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, FilePenLine } from 'lucide-react'
-import { ChemText } from '../../../components/ChemText'
+import { ChemText, renderChemInline } from '../../../components/ChemText'
 import { ImageLightbox } from '../../../components/ImageLightbox'
 import type { ImpostorCase, ImpostorPack, PackEntry } from '../../../domain/schemas'
 import { calculateImpostorScore, IMPOSTOR_RULES as rules } from '../../../domain/scoring/impostorScoring'
@@ -67,7 +67,7 @@ export default function ImpostorGame({ subject: { id } }: { subject: SubjectConf
       <div className="case-grid">{pack.cases.map((item, index) =>
         <button className="panel" key={item.id} onClick={() => start({ index, attempt: 0 })}>
           <span className="topic">{item.topic}</span>
-          <strong>{item.title}</strong>
+          <strong>{renderChemInline(item.title)}</strong>
           <span>{traps(item).length} lỗi ẩn{!untimed && ' · ' + item.timeLimitSec + ' giây'}</span>
           <small>Kỷ lục · {best[JSON.stringify([pack.id, item.id])] ?? '–'} / 100</small>
         </button>)}</div>}
@@ -132,7 +132,7 @@ function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) 
 
   if (outcome) return <section className="examiner">
     <div className="panel mark-bar">
-      <div><span>{item.title}</span><h1>{outcome}</h1></div>
+      <div><span>{renderChemInline(item.title)}</span><h1>{outcome}</h1></div>
       <strong className="font-lab-mono">{score} / 100</strong>
     </div>
     <div className="panel">
@@ -156,7 +156,7 @@ function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) 
   return <section className="examiner">
     <div className="panel mark-bar">
       <button aria-label="Danh sách hồ sơ" onClick={back}><ArrowLeft/></button>
-      <div><span className="topic">{item.topic}</span><h1>{item.title}</h1></div>
+      <div><span className="topic">{item.topic}</span><h1>{renderChemInline(item.title)}</h1></div>
       <span>Lỗi đã bắt <b>{caught} / {errors.length}</b></span>
       <span>Lượt nhầm <b>{strikes} / {rules.maxStrikes}</b></span>
       {untimed ? <span className="topic">Ôn thong thả</span> :
