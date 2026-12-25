@@ -30,17 +30,19 @@ type Selection = { pack: MemoryPack; deck: MemoryDeck }
 export default function MemoryGame({ subject }: { subject: SubjectConfig }) {
   const [packs, setPacks] = useState<MemoryPack[]>()
   const [failed, setFailed] = useState(false)
+  const [attempt, retry] = useState(0)
   const [best, setBest] = useState<Record<string, number>>({})
   const [count, setCount] = useState<6 | 8>(6)
   const [selection, select] = useState<Selection>()
   useEffect(() => {
+    setFailed(false)
     let active = true
     contentRepository.getManifest(subject.id)
       .then(m => Promise.all((m.memoryPacks ?? []).map(p => contentRepository.getMemoryPack(subject.id, p.id))))
       .then(data => { if (active) setPacks(data) })
       .catch(() => { if (active) setFailed(true) })
     return () => { active = false }
-  }, [subject.id])
+  }, [subject.id, attempt])
   useEffect(() => {
     let active = true
     if (!selection) progressStore.getSnapshot(subject.id).then(s => { if (active) setBest(s.memoryBest) })
@@ -50,7 +52,9 @@ export default function MemoryGame({ subject }: { subject: SubjectConfig }) {
   return <section className="memory">
     <h1>Phản Xạ Chớp Nhoáng</h1>
     {selection ? <Round {...selection} count={count} back={() => select(undefined)}/> :
-      failed ? <p role="alert">Không thể tải bộ thẻ. Hãy tải lại trang.</p> :
+      failed ? <div role="alert">Không thể tải bộ thẻ.{' '}
+        <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
+      </div> :
       !packs ? 'Đang tải…' : !packs.length ? 'Chưa có bộ thẻ.' : <>
         <p>Chọn kích thước rồi chọn bộ thẻ để bắt đầu. Lật hai thẻ có nội dung tương ứng để ghép cặp.</p>
         <div className="memory-options">
@@ -74,6 +78,18 @@ export default function MemoryGame({ subject }: { subject: SubjectConfig }) {
 }
 
 function Round({ pack, deck, count, back }: Selection & { count: number; back: () => void }) {
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.repeat || event.isComposing ||
+          event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (document.activeElement?.closest('input, select, textarea, dialog, [role="dialog"]') ||
+          document.querySelector('dialog[open], [role="dialog"]')) return
+      if (event.key === 'Escape') back()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [back])
+
   const limit = count === 6 ? 60 : 90
   const [cards] = useState(() => deal(deck, count))
   const [deadline] = useState(() => Date.now() + limit * 1000)

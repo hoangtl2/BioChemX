@@ -88,3 +88,29 @@ it('times a speedrun beyond three mistakes and records the result and study day'
   fireEvent.click(screen.getByText('Về danh sách chuỗi'))
   expect(await screen.findByText('Kỷ lục · 48 điểm')).toBeTruthy()
 })
+
+it('selects a reagent by tray position and returns to the chain list with Escape', async () => {
+  await start()
+  const cards = Array.from(document.querySelectorAll('button[data-card]'))
+  const index = cards.findIndex(card => card.getAttribute('data-card') === chain.steps[0].correctCardId)
+  const key = String(index + 1)
+  fireEvent.keyDown(window, { key, ctrlKey: true })
+  expect(screen.getByText(/Mắt xích 1/)).toBeTruthy()
+  fireEvent.keyDown(window, { key })
+  expect(screen.getByText(/Mắt xích 2/)).toBeTruthy()
+  fireEvent.keyDown(window, { key: 'Escape' })
+  expect(await screen.findByRole('combobox', { name: 'Gói phản ứng' })).toBeTruthy()
+  expect(screen.getByText(chain.title)).toBeTruthy()
+})
+
+it('retries a failed chain pack without reloading the manifest', async () => {
+  const manifest = vi.spyOn(contentRepository, 'getManifest').mockResolvedValue({
+    subject: 'chem', schemaVersion: 1, bossExams: [], detectivePacks: [], impostorPacks: [], dominoPacks: [pack],
+  })
+  vi.spyOn(contentRepository, 'getDominoPack').mockRejectedValueOnce(new Error())
+    .mockResolvedValue({ ...pack, subject: 'chem', schemaVersion: 1 })
+  render(<DominoGame subject={chem}/>)
+  fireEvent.click(await screen.findByRole('button', { name: 'Thử lại' }))
+  expect(await screen.findByText(chain.title)).toBeTruthy()
+  expect(manifest).toHaveBeenCalledTimes(1)
+})

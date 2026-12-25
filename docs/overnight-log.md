@@ -11,7 +11,7 @@
 - [x] M2: Bắc Ninh HSG 12 research, Full 44-question 20pt exam & expanded packs (dual-verified) — **COMPLETE** (585 KaTeX/mhchem exprs + Python math audit = 0 errors)
 - [x] M3: Unified UI/UX upgrade (`docs/design-rules.md`) — **COMPLETE** (Shell, HomeHub & all 7 game stylesheets elevated; zero violet/emoji/uppercase)
 - [x] M4: `biochemx.me` DNS check & Live Chromium QA (`/tmp/biochemx-qa`) — **COMPLETE** (`biochemx.me` DNS live -> `public/CNAME` added; 0 JS/404/overflow issues across 1440/390/320 Light & Dark)
-- [ ] M5: Bounded improvement loop (Round 1/6 complete — Cycle 1 Round A done)
+- [ ] M5: Bounded improvement loop (Round 2/6 complete — Cycle 1 Rounds A & B done)
 
 ---
 
@@ -49,12 +49,17 @@
   - **Visual eye-check catch & fix:** Spotted oversized 44×44px raw `<input type="checkbox">` on `Cần Gạt Cân Bằng`; refined into a crisp 44px porcelain pill `<label>` with a 18px checkbox in `equilibrium.css` and re-verified visually in Chromium.
 
 ### M5 — Bounded Improvement Loop (Max 6 Single Rounds = 2 Cycles A→B→C)
-- **Round 1 (Cycle 1 · Round A — Content Expansion):** Expanded all 4 Phase 2 Chemistry 12 games (`original-bn-style` | Audit: `dual-ai`):
+- `67afb31` **Round 1 (Cycle 1 · Round A — Content Expansion):** Expanded all 4 Phase 2 Chemistry 12 games (`original-bn-style` | Audit: `dual-ai`):
   - `domino/chem12-hsg-chains.json` (+4 chains / 16 steps / 32 traps -> **10 total Domino chains**: Saccharose→Ethyl acetate, Methane→Buna rubber, Benzene→2,4,6-tribromoaniline, Bauxite→Al→Al₂O₃).
   - `memory/chem12-organic-cards.json` (+2 decks / 16 pairs -> **5 decks / 40 total pairs**: Organic Qualitative Tests & CTGDPT 2018 Monomers↔Polymers).
   - `electrochem/chem12-cells.json` (+4 cases -> **12 total Electrochem cases**: Mg–Cu `2.696 V`, Fe–Ag `1.239 V`, AgNO₃ inert graphite, CuCl₂ active Cu anode).
   - `equilibrium/chem12-lechatelier.json` (+2 systems / 24 turns -> **5 systems / 60 total Le Chatelier turns**: Contact Process `SO₂+O₂⇌SO₃` & `N₂O₄⇌2NO₂` color shift).
   - Updated `ElectrochemGame.test.tsx`, `EquilibriumGame.test.tsx`, and `MemoryGame.test.tsx` to cover 100% of expanded datasets (all 50/50 tests green).
+- *(this commit)* **Round 2 (Cycle 1 · Round B — UX, Keyboard Shortcuts & Retry Recovery):**
+  - Added `1–9` reagent keyboard shortcuts + responsive desktop-only `Phím 1..3` hints and `Escape` exit in `DominoGame.tsx` (+2 unit tests -> **52/52 tests green**), plus `Escape` lobby return in `MemoryGame.tsx`, `DetectiveLab.tsx`, and `ImpostorGame.tsx`.
+  - Added consistent `44px` `"Thử lại"` retry buttons inside load-error `[role="alert"]` states across all 7 games.
+  - Polished `index.html` (`BioChemX` title, full 7-game Vietnamese description, Light/Dark `theme-color`).
+  - Re-ran Playwright Chromium QA across all routes (`1440px` & `390px`) + live Domino keyboard navigation (`0` errors, `0` 404s, `0px` overflow); cleaned `/tmp/biochemx-qa`.
 
 ## Chemistry Audit & `human-review-flags`
 Flags for quick teacher scan in the morning:

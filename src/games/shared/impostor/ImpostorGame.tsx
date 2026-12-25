@@ -18,21 +18,28 @@ export default function ImpostorGame({ subject: { id } }: { subject: SubjectConf
   const [untimed, setUntimed] = useState(false)
   const [run, start] = useState<{ index: number; attempt: number }>()
   const [error, setError] = useState('')
+  const [manifestAttempt, retryManifest] = useState(0)
+  const [packAttempt, retryPack] = useState(0)
+  const retry = entries ? retryPack : retryManifest
   const packId = selection || entries?.[0]?.id
 
   useEffect(() => {
-    contentRepository.getManifest(id).then(m => setEntries(m.impostorPacks))
-      .catch(() => setError('Không thể tải danh sách hồ sơ.'))
-  }, [id])
+    let active = true
+    setError('')
+    contentRepository.getManifest(id).then(m => { if (active) setEntries(m.impostorPacks) })
+      .catch(() => { if (active) setError('Không thể tải danh sách hồ sơ.') })
+    return () => { active = false }
+  }, [id, manifestAttempt])
 
   useEffect(() => {
     if (!packId) return
     let active = true
+    setError('')
     contentRepository.getImpostorPack(id, packId).then(data => {
       if (active) setPack(data)
     }).catch(() => { if (active) setError('Không thể tải bộ hồ sơ.') })
     return () => { active = false }
-  }, [id, packId])
+  }, [id, packId, packAttempt])
 
   useEffect(() => {
     if (run) return
@@ -62,7 +69,9 @@ export default function ImpostorGame({ subject: { id } }: { subject: SubjectConf
           onChange={e => setUntimed(e.target.checked)}/>Chế độ ôn thong thả (tắt đồng hồ)</label>
       </div>
     </div>
-    {error ? <p role="alert">{error}</p> : entries?.length === 0 || pack?.cases.length === 0 ?
+    {error ? <div role="alert">{error}{' '}
+      <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
+    </div> : entries?.length === 0 || pack?.cases.length === 0 ?
       <p>Chưa có hồ sơ.</p> : !pack ? <p role="status">Đang tải hồ sơ…</p> :
       <div className="case-grid">{pack.cases.map((item, index) =>
         <button className="panel" key={item.id} onClick={() => start({ index, attempt: 0 })}>
@@ -85,6 +94,18 @@ interface ExamProps {
 }
 
 function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) {
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.repeat || event.isComposing ||
+          event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (document.activeElement?.closest('input, select, textarea, dialog, [role="dialog"]') ||
+          document.querySelector('dialog[open], [role="dialog"]')) return
+      if (event.key === 'Escape') back()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [back])
+
   const [started] = useState(Date.now)
   const [elapsed, setElapsed] = useState(0)
   const [strikes, setStrikes] = useState(0)

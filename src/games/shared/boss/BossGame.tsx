@@ -12,15 +12,19 @@ type Props = { subject: SubjectConfig; examId?: string }
 export default function BossGame({ subject, examId }: Props) {
   const [list, setList] = useState<PackEntry[]>()
   const [failed, setFailed] = useState(false)
+  const [attempt, retry] = useState(0)
   const [resume, setResume] = useState<string>()
   useEffect(() => {
+    setFailed(false)
+    let active = true
     if (examId) return
     setResume(undefined)
     contentRepository
       .getManifest(subject.id)
-      .then((m) => setList(m.bossExams))
-      .catch(() => setFailed(true))
-  }, [subject, examId])
+      .then(m => { if (active) setList(m.bossExams) })
+      .catch(() => { if (active) setFailed(true) })
+    return () => { active = false }
+  }, [subject, examId, attempt])
   return (
     <div className="boss stack">
       {examId ? (
@@ -29,7 +33,9 @@ export default function BossGame({ subject, examId }: Props) {
         <>
           <h1>Đánh Boss Theo Phase</h1>
           {failed ? (
-            <p role="alert">Không thể tải danh sách đề.</p>
+            <div role="alert">Không thể tải danh sách đề.{' '}
+              <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
+            </div>
           ) : !list ? (
             'Đang tải đề…'
           ) : !list.length ? (
@@ -66,8 +72,10 @@ function Exam({
   const [saved, setSaved] = useState<Run>()
   const [run, setRun] = useState<Run>()
   const [error, setError] = useState(false)
+  const [attempt, retry] = useState(0)
   const path = '#/' + subject.id + '/boss'
   useEffect(() => {
+    setError(false)
     let active = true
     Promise.all([
       contentRepository.getBossExam(subject.id, id),
@@ -84,7 +92,7 @@ function Exam({
     return () => {
       active = false
     }
-  }, [subject, id, resume])
+  }, [subject, id, resume, attempt])
 
   if (exam && run)
     return (
@@ -107,7 +115,9 @@ function Exam({
         </a>
       )}
       {error ? (
-        <p role="alert">Không thể tải đề {id}.</p>
+        <div role="alert">Không thể tải đề {id}.{' '}
+          <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
+        </div>
       ) : !exam ? (
         'Đang tải đề…'
       ) : (

@@ -10,13 +10,20 @@ export default function DominoGame({ subject }: { subject: SubjectConfig }) {
   const [packs, setPacks] = useState<PackEntry[]>()
   const [selection, select] = useState('')
   const [failed, fail] = useState(false)
+  const [attempt, retry] = useState(0)
   useEffect(() => {
-    contentRepository.getManifest(subject.id).then(m => setPacks(m.dominoPacks ?? [])).catch(() => fail(true))
-  }, [subject.id])
+    fail(false)
+    let active = true
+    contentRepository.getManifest(subject.id).then(m => { if (active) setPacks(m.dominoPacks ?? []) })
+      .catch(() => { if (active) fail(true) })
+    return () => { active = false }
+  }, [subject.id, attempt])
   const id = selection || packs?.[0]?.id
   return <section className="dm">
     <h1>Domino Chuỗi Phản Ứng</h1>
-    {failed ? <p role="alert">Không thể tải danh sách gói.</p> : !packs ? 'Đang tải…' : !id ? 'Chưa có gói phản ứng.' :
+    {failed ? <div role="alert">Không thể tải danh sách gói.{' '}
+      <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
+    </div> : !packs ? 'Đang tải…' : !id ? 'Chưa có gói phản ứng.' :
       <Shelf key={id} subject={subject.id} id={id}>
         <select aria-label="Gói phản ứng" value={id} onChange={e => select(e.target.value)}>
           {packs.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
@@ -28,12 +35,16 @@ export default function DominoGame({ subject }: { subject: SubjectConfig }) {
 function Shelf({ subject, id, children }: { subject: SubjectId; id: string; children: React.ReactNode }) {
   const [pack, setPack] = useState<DominoPack>()
   const [failed, fail] = useState(false)
+  const [attempt, retry] = useState(0)
   const [best, setBest] = useState<Record<string, number>>({})
   const [speed, toggle] = useState(false)
   const [chain, open] = useState<DominoChain>()
   useEffect(() => {
-    contentRepository.getDominoPack(subject, id).then(setPack).catch(() => fail(true))
-  }, [subject, id])
+    fail(false)
+    let active = true
+    contentRepository.getDominoPack(subject, id).then(data => { if (active) setPack(data) }).catch(() => { if (active) fail(true) })
+    return () => { active = false }
+  }, [subject, id, attempt])
   useEffect(() => {
     let active = true
     if (!chain) progressStore.getSnapshot(subject).then(s => { if (active) setBest(s.dominoBest) })
@@ -50,11 +61,13 @@ function Shelf({ subject, id, children }: { subject: SubjectId; id: string; chil
     </div>
     <p>Chọn chuỗi để bắt đầu. Sai một lần lùi một mắt xích và mất 15 điểm.
       {speed ? ' Không giới hạn lượt thử. Mỗi giây mất thêm 1 điểm.' : ' Hết tim thì dừng lượt.'}</p>
-    {failed ? <p role="alert">Không thể tải gói phản ứng.</p> : !pack ? 'Đang tải…' :
+    {failed ? <div role="alert">Không thể tải gói phản ứng.{' '}
+      <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
+    </div> : !pack ? 'Đang tải…' :
       pack.chains.map((c, i) => {
         const record = best[JSON.stringify([id, c.id])]
         return <button className="dm-chain" key={c.id} onClick={() => open(c)}>
-          <span className="font-lab-mono">0{i+1}</span>
+          <span className="font-lab-mono">{String(i + 1).padStart(2, '0')}</span>
           <span><strong>{c.title}</strong><br/>{c.steps.length} mắt xích</span>
           <small>{record == null ? 'Chưa thử' : 'Kỷ lục · '+record+' điểm'}</small><ArrowRight/>
         </button>
@@ -93,6 +106,22 @@ function Run({ chain, speed, back, save }: {
     return () => clearInterval(timer)
   }, [playing, speed, start])
 
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.repeat || event.isComposing ||
+          event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (document.activeElement?.closest('input, select, textarea, dialog, [role="dialog"]') ||
+          document.querySelector('dialog[open], [role="dialog"]')) return
+      if (event.key === 'Escape') back()
+      else if (playing && /^[1-9]$/.test(event.key)) {
+        const card = cards[Number(event.key) - 1]
+        if (card) choose(card)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
   function choose(card: DominoCard) {
     const miss = card.id !== step.correctCardId
     const next = miss ? Math.max(0, index-1) : index+1
@@ -130,8 +159,9 @@ function Run({ chain, speed, back, save }: {
     </div>
     {playing ? <>
       <h2>Mắt xích {index+1}/{chain.steps.length} · {renderChemInline(step.fromSpecies)} → {renderChemInline(step.toSpecies)}</h2>
-      <div className="dm-tray">{cards.map(c => <button key={c.id} data-card={c.id} onClick={() => choose(c)}>
+      <div className="dm-tray">{cards.map((c, idx) => <button key={c.id} data-card={c.id} onClick={() => choose(c)}>
         <strong>{renderChemInline(c.formula)}</strong>{c.label}
+        {idx < 9 && <small className="dm-key">Phím {idx + 1}</small>}
       </button>)}</div>
     </> : <div className="dm-result">
       {lost ? <h2>Đã hết tim</h2> : <><Trophy/><h2>Hoàn thành chuỗi!</h2>

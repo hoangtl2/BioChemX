@@ -76,3 +76,7 @@
   }
   .dm button:enabled:active { transform: scale(.985); box-shadow: var(--shadow-sm) }
 }
+.dm-key { color: var(--text-secondary); font-size: .8125rem; font-weight: 500 }
+@media (hover: none), (max-width: 640px) {
+  .dm-key { display: none }
+}

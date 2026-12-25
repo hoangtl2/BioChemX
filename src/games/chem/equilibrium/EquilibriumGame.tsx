@@ -26,13 +26,20 @@ export default function EquilibriumGame() {
   const [best, setBest] = useState<Record<string, number>>({})
   const [warning, warn] = useState('')
   const [system, select] = useState<EquilibriumSystem>()
+  const [failed, fail] = useState(false)
+  const [attempt, retry] = useState(0)
   const [slow, toggle] = useState(false)
   useEffect(() => {
+    fail(false)
+    let active = true
     contentRepository.getManifest('chem').then(m => {
       const entry = m.equilibriumPacks?.[0]
       if (!entry) throw new Error()
       return contentRepository.getEquilibriumPack('chem', entry.id)
-    }).then(setPack).catch(() => warn('Không thể tải các hệ cân bằng.'))
+    }).then(data => { if (active) setPack(data) }).catch(() => { if (active) fail(true) })
+    return () => { active = false }
+  }, [attempt])
+  useEffect(() => {
     progressStore.getSnapshot('chem').then(s => setBest(s.equilibriumBest))
       .catch(() => warn('Không thể đọc kỷ lục.'))
   }, [])
@@ -63,7 +70,9 @@ export default function EquilibriumGame() {
             <small>{score == null ? 'Chưa có kỷ lục' : 'Kỷ lục · ' + score + '/100'}</small>
           </button>
         })}</div>
-      </> : !warning && 'Đang tải…'}
+      </> : failed ? <div role="alert">Không thể tải các hệ cân bằng.{' '}
+        <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
+      </div> : 'Đang tải…'}
   </section>
 }
 
