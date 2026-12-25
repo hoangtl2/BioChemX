@@ -5,7 +5,7 @@
 .dl :is(button,select) {
   display:flex; align-items:center; justify-content:center; gap:8px;
   min-height:44px; min-width:44px; max-width:100%; padding:9px 12px;
-  border:1px solid var(--border-strong); border-radius:11px;
+  border:1px solid var(--border-strong); border-radius:12px;
   background:var(--bg-surface); font-weight:600; font-size:14px;
 }
 .dl select { width:min(100%,460px) }
@@ -61,6 +61,31 @@
   .dl-empty { margin:12px auto }
   .dl-bar > * { flex-grow:1 }
 }
-@media(max-width:360px) {
+@media(max-width:420px) {
   .dl-grid { grid-template-columns:minmax(0,1fr) }
+}
+
+.dl { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.dl :is(table, .dl-plot, aside button b) { font-family: "JetBrains Mono", monospace }
+.dl :is(.dl-work, .dl-vials button > *, article) { min-width: 0 }
+.dl :is(.dl-grid, .dl-vials, aside) button:enabled:hover {
+  border-color: var(--accent-success);
+  background: var(--accent-success-soft);
+  color: var(--text-primary);
+}
+.dl aside button:enabled:hover :is(b, svg) { color: var(--accent-success) }
+.dl table { table-layout: fixed }
+@media (max-width: 420px) {
+  .dl-vials button { padding: 14px }
+  .dl-tube { grid-template-columns: minmax(0,1fr); gap: 8px }
+  .dl aside > button { width: 100% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dl button:enabled {
+    transition: transform 200ms cubic-bezier(.22,1,.36,1), box-shadow 200ms cubic-bezier(.22,1,.36,1), border-color 180ms;
+  }
+  @media (hover: hover) {
+    .dl button:enabled:hover { transform: translateY(-2px); box-shadow: var(--shadow-md) }
+  }
+  .dl button:enabled:active { transform: scale(.985); box-shadow: var(--shadow-sm) }
 }

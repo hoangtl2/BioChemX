@@ -1,0 +1,575 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-advanced",
+  "title": "Thám tử hóa học • Sáu mẫu hữu cơ nâng cao",
+  "topicTags": [
+    "Phổ IR",
+    "Nhận biết chất hữu cơ"
+  ],
+  "updatedAt": "2026-12-26",
+  "description": "Dùng phần mẫu mới cho từng phép thử. Dùng nước bromine không thêm kiềm và Cu(OH)₂ ở nhiệt độ thường. Chỉ đun nóng khi thử Tollens hoặc NaOH.",
+  "reagentCatalog": [
+    {
+      "id": "tollens",
+      "label": "Thuốc thử Tollens",
+      "formula": "\\ce{[Ag(NH3)2]OH}"
+    },
+    {
+      "id": "br2",
+      "label": "Nước bromine",
+      "formula": "\\ce{Br2}"
+    },
+    {
+      "id": "cuoh2",
+      "label": "Đồng(II) hydroxide trong kiềm",
+      "formula": "\\ce{Cu(OH)2 / OH^-}"
+    },
+    {
+      "id": "naoh",
+      "label": "Kiềm nóng",
+      "formula": "\\ce{NaOH}"
+    },
+    {
+      "id": "hcl",
+      "label": "Acid loãng",
+      "formula": "\\ce{HCl}"
+    },
+    {
+      "id": "quytim",
+      "label": "Quỳ tím",
+      "formula": "Chỉ thị acid–base"
+    }
+  ],
+  "cases": [
+    {
+      "id": "det-07",
+      "codeName": "Giọt số 7",
+      "name": "Acetic acid",
+      "formula": "\\ce{CH3COOH}",
+      "category": "Carboxylic acid",
+      "irPeaks": [
+        {
+          "wavenumber": 3000,
+          "bond": "O–H của acid",
+          "intensity": "rộng"
+        },
+        {
+          "wavenumber": 1715,
+          "bond": "C=O",
+          "intensity": "mạnh"
+        }
+      ],
+      "msData": {
+        "molarMass": 60
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Nước bromine vẫn giữ màu vàng cam.",
+          "visualEffect": "none",
+          "colorHex": "#F59E0B"
+        },
+        "cuoh2": {
+          "phenomenon": "Khi mẫu acid dư, kiềm bị trung hòa và kết tủa tan, tạo dung dịch copper(II) acetate xanh nhạt.",
+          "visualEffect": "dissolve",
+          "colorHex": "#93C5FD"
+        },
+        "naoh": {
+          "phenomenon": "Phản ứng trung hòa tạo sodium acetate và nước. Dung dịch vẫn trong.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy biến đổi rõ rệt.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím chuyển đỏ.",
+          "visualEffect": "color_change",
+          "colorHex": "#DC2626"
+        }
+      },
+      "extraHint": "Nhóm –OH và nhóm C=O cùng gắn với một nguyên tử carbon.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Formic acid",
+          "formula": "\\ce{HCOOH}"
+        },
+        {
+          "id": "b",
+          "label": "Methyl formate",
+          "formula": "\\ce{HCOOCH3}"
+        },
+        {
+          "id": "c",
+          "label": "Acetic acid",
+          "formula": "\\ce{CH3COOH}"
+        },
+        {
+          "id": "d",
+          "label": "Propan-1-ol",
+          "formula": "\\ce{CH3CH2CH2OH}"
+        },
+        {
+          "id": "e",
+          "label": "Propionic acid",
+          "formula": "\\ce{C2H5COOH}"
+        },
+        {
+          "id": "f",
+          "label": "Propan-2-ol",
+          "formula": "\\ce{CH3CH(OH)CH3}"
+        }
+      ],
+      "correctChoiceId": "c",
+      "optimalPathNote": "Quỳ tím hóa đỏ cho biết mẫu là acid. Trong ba acid, chỉ acetic acid có M = 60."
+    },
+    {
+      "id": "det-08",
+      "codeName": "Tinh thể sương",
+      "name": "Glucose",
+      "formula": "\\ce{C6H12O6}",
+      "category": "Monosaccharide",
+      "irPeaks": [
+        {
+          "wavenumber": 3350,
+          "bond": "O–H",
+          "intensity": "rộng"
+        }
+      ],
+      "msData": {
+        "molarMass": 180
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Bạc bám lên thành ống nghiệm tạo gương sáng.",
+          "visualEffect": "mirror",
+          "colorHex": "#C0C0C0"
+        },
+        "br2": {
+          "phenomenon": "Nước bromine mất màu do nhóm –CHO ở dạng mạch hở bị oxi hóa thành –COOH.",
+          "visualEffect": "color_change",
+          "colorHex": "#F8FAFC"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa tan, tạo dung dịch phức màu xanh lam đậm do có nhiều nhóm –OH kề nhau.",
+          "visualEffect": "dissolve",
+          "colorHex": "#1D4ED8"
+        },
+        "naoh": {
+          "phenomenon": "Khi đun lâu trong kiềm, dung dịch có thể ngả vàng do đường bị phân hủy.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy thay đổi ngay. Monosaccharide không bị thủy phân.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím không đổi màu.",
+          "visualEffect": "none",
+          "colorHex": "#8051AD"
+        }
+      },
+      "extraHint": "Dạng mạch hở có nhóm carbonyl ở đầu mạch.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Fructose",
+          "formula": "\\ce{C6H12O6}"
+        },
+        {
+          "id": "b",
+          "label": "Saccharose",
+          "formula": "\\ce{C12H22O11}"
+        },
+        {
+          "id": "c",
+          "label": "Glycerol",
+          "formula": "\\ce{C3H5(OH)3}"
+        },
+        {
+          "id": "d",
+          "label": "Maltose",
+          "formula": "\\ce{C12H22O11}"
+        },
+        {
+          "id": "e",
+          "label": "Glucose",
+          "formula": "\\ce{C6H12O6}"
+        },
+        {
+          "id": "f",
+          "label": "Sorbitol",
+          "formula": "\\ce{C6H14O6}"
+        }
+      ],
+      "correctChoiceId": "e",
+      "optimalPathNote": "M = 180 chỉ còn glucose và fructose. Nước bromine mất màu xác nhận glucose. Cả hai đều tráng bạc."
+    },
+    {
+      "id": "det-09",
+      "codeName": "Tinh thể tuyết",
+      "name": "Fructose",
+      "formula": "\\ce{C6H12O6}",
+      "category": "Monosaccharide",
+      "irPeaks": [
+        {
+          "wavenumber": 3350,
+          "bond": "O–H",
+          "intensity": "rộng"
+        }
+      ],
+      "msData": {
+        "molarMass": 180
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Xuất hiện gương bạc vì trong môi trường kiềm, một phần fructose chuyển hóa thành glucose.",
+          "visualEffect": "mirror",
+          "colorHex": "#C0C0C0"
+        },
+        "br2": {
+          "phenomenon": "Nước bromine giữ màu vàng cam vì nhóm ketone không bị oxi hóa trong điều kiện này.",
+          "visualEffect": "none",
+          "colorHex": "#F59E0B"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa tan, tạo dung dịch phức màu xanh lam đậm do có nhiều nhóm –OH kề nhau.",
+          "visualEffect": "dissolve",
+          "colorHex": "#1D4ED8"
+        },
+        "naoh": {
+          "phenomenon": "Khi đun lâu trong kiềm, dung dịch có thể ngả vàng do đường bị phân hủy.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy thay đổi ngay. Monosaccharide không bị thủy phân.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím không đổi màu.",
+          "visualEffect": "none",
+          "colorHex": "#8051AD"
+        }
+      },
+      "extraHint": "Ở dạng mạch hở, nhóm carbonyl nằm ở C₂.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Fructose",
+          "formula": "\\ce{C6H12O6}"
+        },
+        {
+          "id": "b",
+          "label": "Saccharose",
+          "formula": "\\ce{C12H22O11}"
+        },
+        {
+          "id": "c",
+          "label": "Glycerol",
+          "formula": "\\ce{C3H5(OH)3}"
+        },
+        {
+          "id": "d",
+          "label": "Maltose",
+          "formula": "\\ce{C12H22O11}"
+        },
+        {
+          "id": "e",
+          "label": "Glucose",
+          "formula": "\\ce{C6H12O6}"
+        },
+        {
+          "id": "f",
+          "label": "Sorbitol",
+          "formula": "\\ce{C6H14O6}"
+        }
+      ],
+      "correctChoiceId": "a",
+      "optimalPathNote": "Với M = 180, dùng nước bromine để phân biệt hai đường đồng phân. Màu bromine còn nguyên nên chọn fructose."
+    },
+    {
+      "id": "det-10",
+      "codeName": "Hạt pha lê",
+      "name": "Alanine",
+      "formula": "\\ce{CH3CH(NH2)COOH}",
+      "category": "Amino acid",
+      "irPeaks": [
+        {
+          "wavenumber": 3050,
+          "bond": "N–H (–NH₃⁺ của ion lưỡng cực), vùng O–H",
+          "intensity": "rộng"
+        },
+        {
+          "wavenumber": 1590,
+          "bond": "COO⁻",
+          "intensity": "mạnh"
+        }
+      ],
+      "msData": {
+        "molarMass": 89
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Nước bromine vẫn giữ màu vàng cam.",
+          "visualEffect": "none",
+          "colorHex": "#F59E0B"
+        },
+        "cuoh2": {
+          "phenomenon": "Có thể tạo phức màu xanh lam với ion Cu²⁺ nhờ nhóm amino và carboxylate.",
+          "visualEffect": "color_change",
+          "colorHex": "#2563EB"
+        },
+        "naoh": {
+          "phenomenon": "Tinh thể tan trong dung dịch NaOH, tạo muối sodium alaninate.",
+          "visualEffect": "dissolve",
+          "colorHex": "#E0F2FE"
+        },
+        "hcl": {
+          "phenomenon": "Tinh thể tan trong HCl loãng, tạo muối alanine hydrochloride.",
+          "visualEffect": "dissolve",
+          "colorHex": "#E0F2FE"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím không đổi màu.",
+          "visualEffect": "none",
+          "colorHex": "#8051AD"
+        }
+      },
+      "extraHint": "Nhóm amino gắn với carbon α.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Glycine",
+          "formula": "\\ce{NH2CH2COOH}"
+        },
+        {
+          "id": "b",
+          "label": "Ethylamine",
+          "formula": "\\ce{C2H5NH2}"
+        },
+        {
+          "id": "c",
+          "label": "Lactic acid",
+          "formula": "\\ce{CH3CH(OH)COOH}"
+        },
+        {
+          "id": "d",
+          "label": "Serine",
+          "formula": "\\ce{HOCH2CH(NH2)COOH}"
+        },
+        {
+          "id": "e",
+          "label": "Valine",
+          "formula": "\\ce{(CH3)2CHCH(NH2)COOH}"
+        },
+        {
+          "id": "f",
+          "label": "Alanine",
+          "formula": "\\ce{CH3CH(NH2)COOH}"
+        }
+      ],
+      "correctChoiceId": "f",
+      "optimalPathNote": "Trong các chất đã cho, chỉ alanine có M = 89. Phản ứng với cả HCl và NaOH xác nhận tính lưỡng tính."
+    },
+    {
+      "id": "det-11",
+      "codeName": "Lớp dầu mỏng",
+      "name": "Benzaldehyde",
+      "formula": "\\ce{C6H5CHO}",
+      "category": "Aldehyde thơm",
+      "irPeaks": [
+        {
+          "wavenumber": 1700,
+          "bond": "C=O của aldehyde liên hợp",
+          "intensity": "mạnh"
+        },
+        {
+          "wavenumber": 2820,
+          "bond": "C–H của aldehyde",
+          "intensity": "trung bình"
+        },
+        {
+          "wavenumber": 2735,
+          "bond": "C–H của aldehyde",
+          "intensity": "trung bình"
+        }
+      ],
+      "msData": {
+        "molarMass": 106
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Bạc bám lên thành ống nghiệm tạo gương sáng.",
+          "visualEffect": "mirror",
+          "colorHex": "#C0C0C0"
+        },
+        "br2": {
+          "phenomenon": "Khi lắc, nước bromine mất màu chậm do benzaldehyde bị oxi hóa thành benzoic acid.",
+          "visualEffect": "color_change",
+          "colorHex": "#F8FAFC"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa xanh nhạt không tan.",
+          "visualEffect": "none",
+          "colorHex": "#7DD3FC"
+        },
+        "naoh": {
+          "phenomenon": "Với dung dịch NaOH loãng, lớp dầu không tan ngay thành dung dịch đồng nhất (không phản ứng trung hòa như acid).",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Lớp dầu không tan trong HCl loãng, không tạo muối.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím không đổi màu.",
+          "visualEffect": "none",
+          "colorHex": "#8051AD"
+        }
+      },
+      "extraHint": "Nhóm –CHO gắn trực tiếp với vòng benzene.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Acetophenone",
+          "formula": "\\ce{C6H5COCH3}"
+        },
+        {
+          "id": "b",
+          "label": "Benzaldehyde",
+          "formula": "\\ce{C6H5CHO}"
+        },
+        {
+          "id": "c",
+          "label": "Benzyl alcohol",
+          "formula": "\\ce{C6H5CH2OH}"
+        },
+        {
+          "id": "d",
+          "label": "Benzoic acid",
+          "formula": "\\ce{C6H5COOH}"
+        },
+        {
+          "id": "e",
+          "label": "Ethylbenzene",
+          "formula": "\\ce{C6H5C2H5}"
+        },
+        {
+          "id": "f",
+          "label": "Phenylacetaldehyde",
+          "formula": "\\ce{C6H5CH2CHO}"
+        }
+      ],
+      "correctChoiceId": "b",
+      "optimalPathNote": "M = 106 phù hợp với ethylbenzene và benzaldehyde. Gương bạc hoặc cặp đỉnh C–H ở 2820 và 2735 cm⁻¹ xác nhận aldehyde."
+    },
+    {
+      "id": "det-12",
+      "codeName": "Hai lớp trong suốt",
+      "name": "Ethyl acetate",
+      "formula": "\\ce{CH3COOC2H5}",
+      "category": "Ester",
+      "irPeaks": [
+        {
+          "wavenumber": 1740,
+          "bond": "C=O của ester",
+          "intensity": "mạnh"
+        },
+        {
+          "wavenumber": 1240,
+          "bond": "C–O của ester",
+          "intensity": "mạnh"
+        }
+      ],
+      "msData": {
+        "molarMass": 88
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Nước bromine vẫn giữ màu vàng cam.",
+          "visualEffect": "none",
+          "colorHex": "#F59E0B"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa xanh nhạt không tan.",
+          "visualEffect": "none",
+          "colorHex": "#7DD3FC"
+        },
+        "naoh": {
+          "phenomenon": "Đun nóng và lắc với NaOH dư, hai lớp chuyển thành một lớp trong suốt do tạo sodium acetate và ethanol.",
+          "visualEffect": "dissolve",
+          "colorHex": "#E0F2FE"
+        },
+        "hcl": {
+          "phenomenon": "Hai lớp vẫn còn sau khi thêm HCl loãng ở nhiệt độ thường. Thủy phân trong acid diễn ra chậm.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím không đổi màu.",
+          "visualEffect": "none",
+          "colorHex": "#8051AD"
+        }
+      },
+      "extraHint": "Alcohol thu được khi thủy phân có hai nguyên tử carbon.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Methyl formate",
+          "formula": "\\ce{HCOOCH3}"
+        },
+        {
+          "id": "b",
+          "label": "Butanoic acid",
+          "formula": "\\ce{C3H7COOH}"
+        },
+        {
+          "id": "c",
+          "label": "Propyl formate",
+          "formula": "\\ce{HCOOC3H7}"
+        },
+        {
+          "id": "d",
+          "label": "Ethyl acetate",
+          "formula": "\\ce{CH3COOC2H5}"
+        },
+        {
+          "id": "e",
+          "label": "Methyl acetate",
+          "formula": "\\ce{CH3COOCH3}"
+        },
+        {
+          "id": "f",
+          "label": "Ethyl propionate",
+          "formula": "\\ce{C2H5COOC2H5}"
+        }
+      ],
+      "correctChoiceId": "d",
+      "optimalPathNote": "M = 88 và phổ IR của ester còn hai lựa chọn. Propyl formate cho phản ứng tráng bạc nên mẫu không tạo gương bạc là ethyl acetate."
+    }
+  ]
+}

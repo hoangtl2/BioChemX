@@ -8,8 +8,8 @@
 
 ## Status Summary
 - [x] M1: Phase 2 (4 remaining Chemistry 12 games + 7-game Hub) — **COMPLETE** (50/50 unit tests, all 7 Chem 12 games live)
-- [ ] M2: Bắc Ninh HSG 12 research, Full 44-question 20pt exam & expanded packs (dual-verified)
-- [ ] M3: Unified UI/UX upgrade (`docs/design-rules.md`)
+- [x] M2: Bắc Ninh HSG 12 research, Full 44-question 20pt exam & expanded packs (dual-verified) — **COMPLETE** (585 KaTeX/mhchem exprs + Python math audit = 0 errors)
+- [x] M3: Unified UI/UX upgrade (`docs/design-rules.md`) — **COMPLETE** (Shell, HomeHub & all 7 game stylesheets elevated; zero violet/emoji/uppercase)
 - [ ] M4: `biochemx.me` DNS check & Live Chromium QA (`/tmp/biochemx-qa`)
 - [ ] M5: Bounded improvement loop (up to 6 rounds: A→B→C × 2)
 
@@ -24,11 +24,32 @@
 - `a702386` **Domino Chuỗi Phản Ứng (`#/chem/domino`):** 6 verified HSG 12 chains (CTGDPT 2018 nomenclature normalized), Vượt ngục (3 tim) & Speedrun modes, rollback + trap side-product feedback.
 - `dc2430a` **Phản Xạ Chớp Nhoáng (`#/:subject/memory`):** Subject-agnostic 3D flip cards, 3 decks (24 pairs with visual color swatches), 4×3 (60s) & 4×4 (90s) grids.
 - `1ee270c` **Kỹ Sư Pin Điện & Điện Phân (`#/chem/electrochem`):** Interactive SVG Galvani & Electrolytic cells, built-in CTGDPT 2018 `E°` table, 8 verified problems (4 Galvani + 4 Electrolysis).
-- *(next commit)* **Cần Gạt Cân Bằng (`#/chem/equilibrium`) + 7-Game Hub:** 3 verified systems × 12 perturbations (Haber–Bosch, Lime kiln heterogeneous, NO `Δn_gas = 0`), SVG reactor gauge, unified 7-game HomeHub & Layout.
+- `91fa3c7` **Cần Gạt Cân Bằng (`#/chem/equilibrium`) + 7-Game Hub:** 3 verified systems × 12 perturbations (Haber–Bosch, Lime kiln heterogeneous, NO `Δn_gas = 0`), SVG reactor gauge, unified 7-game HomeHub & Layout.
+- **Verification:** `validate:data`, `typecheck`, `50/50 tests`, `build` all green. Codex CLI healthy (0 quota errors).
+
+### M2 — Bắc Ninh HSG 12 Research, Full 44-Question Exam & Expanded Packs (Codex CLI + Gemini + Python Audit)
+- **Research confirmed:** Bắc Ninh HSG Hóa 12 CTGDPT 2018 uses 44 questions / 90 min / 20.0-point scale (`30 × 0.3 + 8 × 1.0 [stepped 0.1/0.25/0.5/1.0] + 6 × 0.5 = 20.0`), already matching `DEFAULT_BOSS_SCORING` (`isFull20Scale === true`).
+- `a622681` **M2.1 Expanded Detective & Impostor Packs (12 cases each):**
+  - `public/data/chem/detective/chem12-advanced.json` (`det-07`..`det-12`: Acetic acid, Glucose, Fructose, Alanine, Benzaldehyde, Ethyl acetate) — `original-bn-style` | Audit: `dual-ai` (Codex + Gemini + Python molar mass/stoichiometry audit). Normalized CTGDPT 2018 `"bromine"`.
+  - `public/data/chem/impostor/chem12-advanced-traps.json` (`imp-07`..`imp-12`: Glucose/Fructose Br₂/Tollens, Ala/Glu/Lys electrophoresis pH 6.0, bond-energy ΔᵣH° = −185 kJ, Van't Hoff 2³ = 8, Ala–Gly–Val hydrolysis, diaphragm-free cold NaCl electrolysis) — `original-bn-style` | Audit: `dual-ai`.
+- `1252d01` **M2.2 Full 44-Question 20-Point Bắc Ninh Mock Exam + 4 Vector SVGs:**
+  - `public/data/chem/boss-exams/bac-ninh-2026-mock-44.json` (30 Part I + 8 Part II + 6 Part III = 44 questions = 20.0 pts, split across 4 Bosses of 11 questions each) — `original-bn-style` | Audit: `dual-ai` (Codex + Gemini line-by-line audit + Python script checking all 20+ quantitative problems + 585 KaTeX/mhchem expressions = 0 errors).
+  - 4 vector SVGs (< 9 KB each): `energy-diagram-catalyst.svg`, `zn-cu-galvani-cell.svg`, `ethyl-propionate-ir.svg`, `electrophoresis-strip.svg` (replaced `#4338CA` spot color with lab cobalt `#0B5ED7` to uphold zero-violet rule).
+- **Existing packs status:** `bac-ninh-2025-0304.json` (`real-exam-ref`, `dual-ai`), `domino/chem12-chains.json` (6 chains, `original-bn-style`, `dual-ai`), `memory/chem12-cards.json` (3 decks / 24 pairs, `original-bn-style`, `dual-ai`), `electrochem/chem12-cells.json` (8 cases, `original-bn-style`, `dual-ai`), `equilibrium/chem12-lechatelier.json` (3 systems × 12 turns, `original-bn-style`, `dual-ai`).
+
+### M3 — Unified UI/UX Upgrade (`docs/design-rules.md` + Shell/HomeHub + All 7 Games)
+- `d7db790` **M3.1 Design Rules + App Shell & HomeHub Vitality:** Distilled `ui-ux-pro-max`, `design-taste-frontend`, and `frontend-design` once into `docs/design-rules.md`. Upgraded `tokens.css`, `index.css`, `Layout.tsx`, and `HomeHub.tsx` with frosted sticky navigation, theme-aware shadows, tactile exam cards with Resume/Open status pills, and 6 distinct semantic lab accents across Quick Games while keeping `subject.games` as the multi-subject source of truth.
+- *(this commit)* **M3.2 All 7 Games Signature Micro-Interactions:** Polished `boss.css`, `detective.css`, `impostor.css`, `domino.css`, `memory.css`, `electrochem.css`, and `equilibrium.css` (260ms explosion shake, 240ms 3D CSS flip with geometric card backs, animated Galvani electron dashes & LED halo, damped 240ms reactor gauge needle & thermal glow, forensic step highlight, zero violet/uppercase/emoji, full `prefers-reduced-motion` support).
 - **Verification:** `validate:data`, `typecheck`, `50/50 tests`, `build` all green. Codex CLI healthy (0 quota errors).
 
 ## Chemistry Audit & `human-review-flags`
-*(Populated as new exams & packs are audited during M1, M2, and M5.)*
+Flags for quick teacher scan in the morning:
+1. **`det-08` / `det-09` (Glucose & Fructose solid-state IR):** Only broad O–H peak (~3350 cm⁻¹) listed (no C=O stretch) because crystalline monosaccharides exist predominantly as cyclic hemiacetal/hemiketal forms. Confirm this matches your class's IR teaching convention.
+2. **`det-10` (Alanine solid-state IR):** Listed as zwitterion peaks (~3050 cm⁻¹ N–H/O–H broad, ~1590 cm⁻¹ COO⁻) rather than neutral `-COOH` at 1710 cm⁻¹. Scientifically accurate for solid amino acids; worth noting if students only memorized neutral group tables.
+3. **`det-11` (Benzaldehyde + NaOH):** Reagent label says "Kiềm nóng" (`NaOH`), while phenomenon clarifies dilute `NaOH` does not neutralize benzaldehyde (concentrated hot `NaOH` would induce Cannizzaro disproportionation).
+4. **`bac-ninh-2026-mock-44.json` `p1-q6` (Lime–soda water softening):** Uses `8 mmol Ca(OH)₂` + `4 mmol Na₂CO₃` assuming `Mg²⁺` precipitates as `Mg(OH)₂` and `Ca²⁺` as `CaCO₃`. Exact charge balance verified (`8 mmol Na⁺` / `4 mmol SO₄²⁻`).
+5. **`bac-ninh-2026-mock-44.json` `p2-q5` + `ethyl-propionate-ir.svg`:** Simulated Gaussian IR spectrum highlights `2980`, `1740` (C=O), and `1185` cm⁻¹ (C–O) for ethyl propanoate (`C₅H₁₀O₂`); check that peak annotations match your preferred textbook range (`1750–1735` / `1300–1000 cm⁻¹`).
+6. **`bac-ninh-2026-mock-44.json` `p3-q2` & `p3-q3` rounding:** Copper electroplating time `3002.22 s -> 3002 s` (`tolerance ±0.5`); biodiesel methyl palmitate `105.367 kg -> 105.4 kg` (`tolerance ±0.05`). Confirm atomic masses (`Cu = 64`, `F = 96500`) match provincial exam conventions.
 
 ## How to Merge to `main` (Morning Review)
 ```bash

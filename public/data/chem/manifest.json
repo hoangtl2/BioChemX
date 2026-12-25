@@ -5,18 +5,30 @@
     {
       "id": "bac-ninh-2025-0304",
       "title": "Đề HSG Tỉnh Bắc Ninh 2025–2026 (Mã 0304 — Tuyển chọn 20 câu)"
+    },
+    {
+      "id": "bac-ninh-2026-mock-44",
+      "title": "Đề thi thử HSG Hóa học 12 tỉnh Bắc Ninh 2026"
     }
   ],
   "detectivePacks": [
     {
       "id": "chem12-core",
       "title": "Thám tử hóa học • Sáu mẫu chưa biết"
+    },
+    {
+      "id": "chem12-advanced",
+      "title": "Thám tử hóa học • Sáu mẫu hữu cơ nâng cao"
     }
   ],
   "impostorPacks": [
     {
       "id": "chem12-traps",
       "title": "Tìm lỗi sai • Sáu bẫy HSG Hóa 12"
+    },
+    {
+      "id": "chem12-advanced-traps",
+      "title": "Tìm lỗi sai • Sáu bẫy HSG chuyên sâu"
     }
   ],
   "dominoPacks": [

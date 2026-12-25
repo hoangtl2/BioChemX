@@ -41,15 +41,15 @@ main:has(.arena) { padding-block: 16px }
 .boss .hud a { margin-right: auto }
 .hp { position: relative; height: 16px; background: var(--bg-surface-muted); border-radius: 6px; overflow: hidden }
 .hp i, .hp::after { position: absolute; inset: 0 }
-.hp i { background: var(--accent-danger); transition: width 250ms ease 200ms }
-.hp i + i { background: var(--accent-primary); transition: width 180ms ease }
+.hp i { background: var(--accent-danger); transition: width 260ms cubic-bezier(.22,1,.36,1) 80ms }
+.hp i + i { background: var(--accent-primary); transition: width 200ms cubic-bezier(.22,1,.36,1) }
 .hp::after {
   content: '';
   background: linear-gradient(90deg, transparent calc(100% - 2px), var(--bg-surface) 0);
   background-size: inherit;
 }
 .battle { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 18px; align-items: start }
-.boss .sheet { outline: none }
+.boss .sheet:not(:focus-visible) { outline: none }
 .boss article > * { max-width: min(100%,75ch) }
 .boss .statement { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--border-subtle); padding-top: 12px }
 .statement .chem-text { flex: 1 1 28ch }
@@ -79,7 +79,7 @@ main:has(.arena) { padding-block: 16px }
 .legend span { display: inline-flex; align-items: center; gap: 4px }
 .legend svg { width: 14px; height: 14px }
 .boss .choice[aria-pressed=true], .boss .option[aria-pressed=true] { box-shadow: inset 0 0 0 1px currentColor }
-.boss .qmap button:focus-visible { outline: 3px dashed var(--accent-primary) }
+.boss .qmap button:focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 2px }
 .boss h1[tabindex] { scroll-margin-top: 14rem }
 
 .boss .raid-modes, .boss .combat { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
@@ -164,23 +164,50 @@ main:has(.arena) { padding-block: 16px }
   .boss .readings h2 { font-size: 16px }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .boss .skill:enabled:active { transform: translateY(3px) }
+  .boss .hot { animation: lab-combo 240ms ease-out }
   .specimen:not(.offline) .orbit { transform-origin: 60px 60px; animation: lab-spin 16s linear infinite }
-  .specimen:not(.offline) .voltage { animation: lab-spark 1.6s steps(2) infinite }
-  .overheat .nucleus { animation: lab-heat 1s ease-in-out infinite alternate }
-  .boss .recoil { animation: lab-recoil .32s ease-out }
-  .boss .impact { transform-origin: center; animation: lab-impact .42s ease-out forwards }
-  .boss .damage { animation: lab-rise 1.25s ease-out forwards }
-  .boss .phase-clear { animation: lab-arrive .3s ease-out }
+  .boss .recoil { animation: lab-recoil 240ms ease-out }
+  .boss .impact { transform-origin: center; animation: lab-impact 260ms ease-out forwards }
+  .boss .damage { animation: lab-rise 240ms ease-out 900ms forwards }
+  .boss .phase-clear { animation: lab-arrive 220ms ease-out }
 }
 @media (prefers-reduced-motion: reduce) {
   .boss .hp i { transition: none }
-  .boss .damage, .boss .impact { display: none }
+  .boss .damage { position: static; max-width: 100% }
 }
 @keyframes lab-spin { to { transform: rotate(360deg) } }
-@keyframes lab-spark { 45%, 55% { transform: translateY(4px); opacity: .55 } }
-@keyframes lab-heat { to { filter: drop-shadow(0 0 6px var(--accent-danger)); fill: var(--accent-amber) } }
 @keyframes lab-recoil { 20% { transform: translateX(-6px) rotate(-4deg) } 45% { transform: translateX(5px) } 70% { transform: translateX(-2px) } }
 @keyframes lab-impact { from { transform: scale(.5) } to { transform: scale(1.1); opacity: 0 } }
-@keyframes lab-rise { from { transform: translateY(30px) } 70% { opacity: 1 } to { transform: translateY(-20px); opacity: 0 } }
+@keyframes lab-rise { from { opacity: 1 } to { transform: translateY(-20px); opacity: 0 } }
 @keyframes lab-arrive { from { opacity: .5; transform: translateY(8px) } }
+
+.boss { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.boss :is(.phase-stats b, .damage, .breakdown td) { font-family: "JetBrains Mono", monospace }
+@keyframes lab-combo { 45% { transform: scale(1.05); box-shadow: 0 0 12px var(--accent-amber) } }
+.boss .armor.recoil { color: var(--accent-danger) }
+.boss .breakdown { width: 100%; table-layout: fixed }
+.boss button.skill:enabled:hover { border-top-color: var(--stripe) }
+@media (max-width: 390px) {
+  .boss .combat { grid-template-columns: minmax(0,1fr) }
+  .boss .specimen > svg { max-width: 94px }
+  .boss .damage { max-width: 100% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boss :is(button:enabled:not(.science-thumbnail), a.resume, a.primary) {
+    transition: transform 200ms cubic-bezier(.22,1,.36,1), box-shadow 200ms cubic-bezier(.22,1,.36,1), border-color 180ms;
+  }
+  @media (hover: hover) {
+    .boss :is(button:enabled:not(.science-thumbnail), a.resume, a.primary):hover { transform: translateY(-2px); box-shadow: var(--shadow-md) }
+  }
+  .boss :is(button:enabled:not(.science-thumbnail), a.resume, a.primary):active { transform: scale(.985); box-shadow: var(--shadow-sm) }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .boss .panel:has(> a.primary) {
+    transition: transform 200ms cubic-bezier(.22,1,.36,1), box-shadow 200ms, border-color 180ms;
+  }
+  .boss .panel:has(> a.primary):hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-md);
+  }
+}

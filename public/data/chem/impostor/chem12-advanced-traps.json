@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-advanced-traps",
+  "title": "Tìm lỗi sai • Sáu bẫy HSG chuyên sâu",
+  "topicTags": [
+    "Hóa hữu cơ",
+    "Nhiệt hóa học",
+    "Tốc độ phản ứng",
+    "Điện hóa"
+  ],
+  "updatedAt": "2026-12-26",
+  "cases": [
+    {
+      "id": "imp-07",
+      "title": "Phân biệt glucose và fructose",
+      "topic": "Carbohydrate",
+      "problemPrompt": "Hai lọ mất nhãn chứa riêng dung dịch glucose và fructose. Có thể dùng thuốc thử Tollens hay nước bromine để nhận biết từng lọ? Dùng mẫu mới cho mỗi phép thử.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Ở dạng mạch hở, glucose có nhóm aldehyde, fructose có nhóm ketone.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Khi đun nhẹ với thuốc thử Tollens, glucose tạo gương bạc.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Fructose không có nhóm –CHO nên chỉ lọ glucose tạo gương bạc.",
+          "isImpostor": true,
+          "errorReason": "Trong môi trường kiềm của thuốc thử Tollens, fructose chuyển hóa một phần thành glucose.",
+          "correctStatement": "Cả hai dung dịch đều tạo gương bạc.",
+          "fixOptions": [
+            "Chỉ fructose tạo gương bạc.",
+            "Cả hai dung dịch đều tạo gương bạc.",
+            "Cả hai dung dịch đều không tạo gương bạc."
+          ],
+          "correctFixIndex": 1
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Nước bromine oxi hóa glucose thành gluconic acid nên mất màu.",
+          "isImpostor": false
+        },
+        {
+          "id": "s5",
+          "label": "Bước 5",
+          "text": "Fructose không làm mất màu nước bromine ở nhiệt độ thường. Lọ còn màu bromine chứa fructose.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Dùng nước bromine để phân biệt hai đường. Môi trường kiềm của thuốc thử Tollens khiến cả hai cùng cho phản ứng tráng bạc."
+    },
+    {
+      "id": "imp-08",
+      "title": "Điện di Ala, Glu và Lys ở pH = 6,0",
+      "topic": "Amino acid",
+      "problemPrompt": "Điện di hỗn hợp Ala, Glu và Lys trong dung dịch đệm pH = 6,0. Cho pI gần đúng lần lượt là 6,0, 3,2 và 9,7. Xác định vị trí các vết so với điểm xuất phát.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Khi pH lớn hơn pI, điện tích trung bình của amino acid âm. Khi pH nhỏ hơn pI, điện tích trung bình dương.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Với Ala, pH ≈ pI nên vết Ala ở gần điểm xuất phát.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Glu có điện tích trung bình âm nên di chuyển về cathode (−).",
+          "isImpostor": true,
+          "errorReason": "Vì 6,0 > 3,2 nên Glu mang điện tích trung bình âm và bị cực dương hút.",
+          "correctStatement": "Glu mang điện tích âm trung bình và đi về anode (+).",
+          "fixOptions": [
+            "Glu gần như đứng yên.",
+            "Glu mang điện tích dương và đi về cathode (−).",
+            "Glu mang điện tích âm trung bình và đi về anode (+)."
+          ],
+          "correctFixIndex": 2
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Lys có điện tích trung bình dương nên di chuyển về anode (+).",
+          "isImpostor": true,
+          "errorReason": "Vì 6,0 < 9,7 nên Lys mang điện tích trung bình dương và bị cực âm hút.",
+          "correctStatement": "Lys đi về cathode (−).",
+          "fixOptions": [
+            "Lys đi về cathode (−).",
+            "Lys gần như đứng yên.",
+            "Lys mang điện tích âm và đi về anode (+)."
+          ],
+          "correctFixIndex": 0
+        }
+      ],
+      "takeaway": "So sánh pH với pI để xác định dấu điện tích trung bình, sau đó chọn cực trái dấu."
+    },
+    {
+      "id": "imp-09",
+      "title": "Tính ΔᵣH° từ năng lượng liên kết",
+      "topic": "Nhiệt hóa học",
+      "problemPrompt": "Ước tính ΔᵣH° của phản ứng H₂(g) + Cl₂(g) → 2HCl(g). Cho năng lượng liên kết H–H, Cl–Cl và H–Cl lần lượt là 436, 243 và 432 kJ/mol.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Cần phá vỡ một liên kết H–H và một liên kết Cl–Cl.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Năng lượng cần cung cấp là 436 + 243 = 679 kJ.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Hình thành hai liên kết H–Cl giải phóng 2 × 432 = 864 kJ.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Lấy tổng năng lượng liên kết của sản phẩm trừ tổng của chất đầu, được ΔᵣH° = 864 − 679 = +185 kJ.",
+          "isImpostor": true,
+          "errorReason": "Phá vỡ liên kết thu năng lượng, tạo liên kết tỏa năng lượng. Phải lấy phần thu trừ phần tỏa.",
+          "correctStatement": "ΔᵣH° = 679 − 864 = −185 kJ.",
+          "fixOptions": [
+            "ΔᵣH° = 679 + 864 = +1543 kJ.",
+            "ΔᵣH° = 679 − 864 = −185 kJ.",
+            "ΔᵣH° = 679 − 432 = +247 kJ."
+          ],
+          "correctFixIndex": 1
+        }
+      ],
+      "takeaway": "Phản ứng tỏa nhiệt vì năng lượng giải phóng khi tạo liên kết lớn hơn năng lượng cần để phá vỡ liên kết."
+    },
+    {
+      "id": "imp-10",
+      "title": "Hệ số nhiệt độ Van’t Hoff",
+      "topic": "Tốc độ phản ứng",
+      "problemPrompt": "Một phản ứng có hệ số nhiệt độ γ = 2 không đổi trong khoảng 20–50 °C. Khi tăng nhiệt độ từ 20 °C lên 50 °C và giữ nguyên các yếu tố khác, tốc độ tăng bao nhiêu lần?",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Nhiệt độ tăng 50 − 20 = 30 °C.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Khoảng tăng này gồm 30/10 = 3 lần tăng 10 °C.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Sau mỗi lần tăng 10 °C, tốc độ gấp đôi giá trị ngay trước đó.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Tỉ số tốc độ ở 50 °C và 20 °C là γ × (ΔT/10) = 2 × 3 = 6.",
+          "isImpostor": true,
+          "errorReason": "Ba lần tăng liên tiếp ứng với ba thừa số 2. Số khoảng tăng nhiệt độ là số mũ của γ.",
+          "correctStatement": "Tốc độ tăng 2³ = 8 lần.",
+          "fixOptions": [
+            "Tốc độ tăng 2 + 3 = 5 lần.",
+            "Tốc độ tăng 3² = 9 lần.",
+            "Tốc độ tăng 2³ = 8 lần."
+          ],
+          "correctFixIndex": 2
+        }
+      ],
+      "takeaway": "Theo quy tắc Van’t Hoff, mỗi khoảng tăng 10 °C nhân tốc độ với γ. Ba khoảng liên tiếp cho hệ số γ³."
+    },
+    {
+      "id": "imp-11",
+      "title": "Thủy phân Ala–Gly–Val trong acid và kiềm",
+      "topic": "Peptide",
+      "problemPrompt": "Thủy phân hoàn toàn hai mẫu Ala–Gly–Val, mỗi mẫu 1 mol, lần lượt trong HCl dư và NaOH dư. Tính lượng HCl, NaOH phản ứng và lượng nước tiêu thụ hoặc tạo thành theo phương trình tổng quát.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Ba gốc amino acid tạo thành ba liên kết peptide trong mỗi phân tử.",
+          "isImpostor": true,
+          "errorReason": "Mạch hở có hai chỗ nối là Ala–Gly và Gly–Val.",
+          "correctStatement": "Mỗi phân tử có hai liên kết peptide.",
+          "fixOptions": [
+            "Mỗi phân tử có hai liên kết peptide.",
+            "Mỗi phân tử có một liên kết peptide.",
+            "Mỗi phân tử có bốn liên kết peptide."
+          ],
+          "correctFixIndex": 0
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Trong môi trường acid, thủy phân 1 mol tripeptide này tiêu thụ 2 mol H₂O.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Ba amino acid thu được đều có một nhóm amino nên cần 3 mol HCl để tạo 3 mol muối hydrochloride.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Trong kiềm, cắt hai liên kết peptide cần 2 mol NaOH và trung hòa nhóm –COOH ở đầu mạch cần thêm 1 mol NaOH.",
+          "isImpostor": false
+        },
+        {
+          "id": "s5",
+          "label": "Bước 5",
+          "text": "Vì có 3 mol NaOH phản ứng nên thu được 3 mol muối sodium và 3 mol H₂O.",
+          "isImpostor": true,
+          "errorReason": "Phản ứng –CO–NH– với NaOH tạo –COO⁻Na⁺ và –NH₂. Chỉ phản ứng trung hòa nhóm –COOH tự do sinh nước.",
+          "correctStatement": "Tạo 3 mol muối và 1 mol H₂O.",
+          "fixOptions": [
+            "Tạo 3 mol muối và 2 mol H₂O.",
+            "Tạo 3 mol muối và 1 mol H₂O.",
+            "Tạo 3 mol muối và không sinh H₂O."
+          ],
+          "correctFixIndex": 1
+        }
+      ],
+      "takeaway": "Phân biệt lượng kiềm dùng để cắt liên kết peptide với lượng kiềm trung hòa nhóm –COOH tự do."
+    },
+    {
+      "id": "imp-12",
+      "title": "Điện phân dung dịch NaCl không màng ngăn",
+      "topic": "Điện phân",
+      "problemPrompt": "Điện phân dung dịch NaCl đậm đặc bằng điện cực trơ, không có màng ngăn. Giữ lạnh, khuấy đều và cho chlorine tiếp xúc với dung dịch kiềm sinh ra. Dung dịch thu được có tính tẩy màu do chất nào?",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Tại anode, ion chloride bị oxi hóa theo phương trình 2Cl⁻ → Cl₂ + 2e⁻.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Tại cathode, nước bị khử theo phương trình 2H₂O + 2e⁻ → H₂ + 2OH⁻.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Na⁺ và OH⁻ có mặt trong dung dịch gần cathode.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Toàn bộ Cl₂ thoát ra nên dung dịch chỉ còn NaOH và không có chất tẩy màu.",
+          "isImpostor": true,
+          "errorReason": "Không có màng ngăn nên Cl₂ tiếp xúc với kiềm lạnh. Phản ứng Cl₂ + 2NaOH → NaCl + NaClO + H₂O tạo sodium hypochlorite có tính oxi hóa.",
+          "correctStatement": "Dung dịch chứa NaCl và NaClO là nước Javel. NaClO có tác dụng tẩy màu.",
+          "fixOptions": [
+            "Cl₂ tạo NaClO₃ là chất tẩy màu chính trong kiềm lạnh.",
+            "Chỉ NaOH tạo nên tính tẩy màu của nước Javel.",
+            "Dung dịch chứa NaCl và NaClO là nước Javel. NaClO có tác dụng tẩy màu."
+          ],
+          "correctFixIndex": 2
+        }
+      ],
+      "takeaway": "Khi không có màng ngăn, cần xét cả phản ứng giữa sản phẩm ở hai điện cực. Trong kiềm lạnh, chlorine tạo hypochlorite."
+    }
+  ]
+}

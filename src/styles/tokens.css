@@ -2,6 +2,9 @@
   color-scheme: light;
   --bg-canvas: #F5F7FA;
   --bg-surface: #FFFFFF;
+  --surface-glass: rgb(255 255 255 / 90%);
+  --shadow-sm: 0 2px 5px rgb(15 23 42 / 6%);
+  --shadow-md: 0 8px 20px rgb(15 23 42 / 10%), var(--shadow-sm);
   --bg-surface-muted: #EEF2F7;
   --border-subtle: #DCE3EE;
   --border-strong: #B8C5D9;
@@ -24,6 +27,9 @@
   color-scheme: dark;
   --bg-canvas: #0D1520;
   --bg-surface: #152030;
+  --surface-glass: rgb(21 32 48 / 90%);
+  --shadow-sm: 0 2px 5px rgb(0 6 14 / 24%);
+  --shadow-md: 0 8px 20px rgb(0 6 14 / 36%), var(--shadow-sm);
   --bg-surface-muted: #1B293D;
   --border-subtle: #243447;
   --border-strong: #354A63;
