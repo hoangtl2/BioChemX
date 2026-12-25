@@ -140,11 +140,27 @@ function electrochem(data) {
   }
 }
 
+function equilibrium(data) {
+  check(entries(data.systems, 'systems').length, 'Thiếu hệ cân bằng')
+  for (const s of data.systems) {
+    check(text(s.title) && text(s.equation) && /^\\ce\{.+<=>.+\}$/.test(s.equation)
+      && text(s.deltaH) && ['exothermic', 'endothermic'].includes(s.enthalpyType)
+      && Number.isFinite(s.deltaNGas), s.id + ': sai dữ liệu cân bằng')
+    check(s.timePerTurnSec === 6 && s.lives === 3 && entries(s.turns, s.id).length === 12,
+      s.id + ': cần 12 lượt, 6 giây mỗi lượt và 3 mạng')
+    for (const t of s.turns) {
+      check(text(t.stimulus) && text(t.explanation) && ['forward', 'backward', 'none'].includes(t.direction),
+        s.id + '/' + t.id + ': sai tác động hoặc đáp án')
+    }
+  }
+}
+
 function pack(data, entry, subject, kind) {
   check(data.id === entry.id && data.subject === subject, 'id hoặc subject không khớp manifest')
   check(text(data.title) && Array.isArray(data.topicTags) && data.topicTags.every(text)
     && text(data.updatedAt) && Number.isFinite(Date.parse(data.updatedAt)), 'Kiểm tra title, topicTags, updatedAt')
   images(data, subject)
+  if (kind === 'equilibriumPacks') return equilibrium(data)
   if (kind === 'electrochemPacks') return electrochem(data)
   if (kind === 'memoryPacks') return memory(data)
   if (kind === 'dominoPacks') return domino(data)

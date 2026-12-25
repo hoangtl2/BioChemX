@@ -1,0 +1,72 @@
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, expect, it, vi } from 'vitest'
+import katex from 'katex'
+import data from '../../../../public/data/chem/equilibrium/chem12-lechatelier.json'
+import type { EquilibriumPack } from '../../../domain/schemas'
+import { contentRepository, progressStore } from '../../../services'
+import EquilibriumGame from './EquilibriumGame'
+
+const pack = data as EquilibriumPack
+afterEach(() => {
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+  localStorage.clear()
+})
+
+it('checks thermochemistry, formulas and every shift in order', () => {
+  expect(pack.systems.map(s => [s.deltaNGas, s.enthalpyType, s.deltaH.match(/[+-]\d+/)?.[0],
+    s.turns.map(t => t.direction[0]).join('')])).toEqual([
+    [-2, 'exothermic', '-92', 'bffbffbfnnnf'],
+    [1, 'endothermic', '+178', 'fbbfnnnfbfnn'],
+    [0, 'endothermic', '+180', 'fbnnffbfnnnf'],
+  ])
+  for (const s of pack.systems) {
+    katex.renderToString(s.equation)
+    katex.renderToString(s.deltaH)
+    expect(s.turns).toHaveLength(12)
+  }
+})
+
+async function start(slow = false) {
+  vi.spyOn(contentRepository, 'getManifest').mockResolvedValue({
+    schemaVersion: 1, subject: 'chem', detectivePacks: [], impostorPacks: [], bossExams: [], equilibriumPacks: [pack],
+  })
+  vi.spyOn(contentRepository, 'getEquilibriumPack').mockResolvedValue(pack)
+  render(<EquilibriumGame/>)
+  const system = await screen.findByText(pack.systems[0].title)
+  vi.useFakeTimers()
+  if (slow) fireEvent.click(screen.getByRole('switch'))
+  fireEvent.click(system)
+}
+
+it('charges once per timeout, pauses for review and stops after three errors', async () => {
+  await start()
+  act(() => vi.advanceTimersByTime(5999))
+  expect(screen.getByRole('progressbar')).toBeTruthy()
+  act(() => vi.advanceTimersByTime(60001))
+  expect(screen.getByLabelText('Còn 2 mạng')).toBeTruthy()
+  expect(screen.getByText(pack.systems[0].turns[0].explanation)).toBeTruthy()
+  fireEvent.keyDown(document.activeElement!, { key: 'Enter' })
+  expect(screen.getByText('Lượt 2/12')).toBeTruthy()
+  for (let i = 0; i < 2; i++) {
+    fireEvent.click(screen.getByText('Không đổi (=)'))
+    fireEvent.click(screen.getByText('Tiếp tục'))
+  }
+  expect(screen.getByText('Lò mất ổn định')).toBeTruthy()
+  expect((await progressStore.getSnapshot('chem')).equilibriumBest).toEqual({})
+})
+
+it('supports untimed keyboard play, final-turn review and persistent best scores', async () => {
+  await start(true)
+  act(() => vi.advanceTimersByTime(60000))
+  expect(screen.queryByRole('progressbar')).toBeNull()
+  const keys = { forward: 'ArrowRight', backward: '1', none: 'ArrowDown' }
+  for (const t of pack.systems[0].turns.slice(0, 11)) fireEvent.keyDown(window, { key: keys[t.direction] })
+  expect(screen.getByText('Chuỗi đúng · 11')).toBeTruthy()
+  await act(async () => { fireEvent.keyDown(window, { key: '2' }) })
+  fireEvent.click(screen.getByText('Tiếp tục'))
+  expect(screen.getByText(/92\/100 điểm/)).toBeTruthy()
+  fireEvent.click(screen.getByText('Chọn hệ khác'))
+  expect(screen.getByText('Kỷ lục · 92/100')).toBeTruthy()
+  expect((await progressStore.getSnapshot('chem')).streak).toBe(1)
+})

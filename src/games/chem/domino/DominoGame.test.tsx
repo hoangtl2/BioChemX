@@ -17,7 +17,8 @@ it('routes only registered games and checks all six pipelines and formulas', () 
   expect(parseHash('#/chem/domino').page).toBe('domino')
   expect(parseHash('#/chem/memory').page).toBe('memory')
   expect(parseHash('#/chem/electrochem').page).toBe('electrochem')
-  for (const path of ['bio/domino','chem/domino/x','chem/memory/x','bio/memory','bio/electrochem','chem/electrochem/x','chem/equilibrium']) {
+  expect(parseHash('#/chem/equilibrium').page).toBe('equilibrium')
+  for (const path of ['bio/domino','chem/domino/x','chem/memory/x','bio/memory','bio/electrochem','chem/electrochem/x','bio/equilibrium','chem/equilibrium/x']) {
     expect(parseHash('#/'+path).page).toBe('home')
   }
   expect(pack.chains).toHaveLength(6)

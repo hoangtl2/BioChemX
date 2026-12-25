@@ -32,6 +32,7 @@ export const staticContentRepo: ContentRepository = {
     [m.bossExams, m.detectivePacks, m.impostorPacks,
       ...[m.dominoPacks, m.memoryPacks, m.electrochemPacks, m.equilibriumPacks].filter(list => list !== undefined)].every(list =>
       Array.isArray(list) && list.every(e => typeof e?.id === 'string' && typeof e.title === 'string'))),
+  getEquilibriumPack: (s, id) => pack(s, 'equilibrium', id),
   getElectrochemPack: (s, id) => pack(s, 'electrochem', id),
   getMemoryPack: (s, id) => pack(s, 'memory', id),
   getDominoPack: (s, id) => pack(s, 'domino', id),

@@ -15,5 +15,6 @@ export const chem: SubjectConfig = {
     { id: 'domino', label: 'Domino', title: 'Domino Chuỗi Phản Ứng', description: 'Chọn tác nhân, tránh bẫy và nối từng mắt xích phản ứng.' },
     { id: 'memory', label: 'Phản Xạ', title: 'Phản Xạ Chớp Nhoáng', description: 'Lật thẻ 3D ghép màu kết tủa, phức chất, ngọn lửa và tên IUPAC trong 60–90 giây.' },
     { id: 'electrochem', label: 'Pin & Điện Phân', title: 'Kỹ Sư Pin Điện & Điện Phân', description: 'Lắp pin Galvani, kiểm tra chiều electron, tính E°pin và sắp xếp thứ tự điện phân.' },
+    { id: 'equilibrium', label: 'Cân Bằng', title: 'Cần Gạt Cân Bằng', description: 'Phản xạ 6 giây gạt chiều chuyển dịch Le Chatelier để giữ ổn định lò phản ứng.' },
   ],
 }

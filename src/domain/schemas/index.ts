@@ -250,3 +250,24 @@ export interface ElectrochemPack extends PackBase {
   standardPotentials: StandardPotentialEntry[]
   cases: (GalvaniCase | ElectrolysisCase)[]
 }
+
+export interface Perturbation {
+  id: string
+  stimulus: string
+  direction: 'forward' | 'backward' | 'none'
+  explanation: string
+}
+
+export interface EquilibriumSystem extends PackEntry {
+  equation: string
+  deltaH: string
+  enthalpyType: 'exothermic' | 'endothermic'
+  deltaNGas: number
+  timePerTurnSec: 6
+  lives: 3
+  turns: Perturbation[] & { length: 12 }
+}
+
+export interface EquilibriumPack extends PackBase {
+  systems: EquilibriumSystem[]
+}

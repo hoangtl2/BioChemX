@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, ChartNoAxesColumn, Crosshair, FilePenLine, Search, Flame, Swords, Trophy, Zap } from 'lucide-react'
+import { ArrowRight, ChartNoAxesColumn, Crosshair, ListChecks, Flame, Swords, Trophy, Zap } from 'lucide-react'
 import { contentRepository, progressStore } from '../services'
 import type { PackEntry, Snapshot } from '../services/types'
 import type { GameId, SubjectConfig } from '../subjects/types'
@@ -62,8 +62,10 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
         <dl>
           <div><dt><Crosshair/>Boss đã hạ</dt><dd>{stats?.bossesCleared ?? '–'}</dd></div>
           <div><dt><Trophy/>Điểm Boss cao nhất</dt><dd>{stats?.bossBest.toLocaleString('vi-VN') ?? '–'}</dd></div>
-          <div><dt><Search/>Hồ sơ Thám Tử đã phá</dt><dd>{stats ? Object.keys(stats.detectiveBest).length : '–'}</dd></div>
-          <div><dt><FilePenLine/>Hồ sơ Kẻ Mạo Danh đã chấm</dt><dd>{stats ? Object.keys(stats.impostorBest).length : '–'}</dd></div>
+          <div><dt><ListChecks/>Tổng bài luyện nhanh đã hoàn thành</dt>
+            <dd>{stats ? [stats.detectiveBest, stats.impostorBest, stats.dominoBest, stats.memoryBest,
+              stats.electrochemBest, stats.equilibriumBest].reduce((n, best) => n + Object.keys(best).length, 0) : '–'}</dd>
+          </div>
           <div><dt><Flame/>Chuỗi ngày ôn</dt><dd>{stats?.streak ?? '–'}</dd></div>
         </dl>
       </aside>
@@ -74,7 +76,7 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
         <a key={game.id} className={'panel quick ' + game.id} href={base + game.id}>
           <Illustration game={game.id}/>
           <div>
-            {counts && game.id !== 'boss' && <small>{counts[game.id]} bộ hồ sơ</small>}
+            {counts && game.id !== 'boss' && <small>{counts[game.id]} gói bài</small>}
             <h3>{game.title}</h3><p>{game.description}</p>
             <span>Vào phòng <ArrowRight size={17}/></span>
           </div>

@@ -3,7 +3,13 @@ import type { GameId } from '../subjects/types'
 export function Illustration({ game }: { game: GameId }) {
   return <svg className="art" viewBox="0 0 180 180" aria-hidden="true" fill="none"
     stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    {game === 'electrochem' ? <>
+    {game === 'equilibrium' ? <>
+      <circle cx="90" cy="80" r="61" fill="var(--bg-surface)"/>
+      <path d="M43 80a47 47 0 0 1 94 0" strokeWidth="9" strokeDasharray="3 10"/>
+      <path d="M90 80l28-29" strokeWidth="6"/>
+      <circle cx="90" cy="80" r="7" fill="currentColor"/>
+      <path d="M60 100h60l-9-9m9 21H60l9 9M77 141v13h26v-13M45 154h90"/>
+    </> : game === 'electrochem'  ? <>
       <path d="M41 85V39H139V85"/>
       <circle cx="90" cy="39" r="21" fill="var(--bg-surface)"/>
       <path d="M81 31l9 18 9-18M67 120V88Q67 66 90 66T113 88V120" strokeWidth="8"/>

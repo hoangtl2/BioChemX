@@ -4,6 +4,7 @@ import { HomeHub } from './HomeHub'
 import { useRoute } from './router'
 import { ThemeProvider } from './ThemeContext'
 
+const EquilibriumGame = lazy(() => import('../games/chem/equilibrium/EquilibriumGame'))
 const ElectrochemGame = lazy(() => import('../games/chem/electrochem/ElectrochemGame'))
 const DetectiveLab = lazy(() => import('../games/shared/detective/DetectiveLab'))
 const ImpostorGame = lazy(() => import('../games/shared/impostor/ImpostorGame'))
@@ -19,6 +20,7 @@ export function App() {
         {page === 'boss' ? <BossGame key={subject.id} subject={subject} examId={examId}/> :
           page === 'detective' ? <DetectiveLab key={subject.id} subject={subject}/> :
           page === 'impostor' ? <ImpostorGame key={subject.id} subject={subject}/> :
+          page === 'equilibrium' ? <EquilibriumGame/> :
           page === 'electrochem' ? <ElectrochemGame/> :
           page === 'memory' ? <MemoryGame key={subject.id} subject={subject}/> :
           page === 'domino' ? <DominoGame key={subject.id} subject={subject}/> :
