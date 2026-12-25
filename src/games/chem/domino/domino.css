@@ -37,15 +37,42 @@
 .dm-result { display: grid; justify-items: center; gap: .75rem }
 .dm-result svg { width: 40px; height: 40px; color: var(--accent-amber) }
 @media (prefers-reduced-motion: no-preference) {
-  .dm-error svg { animation: dm-shake .36s ease-in-out }
+  .dm-error svg { animation: dm-shake 260ms ease-in-out }
 }
 @keyframes dm-shake {
-  20%,60% { transform: translateX(-4px) rotate(-20deg) }
-  40%,80% { transform: translateX(4px) rotate(20deg) }
+  20%,60% { transform: translateX(-4px) rotate(-12deg) }
+  40%,80% { transform: translateX(4px) rotate(12deg) }
 }
 @media (max-width: 560px) {
   .dm-chain { flex-wrap: wrap }
   .dm-chain span:nth-child(2) { flex: 1 1 75% }
   .dm-row button { flex: 1 }
   .dm-row h2 { order: 3; width: 100% }
+}
+
+.dm { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.dm-meter, .dm-result strong { font-family: "JetBrains Mono", monospace }
+.dm-link { grid-template-columns: minmax(0,1fr); max-width: 100% }
+.dm-link:has(.chem-text) {
+  color: var(--accent-success);
+  background: var(--accent-success-soft);
+  border-radius: 10px;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-success) 26%, transparent);
+}
+.dm-link:has(.chem-text) svg { stroke-width: 3 }
+.dm :is(.dm-note > div, .dm-link .chem-text, .dm-tray button > *) { min-width: 0; max-width: 100% }
+.dm-tray button:enabled:hover { border-bottom-color: var(--accent-amber) }
+@media (max-width: 420px) {
+  .dm-line > div { flex-wrap: wrap; justify-content: center }
+  .dm-row button { flex-basis: 100% }
+  .dm-note { align-items: flex-start; padding: 12px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dm button:enabled {
+    transition: transform 200ms cubic-bezier(.22,1,.36,1), box-shadow 200ms cubic-bezier(.22,1,.36,1), border-color 180ms;
+  }
+  @media (hover: hover) {
+    .dm button:enabled:hover { transform: translateY(-2px); box-shadow: var(--shadow-md) }
+  }
+  .dm button:enabled:active { transform: scale(.985); box-shadow: var(--shadow-sm) }
 }

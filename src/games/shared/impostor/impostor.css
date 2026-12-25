@@ -1,4 +1,4 @@
-.examiner { display: grid; gap: 18px; max-width: 980px; margin: auto }
+.examiner { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; max-width: 980px; margin: auto }
 .examiner h1 { font-size: clamp(22px, 3vw, 30px); margin-block: 8px }
 .examiner h2 { font-size: 19px; margin-bottom: 10px }
 .examiner :is(button,select,label) { min-height: 44px; min-width: 44px; max-width: 100% }
@@ -8,7 +8,7 @@
 .mark-bar strong { font-size: 22px; color: var(--accent-primary) }
 .mark-bar :is(button,select), .fixes button {
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--border-strong);
   margin: 0;
 }
@@ -18,21 +18,21 @@
   cursor: pointer;
   flex: 0 0 44px;
   border-radius: 24px;
-  padding: 3px;
-  background: var(--text-secondary);
+  min-height: 44px; min-width: 44px; padding: 10px 0;
+  background: var(--text-secondary) content-box;
 }
 .examiner input::before {
   content: "";
   display: block;
-  width: 18px;
+  margin: 3px; width: 18px;
   height: 18px;
   background: var(--bg-surface);
   border-radius: 50%;
 }
-.examiner input:checked { background: var(--accent-success) }
+.examiner input:checked { background-color: var(--accent-success) }
 .examiner input:checked::before { transform: translateX(20px) }
 .case-grid, .comparison { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 260px),1fr)); gap: 16px }
-.case-grid button, .fixes { display: grid; gap: 10px; text-align: left }
+.case-grid button, .fixes { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; text-align: left }
 .case-grid strong { font-size: 19px }
 .case-grid small, .step-line b { color: var(--text-secondary) }
 .examiner button:enabled:hover { border-color: var(--accent-primary) }
@@ -41,7 +41,7 @@
 .paper { background-image: linear-gradient(to right, transparent 11px, color-mix(in srgb,var(--accent-danger) 35%,transparent) 11px 12px,transparent 12px) }
 .step-line {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0,1fr);
   gap: 12px;
   align-items: baseline;
   width: 100%;
@@ -51,8 +51,7 @@
   border-radius: 14px;
 }
 .step-line:disabled { cursor: default; color: var(--text-secondary) }
-.examiner .step-line[aria-expanded=true] { border-color: var(--accent-danger); border-radius: 28px 16px 30px 19px }
-.examiner .red-ink, .step-line[aria-expanded=true] b { color: var(--accent-danger) }
+.examiner .step-line[aria-expanded=true] { border-color: var(--accent-danger); background: var(--accent-danger-soft); box-shadow: var(--shadow-sm), inset 4px 0 var(--accent-danger) }
 .green-ink { color: var(--accent-success) }
 .examiner aside, .fixes { margin-top: 10px; padding: 16px; border-radius: 12px; background: var(--accent-success-soft) }
 .fixes { background: var(--bg-surface-muted) }
@@ -74,3 +73,20 @@
 @media (max-width: 540px) {
   .step-line { grid-template-columns: 1fr; gap: 4px }
 }
+
+.examiner { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.examiner [role=timer] { font-family: "JetBrains Mono", monospace }
+.examiner :is(.mark-bar > div, .comparison > *, .fixes) { min-width: 0 }
+.examiner .fixes button:enabled:hover { border-color: var(--accent-success); background: var(--accent-success-soft) }
+.examiner :is(.red-ink, .step-line[aria-expanded=true] b) { color: color-mix(in srgb, var(--accent-danger) 72%, var(--text-primary)) }
+@media (prefers-reduced-motion: no-preference) {
+  .examiner button:enabled {
+    transition: transform 200ms cubic-bezier(.22,1,.36,1), box-shadow 200ms cubic-bezier(.22,1,.36,1), border-color 180ms;
+  }
+  @media (hover: hover) {
+    .examiner button:enabled:hover { transform: translateY(-2px); box-shadow: var(--shadow-md) }
+  }
+  .examiner button:enabled:active { transform: scale(.985); box-shadow: var(--shadow-sm) }
+  .examiner input::before { transition: transform 180ms ease-out }
+}
+.examiner :is(.mark-bar h1, .case-grid strong, .fixes button) { max-width: 100%; overflow-x: auto }

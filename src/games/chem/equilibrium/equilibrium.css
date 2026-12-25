@@ -5,8 +5,8 @@
   display: flex; align-items: center; justify-content: center; gap: 8px;
 }
 .eq label { margin: 16px auto; min-height: 48px; cursor: pointer; width: fit-content }
-.eq input { width: 22px; height: 22px; flex: none; accent-color: var(--accent-primary) }
-.eq button { min-height: 44px; font-weight: 600 }
+.eq input { width: 44px; height: 44px; flex: none; accent-color: var(--accent-primary) }
+.eq button { min-height: 44px; min-width: 44px; max-width: 100%; font-weight: 600 }
 .eq-systems, .eq-levers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px }
 .eq-systems button, .eq-reactor { display: grid; justify-items: center; gap: 12px; padding: 18px; grid-template-columns: minmax(0,1fr) }
 .eq-systems button:hover { border-color: var(--accent-primary) }
@@ -18,25 +18,42 @@
 .eq-status span { gap: 3px }
 .eq-status svg { color: var(--accent-danger) }
 .eq-gauge { width: clamp(110px, 18vh, 158px); color: var(--text-secondary) }
-.eq-gauge g { transform-origin: 80px 71px; transition: transform .35s ease-out }
+.eq-gauge g { transform-origin: 80px 71px }
 .eq h2 { font-size: clamp(18px, 3vw, 24px) }
 .eq-clock { width: 100%; font-variant-numeric: tabular-nums }
 .eq-clock progress { width: 0; flex: 1; height: 16px; accent-color: var(--accent-primary) }
 .eq-levers { width: 100% }
 .eq-levers button {
   min-height: 78px; background: var(--soft); border-radius: 12px; border: 1px solid var(--border-strong);
-  box-shadow: 0 4px var(--border-strong); padding: 6px; transition: transform .12s;
+  box-shadow: 0 4px var(--border-strong); padding: 6px;
 }
 .eq-levers button:hover { border-color: var(--accent-primary) }
-.eq-levers button:active { transform: translateY(4px); box-shadow: none }
 .eq-feedback { padding: 16px; background: var(--bg-surface-muted); border-radius: 14px }
-.eq-feedback strong { color: var(--accent-danger) }
+.eq-feedback strong { color: color-mix(in srgb, var(--accent-danger) 80%, var(--text-primary)) }
 .eq-reactor > button { color: var(--accent-primary) }
 @media (max-width: 1000px) {
   .eq-systems { grid-template-columns: minmax(0, 1fr); max-width: 540px; margin: auto }
 }
 @media (max-width: 480px) {
   .eq-reactor { padding: 10px; gap: 8px }
-  .eq-status, .eq-levers { font-size: 13px; gap: 5px }
+  .eq-status, .eq-levers { font-size: 13px; gap: 8px }
   .eq-levers button { padding: 4px }
+}
+
+.eq { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.eq-clock, .eq-status, .eq-reactor h2[role=status] { font-family: "JetBrains Mono", monospace }
+.eq-tag { max-width: 100%; overflow-x: auto }
+.eq-gauge > path:first-child { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 45%, transparent)) }
+.eq-gauge > path[stroke="var(--accent-success)"] { color: var(--accent-success) }
+.eq-gauge > path[stroke="var(--accent-amber)"] { color: var(--accent-amber) }
+.eq-gauge > path[stroke="var(--accent-danger)"] { color: var(--accent-danger) }
+@media (prefers-reduced-motion: no-preference) {
+  .eq button:enabled {
+    transition: transform 200ms cubic-bezier(.22,1,.36,1), box-shadow 200ms cubic-bezier(.22,1,.36,1), border-color 180ms;
+  }
+  @media (hover: hover) {
+    .eq button:enabled:hover { transform: translateY(-2px); box-shadow: var(--shadow-md) }
+  }
+  .eq button:enabled:active { transform: scale(.985); box-shadow: var(--shadow-sm) }
+  .eq-gauge g { transition: transform 240ms cubic-bezier(.22,1.12,.36,1) }
 }

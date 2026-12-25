@@ -2,7 +2,7 @@
 .ec h1 { font-size:clamp(1.5rem,4vw,2.4rem) }
 .ec h2 { font-size:1.4rem }
 .ec :is(button,input,select,summary) {
-  min-height:46px; min-width:44px; padding:.65rem .8rem; background:var(--bg-surface);
+  max-width:100%; min-height:46px; min-width:44px; padding:.65rem .8rem; background:var(--bg-surface);
   border:1px solid var(--border-strong); border-radius:12px; color:var(--text-primary)
 }
 .ec summary { cursor:pointer; color:var(--accent-primary) }
@@ -11,7 +11,7 @@
 .ec :is(td,th):last-child { text-align:right }
 .ec-tabs,.ec-row { display:flex; gap:.5rem; flex-wrap:wrap }
 .ec-tabs button { flex:1; font-weight:700 }
-.ec-cases { display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem }
+.ec-cases { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem }
 .ec-cases button { text-align:left; font-weight:600 }
 .ec small { display:block; color:var(--text-secondary); margin-top:.35rem }
 .ec button[aria-pressed=true],.ec button:hover:enabled { background:var(--subject-chem-soft); color:var(--accent-primary); border-color:currentColor }
@@ -27,14 +27,39 @@
 .ec .ec-check { width:100%; margin-top:1rem; background:var(--accent-success-soft); color:var(--accent-success); font-weight:700 }
 .ec-error,.ec-ok { border-radius:10px; padding:.8rem; background:var(--accent-danger-soft) }
 .ec-ok { background:var(--accent-success-soft) }
-.ec-lit { filter:drop-shadow(0 0 6px var(--accent-success)) }
+.ec-lit { fill: var(--accent-amber); filter: drop-shadow(0 0 4px var(--accent-amber)) drop-shadow(0 0 9px var(--accent-amber)) }
 @media(max-width:760px) {
   .ec article { grid-template-columns:100%; gap:.7rem }
-  .ec-cases { grid-template-columns:repeat(2,1fr) }
+  .ec-cases { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .ec-flow { animation:ec-current 1s linear infinite }
+  .ec-flow { animation:ec-current 720ms linear infinite }
   .ec-bubble { animation:ec-rise 2s linear infinite }
 }
 @keyframes ec-current { to { stroke-dashoffset:-24 } }
 @keyframes ec-rise { to { transform:translateY(-42px); opacity:0 } }
+
+.ec { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.ec :is(input, table, .ec-ok strong), .ec svg > text:first-of-type { font-family: "JetBrains Mono", monospace }
+.ec select { width: 100%; cursor: pointer }
+.ec select:has(option:checked:not([value=""])), .ec .ec-row [aria-pressed=true] {
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 0 0 1px var(--accent-primary);
+  background: var(--soft);
+}
+.ec select:enabled:hover { border-color: var(--accent-primary) }
+.ec svg > .ec-flow { stroke-dasharray: 5 19; stroke-width: 5 }
+.ec :is(.ec-row button, details) { overflow-x: auto }
+@media (max-width: 390px) {
+  .ec-cases { grid-template-columns: minmax(0,1fr) }
+  .ec :is(td,th) { padding: .4rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ec :is(button, select):enabled {
+    transition: transform 200ms cubic-bezier(.22,1,.36,1), box-shadow 200ms cubic-bezier(.22,1,.36,1), border-color 180ms;
+  }
+  @media (hover: hover) {
+    .ec :is(button, select):enabled:hover { transform: translateY(-2px); box-shadow: var(--shadow-md) }
+  }
+  .ec :is(button, select):enabled:active { transform: scale(.985); box-shadow: var(--shadow-sm) }
+}

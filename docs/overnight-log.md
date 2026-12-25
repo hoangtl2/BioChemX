@@ -9,7 +9,7 @@
 ## Status Summary
 - [x] M1: Phase 2 (4 remaining Chemistry 12 games + 7-game Hub) — **COMPLETE** (50/50 unit tests, all 7 Chem 12 games live)
 - [x] M2: Bắc Ninh HSG 12 research, Full 44-question 20pt exam & expanded packs (dual-verified) — **COMPLETE** (585 KaTeX/mhchem exprs + Python math audit = 0 errors)
-- [ ] M3: Unified UI/UX upgrade (`docs/design-rules.md`)
+- [x] M3: Unified UI/UX upgrade (`docs/design-rules.md`) — **COMPLETE** (Shell, HomeHub & all 7 game stylesheets elevated; zero violet/emoji/uppercase)
 - [ ] M4: `biochemx.me` DNS check & Live Chromium QA (`/tmp/biochemx-qa`)
 - [ ] M5: Bounded improvement loop (up to 6 rounds: A→B→C × 2)
 
@@ -32,10 +32,15 @@
 - `a622681` **M2.1 Expanded Detective & Impostor Packs (12 cases each):**
   - `public/data/chem/detective/chem12-advanced.json` (`det-07`..`det-12`: Acetic acid, Glucose, Fructose, Alanine, Benzaldehyde, Ethyl acetate) — `original-bn-style` | Audit: `dual-ai` (Codex + Gemini + Python molar mass/stoichiometry audit). Normalized CTGDPT 2018 `"bromine"`.
   - `public/data/chem/impostor/chem12-advanced-traps.json` (`imp-07`..`imp-12`: Glucose/Fructose Br₂/Tollens, Ala/Glu/Lys electrophoresis pH 6.0, bond-energy ΔᵣH° = −185 kJ, Van't Hoff 2³ = 8, Ala–Gly–Val hydrolysis, diaphragm-free cold NaCl electrolysis) — `original-bn-style` | Audit: `dual-ai`.
-- *(this commit)* **M2.2 Full 44-Question 20-Point Bắc Ninh Mock Exam + 4 Vector SVGs:**
+- `1252d01` **M2.2 Full 44-Question 20-Point Bắc Ninh Mock Exam + 4 Vector SVGs:**
   - `public/data/chem/boss-exams/bac-ninh-2026-mock-44.json` (30 Part I + 8 Part II + 6 Part III = 44 questions = 20.0 pts, split across 4 Bosses of 11 questions each) — `original-bn-style` | Audit: `dual-ai` (Codex + Gemini line-by-line audit + Python script checking all 20+ quantitative problems + 585 KaTeX/mhchem expressions = 0 errors).
   - 4 vector SVGs (< 9 KB each): `energy-diagram-catalyst.svg`, `zn-cu-galvani-cell.svg`, `ethyl-propionate-ir.svg`, `electrophoresis-strip.svg` (replaced `#4338CA` spot color with lab cobalt `#0B5ED7` to uphold zero-violet rule).
 - **Existing packs status:** `bac-ninh-2025-0304.json` (`real-exam-ref`, `dual-ai`), `domino/chem12-chains.json` (6 chains, `original-bn-style`, `dual-ai`), `memory/chem12-cards.json` (3 decks / 24 pairs, `original-bn-style`, `dual-ai`), `electrochem/chem12-cells.json` (8 cases, `original-bn-style`, `dual-ai`), `equilibrium/chem12-lechatelier.json` (3 systems × 12 turns, `original-bn-style`, `dual-ai`).
+
+### M3 — Unified UI/UX Upgrade (`docs/design-rules.md` + Shell/HomeHub + All 7 Games)
+- `d7db790` **M3.1 Design Rules + App Shell & HomeHub Vitality:** Distilled `ui-ux-pro-max`, `design-taste-frontend`, and `frontend-design` once into `docs/design-rules.md`. Upgraded `tokens.css`, `index.css`, `Layout.tsx`, and `HomeHub.tsx` with frosted sticky navigation, theme-aware shadows, tactile exam cards with Resume/Open status pills, and 6 distinct semantic lab accents across Quick Games while keeping `subject.games` as the multi-subject source of truth.
+- *(this commit)* **M3.2 All 7 Games Signature Micro-Interactions:** Polished `boss.css`, `detective.css`, `impostor.css`, `domino.css`, `memory.css`, `electrochem.css`, and `equilibrium.css` (260ms explosion shake, 240ms 3D CSS flip with geometric card backs, animated Galvani electron dashes & LED halo, damped 240ms reactor gauge needle & thermal glow, forensic step highlight, zero violet/uppercase/emoji, full `prefers-reduced-motion` support).
+- **Verification:** `validate:data`, `typecheck`, `50/50 tests`, `build` all green. Codex CLI healthy (0 quota errors).
 
 ## Chemistry Audit & `human-review-flags`
 Flags for quick teacher scan in the morning:

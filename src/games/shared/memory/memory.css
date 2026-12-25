@@ -14,7 +14,7 @@
   border: 1px solid var(--border-strong);
   padding: .6rem .85rem;
 }
-.memory-options, .memory-options button, .memory-stats, .memory span {
+.memory-options, .memory-options button, .memory-stats, .memory-stats > span, .memory-decks button > span {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -38,12 +38,12 @@
   text-align: left;
 }
 .memory-decks strong, .memory-result strong { font-size: 1.2rem }
-.memory-decks small, .memory-decks span { color: var(--text-secondary) }
+.memory-decks small, .memory-decks button > span { color: var(--text-secondary) }
 .memory-stats { justify-content: space-between; font-size: clamp(.8rem, 3vw, 1rem); font-variant-numeric: tabular-nums }
 .memory-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0,1fr));
-  gap: clamp(5px, 1vw, 12px);
+  gap: clamp(8px, 1vw, 12px);
 }
 .memory .memory-card {
   padding: 0;
@@ -57,10 +57,9 @@
 .memory-turn {
   display: grid;
   transform-style: preserve-3d;
-  transition: transform .32s ease-out;
+  transition: transform 240ms cubic-bezier(.22,1,.36,1);
 }
 .memory-card[aria-pressed=true] .memory-turn { transform: rotateY(180deg) }
-.memory-card:enabled:active .memory-turn { transform: translateY(3px) scale(.96) }
 .memory-back, .memory-face {
   grid-area: 1/1;
   backface-visibility: hidden;
@@ -73,7 +72,13 @@
   box-shadow: 0 3px 0 var(--border-strong);
 }
 .memory-back {
-  background: linear-gradient(145deg, #108478, #07534f);
+  --edge: rgb(255 255 255 / 10%);
+  background:
+    linear-gradient(30deg, var(--edge) 12%, transparent 13% 87%, var(--edge) 88%) 0 0/24px 42px,
+    linear-gradient(150deg, var(--edge) 12%, transparent 13% 87%, var(--edge) 88%) 0 0/24px 42px,
+    linear-gradient(30deg, var(--edge) 12%, transparent 13% 87%, var(--edge) 88%) 12px 21px/24px 42px,
+    linear-gradient(150deg, var(--edge) 12%, transparent 13% 87%, var(--edge) 88%) 12px 21px/24px 42px,
+    linear-gradient(145deg, #0f766e, #07534f);
   color: white;
   outline: 1px solid #ffffff55;
   outline-offset: -5px;
@@ -96,5 +101,27 @@
 .memory-fact:not(:empty) { background: var(--bg-surface); border: 1px solid var(--accent-success); padding: .65rem; border-radius: 12px }
 @media (prefers-reduced-motion: reduce) {
   .memory-turn { transition: none }
-  .memory-card:enabled:active .memory-turn { transform: none }
+}
+
+section.memory { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.memory-stats, .memory-decks button > span, .memory-result strong { font-family: "JetBrains Mono", monospace }
+.memory button { max-width: 100% }
+.memory :is(.memory-card, .memory-turn, .memory-face, .memory-result) { grid-template-columns: minmax(0,1fr) }
+.memory-face .chem-text { max-width: 100% }
+@media (max-width: 480px) {
+  .memory-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .memory .memory-card { min-height: 88px }
+}
+@keyframes memory-confirm {
+  45% { transform: scale(1.025); box-shadow: 0 0 0 3px var(--accent-success) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .memory button:enabled {
+    transition: transform 200ms cubic-bezier(.22,1,.36,1), box-shadow 200ms cubic-bezier(.22,1,.36,1), border-color 180ms;
+  }
+  @media (hover: hover) {
+    .memory button:enabled:hover { transform: translateY(-2px); box-shadow: var(--shadow-md) }
+  }
+  .memory button:enabled:active { transform: scale(.985); box-shadow: var(--shadow-sm) }
+  .memory-card:has(.found) { animation: memory-confirm 240ms ease-out }
 }
