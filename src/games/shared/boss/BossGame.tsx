@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, Clock, Swords } from 'lucide-react'
+import { ArrowLeft, Clock, Swords, Zap } from 'lucide-react'
 import type { BossExam, PackEntry } from '../../../domain/schemas'
 import type { SubjectConfig } from '../../../subjects/types'
 import { contentRepository, progressStore } from '../../../services'
@@ -133,10 +133,24 @@ function Exam({
             </a>
           ) : (
             <>
-              <button className="primary" onClick={() => setRun(start(exam, {}))}>
-                <Swords />
-                Chinh phục nguyên đề
-              </button>
+              <div className="raid-modes">
+                <button className="primary" onClick={() => setRun(start(exam, {}))}>
+                  <Swords />
+                  Chinh phục nguyên đề
+                </button>
+                <button
+                  className="raid"
+                  disabled={exam.questions.length < 5}
+                  onClick={() => setRun(start(exam, { quick: 5 }))}
+                >
+                  <Zap />
+                  <span>
+                    <b>Đột Kích Nhanh · 5 câu</b>
+                    <br />
+                    Ngẫu nhiên · 50 HP · 10 phút
+                  </span>
+                </button>
+              </div>
               <h3>Đánh lẻ từng Boss</h3>
               {exam.bosses.map((b) => (
                 <button key={b.id} onClick={() => setRun(start(exam, { boss: b.id }))}>

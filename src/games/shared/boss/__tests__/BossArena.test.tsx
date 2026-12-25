@@ -5,6 +5,7 @@ import { DEFAULT_BOSS_SCORING } from '../../../../domain/scoring/bossScoring'
 import { contentRepository, progressStore } from '../../../../services'
 import { defaultSubject } from '../../../../subjects'
 import BossGame from '../BossGame'
+import { restore, start, submit } from '../run'
 
 const common = { explanation: 'Giải thích', trapHint: 'Bẫy số 1', firstStepHint: 'Bước đầu' }
 const exam: BossExam = {
@@ -18,7 +19,7 @@ const exam: BossExam = {
   scoring: DEFAULT_BOSS_SCORING,
   examMeta: { referenceTitle: 'Tra cứu', atomicMasses: '', notes: [] },
   bosses: [
-    { id: 'one', name: 'Boss I', subtitle: '', theme: '', questionIds: ['a', 'b', 'c'] },
+    { id: 'one', name: 'Boss I', subtitle: '', theme: 'inorganic', questionIds: ['a', 'b', 'c'] },
     { id: 'two', name: 'Boss II', subtitle: '', theme: '', questionIds: ['d', 'e'] },
   ],
   questions: [
@@ -135,8 +136,11 @@ it('pauses a full run, crosses phases with combo and finishes at timeout', async
   for (let i = 0; i < 3; i++) {
     click('Một')
     enter()
-    enter()
+    if (i < 2) enter()
   }
+  expect(screen.getByText('ĐÃ HẠ GỤC Boss I')).toBeTruthy()
+  expect(screen.getByText('35 sát thương gây ra')).toBeTruthy()
+  enter()
   expect(screen.getByText(/Combo ×1.5/)).toBeTruthy()
   expect(screen.getByText('20 / 20 HP')).toBeTruthy()
   act(() => vi.advanceTimersByTime(600000))
@@ -165,4 +169,107 @@ it('lists the sample exam and grades three out of four true/false statements', a
   click('Chốt đáp án')
   expect(screen.getByText(/Đúng một phần · 7,5 sát thương · Combo 1 · \+0,5 điểm/)).toBeTruthy()
   expect(screen.getByText('22,5 / 30 HP')).toBeTruthy()
+})
+
+it('reacts to damage, overheats at half health and awards flawless', async () => {
+  render(launch)
+  fireEvent.click(await screen.findByText('Boss II'))
+  expect(screen.getByRole('img', { name: 'Lõi Thực Thể Phòng Lab' })).toBeTruthy()
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: '123' } })
+  enter()
+  expect(screen.getByText('-10')).toBeTruthy()
+  expect(screen.getByText('Quá nhiệt')).toBeTruthy()
+  enter()
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: '12.5' } })
+  enter()
+  expect(screen.getByText('Đã hạ gục')).toBeTruthy()
+  enter()
+  expect(screen.getByText(/Flawless/)).toBeTruthy()
+})
+
+it('counters misses, consumes a missed catalyst and allows play at zero shields', async () => {
+  render(launch)
+  fireEvent.click(await screen.findByText('Chinh phục nguyên đề'))
+  expect(screen.getByRole('img', { name: /Điện Cực/ })).toBeTruthy()
+  click('Xúc Tác ×2')
+  for (let i = 0; i < 3; i++) {
+    click('Hai')
+    enter()
+    expect(screen.getByText(/Lệch dấu điện cực/)).toBeTruthy()
+    expect(screen.getByText('Khiên bảo hộ · ' + (4 - i) + '/5')).toBeTruthy()
+    enter()
+  }
+  expect(await checkpoint()).toMatchObject({ catalystArmed: false, used: { catalyst: 'a' } })
+  for (let i = 0; i < 2; i++) {
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: '0' } })
+    enter()
+    if (!i) enter()
+  }
+  expect(screen.getByText('Khiên bảo hộ · 0/5')).toBeTruthy()
+  expect(screen.getByText('Xem tổng kết')).toBeTruthy()
+  enter()
+  expect(screen.queryByText(/Flawless/)).toBeNull()
+})
+
+it.each([0, 2])('arms catalyst after %i correct answers and doubles only damage', async (count) => {
+  render(launch)
+  fireEvent.click(await screen.findByText('Boss I'))
+  for (let i = 0; i < count; i++) {
+    click('Một')
+    enter()
+    enter()
+  }
+  click('Xúc Tác ×2')
+  expect(screen.getByText('Xúc Tác ×2 đang nạp!')).toBeTruthy()
+  click('Một')
+  enter()
+  expect(screen.getByText(count ? '-30 SIÊU CHÍ MẠNG!' : '-20 XÚC TÁC!')).toBeTruthy()
+  expect(screen.getByText(count ? '0 / 30 HP' : '10 / 30 HP')).toBeTruthy()
+  expect(screen.getByText(/\+0,3 điểm/)).toBeTruthy()
+  expect(await checkpoint()).toMatchObject({ catalystArmed: false, used: { catalyst: count ? 'c' : 'a' } })
+})
+
+it('launches and restores a balanced five-question raid', async () => {
+  const { default: pack } = await import('../../../../../public/data/chem/boss-exams/bac-ninh-2025-0304.json')
+  vi.mocked(contentRepository.getBossExam).mockResolvedValue(pack as BossExam)
+  render(<BossGame subject={defaultSubject} examId={pack.id} />)
+  fireEvent.click(await screen.findByText('Đột Kích Nhanh · 5 câu'))
+  expect(screen.getByText(/Mini-Boss Đột Kích/)).toBeTruthy()
+  expect(screen.getByText('50 / 50 HP')).toBeTruthy()
+  expect(screen.getByText('10:00')).toBeTruthy()
+  const data = await progressStore.getBossCheckpoint(defaultSubject.id, pack.id)
+  const ids = restore(pack as BossExam, data)!.queues[0]
+  expect(new Set(ids).size).toBe(5)
+  expect(new Set(pack.questions.filter((q) => ids.includes(q.id)).map((q) => q.part)).size).toBe(3)
+})
+
+it('defaults combat fields on legacy checkpoints', () => {
+  const old = start(exam, {})
+  expect(restore(exam, { ...old, shields: undefined, catalystArmed: undefined })).toEqual(old)
+})
+
+it('breaks combo without losing a shield for partial credit and clamps shields on a miss', async () => {
+  const { default: pack } = await import('../../../../../public/data/chem/boss-exams/bac-ninh-2025-0304.json')
+  const full = pack as BossExam
+  const q = full.questions.find((item) => item.type === 'true_false')!
+  const run = { ...start(full, { part: 2 }), streak: 3 }
+  const miss = Object.fromEntries(q.statements.map((s) => [s.label, !s.isTrue])) as Record<
+    'a' | 'b' | 'c' | 'd',
+    boolean
+  >
+  const partial = submit(run, full, q, { ...miss, a: !miss.a })
+  expect(partial).toMatchObject({ shields: 5, streak: 0 })
+  expect(submit({ ...run, shields: 0 }, full, q, miss).shields).toBe(0)
+})
+
+it('persists the sound preference between arenas', async () => {
+  const view = render(launch)
+  fireEvent.click(await screen.findByText('Boss I'))
+  fireEvent.click(screen.getByLabelText('Tắt âm thanh'))
+  expect(localStorage.getItem('biochemx:v1:ui:sfx')).toBe('off')
+  view.unmount()
+  render(launch)
+  fireEvent.click(await screen.findByText('Boss I'))
+  fireEvent.click(screen.getByLabelText('Bật âm thanh'))
+  expect(localStorage.getItem('biochemx:v1:ui:sfx')).toBe('on')
 })

@@ -5,7 +5,7 @@ main:has(.arena) { padding-block: 16px }
 .boss h1 { font-size: clamp(24px, 4vw, 36px) }
 .boss h2 { font-size: clamp(19px, 2vw, 24px) }
 .boss small { color: var(--text-secondary); font-size: 14px }
-.boss :is(.line, a, button:not(.science-thumbnail,.science-dialog button)) {
+.boss :is(.line, a, button:where(:not(.science-thumbnail,.science-dialog button))) {
   display: flex;
   gap: 8px;
   align-items: center;
@@ -13,7 +13,7 @@ main:has(.arena) { padding-block: 16px }
 .boss .line { flex-wrap: wrap }
 .boss svg { flex: none }
 .boss :is(a,button,input) { min-width: 44px; min-height: 44px; max-width: 100% }
-.boss :is(button:not(.science-thumbnail,.science-dialog button),input), .boss .resume {
+.boss :is(button:where(:not(.science-thumbnail,.science-dialog button)),input), .boss .resume {
   padding: 10px 14px;
   border: 1px solid var(--border-strong);
   border-radius: 12px;
@@ -81,3 +81,106 @@ main:has(.arena) { padding-block: 16px }
 .boss .choice[aria-pressed=true], .boss .option[aria-pressed=true] { box-shadow: inset 0 0 0 1px currentColor }
 .boss .qmap button:focus-visible { outline: 3px dashed var(--accent-primary) }
 .boss h1[tabindex] { scroll-margin-top: 14rem }
+
+.boss .raid-modes, .boss .combat { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+.boss button.raid, .boss .seal {
+  color: var(--accent-success);
+  border: 1px solid currentColor;
+  background: var(--accent-success-soft);
+  justify-content: center;
+}
+.boss .combat { grid-template-columns: clamp(108px, 16vw, 170px) 1fr; align-items: center }
+.boss .readings { display: grid; gap: 8px }
+.boss .specimen {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  color: var(--accent-primary);
+  background: radial-gradient(circle, var(--soft), transparent 70%);
+}
+.boss .specimen > svg { width: 100%; max-width: 152px; overflow: visible }
+.specimen .nucleus { fill: var(--accent-success) }
+.overheat .nucleus { fill: var(--accent-danger) }
+.offline .machine { color: var(--text-secondary); opacity: .5 }
+.offline .nucleus { fill: var(--bg-surface-muted) }
+.boss .seal, .boss .heat {
+  padding: 4px 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 800;
+}
+.specimen b { font-size: 14px; margin-top: -5px }
+.boss .heat {
+  background: var(--accent-amber-soft);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-amber);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent-danger) 28%, transparent);
+}
+.specimen .damage {
+  position: absolute;
+  top: 12%;
+  z-index: 1;
+  width: max-content;
+  max-width: 160%;
+  left: 0;
+  padding: 4px 8px;
+  background: var(--bg-surface);
+  color: var(--accent-danger);
+  font-size: 17px;
+  font-weight: 900;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 currentColor;
+  pointer-events: none;
+}
+.boss .armor { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px; color: var(--accent-success); font-weight: 700 }
+.boss .armor svg:first-child { margin-left: 5px }
+.boss .readings .wrong { padding: 8px 12px; border-radius: 3px 14px 14px }
+.boss .phase-clear { padding-block: 12px; border-top: 3px solid var(--accent-success) }
+.boss .phase-clear h2, .boss .phase-stats { color: var(--accent-success) }
+.boss .phase-stats b { padding: 8px; border-radius: 8px; background: var(--accent-success-soft) }
+.boss button.skill {
+  --stripe: var(--subject-chem);
+  flex-wrap: wrap;
+  font-weight: 700;
+  border-top: 4px solid var(--stripe);
+  box-shadow: 0 3px 0 var(--border-subtle);
+}
+.boss .skill small { flex-basis: 100%; font-weight: 400; font-size: 13px }
+.boss .skill.firstStepHint { --stripe: var(--accent-success) }
+.boss .skill.skip { --stripe: var(--accent-danger) }
+.boss .skill.catalyst { --stripe: var(--accent-amber) }
+.boss button.skill[aria-pressed=true] {
+  background: var(--accent-amber-soft);
+  color: var(--text-primary);
+  border-color: var(--stripe);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--stripe) 40%, transparent);
+}
+.boss .skill:enabled:active { box-shadow: none }
+@media (max-width: 600px) {
+  .boss .raid-modes { grid-template-columns: 1fr }
+  .boss .combat { gap: 8px; grid-template-columns: 96px 1fr }
+  .boss .armor { font-size: 13px }
+  .specimen b { font-size: 12px }
+  .boss .readings h2 { font-size: 16px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boss .skill:enabled:active { transform: translateY(3px) }
+  .specimen:not(.offline) .orbit { transform-origin: 60px 60px; animation: lab-spin 16s linear infinite }
+  .specimen:not(.offline) .voltage { animation: lab-spark 1.6s steps(2) infinite }
+  .overheat .nucleus { animation: lab-heat 1s ease-in-out infinite alternate }
+  .boss .recoil { animation: lab-recoil .32s ease-out }
+  .boss .impact { transform-origin: center; animation: lab-impact .42s ease-out forwards }
+  .boss .damage { animation: lab-rise 1.25s ease-out forwards }
+  .boss .phase-clear { animation: lab-arrive .3s ease-out }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boss .hp i { transition: none }
+  .boss .damage, .boss .impact { display: none }
+}
+@keyframes lab-spin { to { transform: rotate(360deg) } }
+@keyframes lab-spark { 45%, 55% { transform: translateY(4px); opacity: .55 } }
+@keyframes lab-heat { to { filter: drop-shadow(0 0 6px var(--accent-danger)); fill: var(--accent-amber) } }
+@keyframes lab-recoil { 20% { transform: translateX(-6px) rotate(-4deg) } 45% { transform: translateX(5px) } 70% { transform: translateX(-2px) } }
+@keyframes lab-impact { from { transform: scale(.5) } to { transform: scale(1.1); opacity: 0 } }
+@keyframes lab-rise { from { transform: translateY(30px) } 70% { opacity: 1 } to { transform: translateY(-20px); opacity: 0 } }
+@keyframes lab-arrive { from { opacity: .5; transform: translateY(8px) } }

@@ -6,6 +6,10 @@ import {
   Circle,
   CircleDashed,
   Flame,
+  FlaskConical,
+  Shield,
+  Volume2,
+  VolumeX,
   Lightbulb,
   Pause,
   Play,
@@ -19,20 +23,30 @@ import type { BossExam } from '../../../domain/schemas'
 import { gradeBossQuestion, summarizeBossRun, type BossAnswer } from '../../../domain/scoring/bossScoring'
 import { progressStore } from '../../../services'
 import type { SubjectConfig } from '../../../subjects/types'
-import { clock, hp, number, phases, start, submit, type Run, type Skill } from './run'
+import { BossVisual, taunt } from './BossVisual'
+import { isMuted, setMuted, playSfx } from './sfx'
+import { duration, clock, hp, number, phases, start, submit, type Run, type Skill } from './run'
 import { correct, Prompt, Question, type Notes } from './Question'
 import { Summary } from './Summary'
 
 const skills = [
-  ['trapHint', 'Soi bẫy', ScanEye],
-  ['firstStepHint', 'Mở khóa dòng đầu', Lightbulb],
-  ['skip', 'Bỏ qua chiến thuật', SkipForward],
+  ['trapHint', 'Soi bẫy', ScanEye, 'Phát hiện bẫy trong đề'],
+  ['firstStepHint', 'Mở khóa dòng đầu', Lightbulb, 'Xem bước giải đầu tiên'],
+  ['skip', 'Bỏ qua chiến thuật', SkipForward, 'Đưa câu này về cuối'],
+  ['catalyst', 'Xúc Tác ×2', FlaskConical, 'Nhân đôi sát thương câu này'],
 ] as const
 
 type Props = { subject: SubjectConfig; exam: BossExam; initial: Run; choose: () => void }
 
 export function BossArena({ subject, exam, initial, choose }: Props) {
   const [run, setRun] = useState(initial)
+  const [silent, setSilent] = useState(isMuted)
+  const [impact, setImpact] = useState<string>()
+  useEffect(() => {
+    if (!impact) return
+    const timer = window.setTimeout(() => setImpact(undefined), 1300)
+    return () => window.clearTimeout(timer)
+  }, [impact])
   const [paused, setPaused] = useState(false)
   const [reference, setReference] = useState(false)
   const [finished, setFinished] = useState(false)
@@ -40,6 +54,7 @@ export function BossArena({ subject, exam, initial, choose }: Props) {
   const [notes, setNotes] = useState<Record<string, Notes>>({})
   const [expanded, setExpanded] = useState(false)
   const recorded = useRef(false)
+  const combat = useRef<HTMLDivElement>(null)
   const sheet = useRef<HTMLElement>(null)
   const { current, queues, answers, hits, used, seconds, streak } = run
   const bosses = useMemo(() => phases(exam, run.mode), [exam, run.mode])
@@ -64,6 +79,13 @@ export function BossArena({ subject, exam, initial, choose }: Props) {
   const max = queue.length * 10
   const cleared = queues.filter((ids) => !hp(run, ids)).length
   const done = finished || seconds === 0
+  const interlude =
+    !run.mode.part && queue.every((id) => hits[id]) && queues[index + 1]?.some((id) => !hits[id])
+  const counter = hit && grade.baseDamage === 0
+  const critical = hit?.multiplier > 1
+  const boosted = used.catalyst === current
+  const suffix = boosted ? (critical ? ' SIÊU CHÍ MẠNG!' : ' XÚC TÁC!') : critical ? ' CHÍ MẠNG!' : ''
+  const popup = impact === current && hit?.damage ? '-' + number(hit.damage) + suffix : undefined
   const active = pending.length > 0 && !paused && !done
 
   useEffect(() => {
@@ -95,23 +117,36 @@ export function BossArena({ subject, exam, initial, choose }: Props) {
   }, [run, done, subject, exam, questions, answers, cleared])
 
   function move(id: string) {
-    setRun({ ...run, current: id })
+    if (id === current) return
+    setImpact(undefined)
+    setRun({ ...run, current: id, catalystArmed: false })
     setExpanded(false)
   }
   useEffect(() => {
-    sheet.current?.focus({ preventScroll: true })
-    sheet.current?.closest('main')?.scrollIntoView?.()
-  }, [current, done])
+    if (done) return
+    const target = interlude ? combat.current : sheet.current
+    target?.focus({ preventScroll: true })
+    target?.closest('main')?.scrollIntoView?.()
+  }, [current, done, interlude])
 
   useEffect(() => {
-    if (hit) sheet.current?.querySelector('[role=status]')?.scrollIntoView?.({ block: 'nearest' })
-  }, [hit])
+    if (hit && !interlude)
+      sheet.current?.querySelector('[role=status]')?.scrollIntoView?.({ block: 'nearest' })
+  }, [hit, interlude])
 
   function action() {
     if (hit) {
       if (pending.length) move(pending[0])
       else setFinished(true)
-    } else if (ready) setRun(submit(run, exam, q, value))
+    } else if (ready) {
+      const next = submit(run, exam, q, value)
+      const strike = next.hits[current]
+      const phaseEnd = queue.every((id) => next.hits[id])
+      playSfx(!strike.damage ? 'counter' : strike.multiplier > 1 || run.catalystArmed ? 'crit' : 'hit')
+      if (phaseEnd && ((!run.mode.part && queues[index + 1]) || !hp(next, queue))) playSfx('bossClear')
+      setImpact(current)
+      setRun(next)
+    }
   }
   function change(answer: BossAnswer) {
     setDrafts({ ...drafts, [current]: answer })
@@ -147,8 +182,14 @@ export function BossArena({ subject, exam, initial, choose }: Props) {
   })
 
   function useCard(skill: Skill) {
+    playSfx('card')
+    if (skill === 'catalyst') {
+      setRun({ ...run, catalystArmed: !run.catalystArmed })
+      return
+    }
     const next = { ...run, used: { ...used, [skill]: current } }
     if (skill === 'skip') {
+      next.catalystArmed = false
       next.queues = queues.map((ids) =>
         ids === queue ? [...ids.filter((id) => id !== current), current] : ids,
       )
@@ -165,9 +206,10 @@ export function BossArena({ subject, exam, initial, choose }: Props) {
         questions={questions}
         run={run}
         cleared={cleared}
-        elapsed={start(exam, run.mode).seconds - seconds}
+        elapsed={duration(exam, questions.length, run.mode) - seconds}
         choose={choose}
         retry={() => {
+          setImpact(undefined)
           recorded.current = false
           setDrafts({})
           setNotes({})
@@ -187,6 +229,16 @@ export function BossArena({ subject, exam, initial, choose }: Props) {
             <ArrowLeft />
             Danh sách đề
           </a>
+          <button
+            aria-label={silent ? 'Bật âm thanh' : 'Tắt âm thanh'}
+            onClick={() => {
+              setMuted(!silent)
+              setSilent(!silent)
+              playSfx('card')
+            }}
+          >
+            {silent ? <VolumeX /> : <Volume2 />}
+          </button>
           <button disabled={paused} onClick={() => setReference(true)}>
             <BookOpen />
             Bảng Tra Cứu
@@ -200,32 +252,81 @@ export function BossArena({ subject, exam, initial, choose }: Props) {
             {clock(seconds)}
           </button>
         </div>
-        <h2>
-          Boss {index + 1}/{bosses.length} · {boss.name.replace(/^Boss [IVX\d]+:\s*/i, '')}
-        </h2>
-        <div className="line">
-          <strong className="font-lab-mono">
-            {number(health)} / {max} HP
-          </strong>
-          {!health && queue.some((id) => !hits[id]) && <b>Overkill</b>}
-          <span className={'tag line ' + (streak >= 3 ? 'hot' : '')}>
-            <Flame />
-            Combo {streak >= 3 && '×1.5 · '}
-            {streak}
-          </span>
-        </div>
-        <div
-          key={boss.id}
-          className="hp"
-          role="meter"
-          aria-label="HP Boss"
-          aria-valuenow={health}
-          aria-valuemin={0}
-          aria-valuemax={max}
-          style={{ backgroundSize: 100 / queue.length + '% 100%' }}
-        >
-          <i style={{ width: (100 * health) / max + '%' }} />
-          <i style={{ width: (100 * health) / max + '%' }} />
+        <div ref={combat} tabIndex={-1} className={interlude ? 'combat phase-clear' : 'combat'}>
+          <BossVisual theme={boss.theme} health={interlude ? 0 : health} max={max} popup={popup} />
+          <div className="readings">
+            {interlude ? (
+              <>
+                <h2>ĐÃ HẠ GỤC {boss.name}</h2>
+                <div className="line phase-stats">
+                  <b>
+                    {
+                      queue.filter(
+                        (id) => gradeBossQuestion(byId.get(id)!, answers[id], exam.scoring).isFullyCorrect,
+                      ).length
+                    }
+                    /{queue.length} câu đúng
+                  </b>
+                  <b>{number(queue.reduce((sum, id) => sum + hits[id].damage, 0))} sát thương gây ra</b>
+                  <b>{run.shields}/5 khiên còn lại</b>
+                </div>
+                <button className="primary" disabled={paused} onClick={action}>
+                  Tiến vào Boss tiếp theo →
+                </button>
+              </>
+            ) : (
+              <>
+                <h2>
+                  Boss {index + 1}/{bosses.length} · {boss.name.replace(/^Boss [IVX\d]+:\s*/i, '')}
+                </h2>
+
+                <div className="line">
+                  <strong className="font-lab-mono">
+                    {number(health)} / {max} HP
+                  </strong>
+                  {!health && queue.some((id) => !hits[id]) && <b>Overkill</b>}
+                  <span className={'tag line ' + (streak >= 3 ? 'hot' : '')}>
+                    <Flame />
+                    Combo {streak >= 3 && '×1.5 · '}
+                    {streak}
+                  </span>
+                </div>
+                <div
+                  key={boss.id}
+                  className="hp"
+                  role="meter"
+                  aria-label="HP Boss"
+                  aria-valuenow={health}
+                  aria-valuemin={0}
+                  aria-valuemax={max}
+                  style={{ backgroundSize: 100 / queue.length + '% 100%' }}
+                >
+                  <i style={{ width: (100 * health) / max + '%' }} />
+                  <i style={{ width: (100 * health) / max + '%' }} />
+                </div>
+              </>
+            )}
+            <div className="line">
+              <span className={'armor ' + (counter && impact === current ? 'recoil' : '')}>
+                Khiên bảo hộ · {run.shields}/5
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <Shield
+                    aria-hidden
+                    key={n}
+                    size={18}
+                    fill={n <= run.shields ? 'currentColor' : 'none'}
+                    opacity={n <= run.shields ? 1 : 0.35}
+                  />
+                ))}
+              </span>
+              {run.catalystArmed && <b className="tag hot">Xúc Tác ×2 đang nạp!</b>}
+            </div>
+            {counter && (
+              <div className="notice wrong" role="alert">
+                {taunt(boss.theme)}
+              </div>
+            )}
+          </div>
         </div>
       </section>
       {reference && (
@@ -234,12 +335,13 @@ export function BossArena({ subject, exam, initial, choose }: Props) {
       {paused ? (
         <h2 className="panel">Đã tạm dừng</h2>
       ) : (
-        <div className="battle">
+        <div className={interlude ? undefined : 'battle'}>
           <article ref={sheet} tabIndex={-1} className="panel stack sheet">
             <Prompt q={q} subject={subject.id} />
             {skills.map(
               ([skill, label]) =>
                 skill !== 'skip' &&
+                skill !== 'catalyst' &&
                 used[skill] === current && (
                   <div className="notice" key={skill}>
                     <b>{label}</b>
@@ -271,86 +373,102 @@ export function BossArena({ subject, exam, initial, choose }: Props) {
                 <ChemText text={q.explanation} />
               </div>
             )}
-            <button className="primary" disabled={!hit && !ready} onClick={action}>
-              {!hit ? 'Chốt đáp án' : pending.length ? 'Câu tiếp theo' : 'Xem tổng kết'}
-            </button>
+            {!interlude && (
+              <button className="primary" disabled={!hit && !ready} onClick={action}>
+                {!hit ? 'Chốt đáp án' : pending.length ? 'Câu tiếp theo' : 'Xem tổng kết'}
+              </button>
+            )}
           </article>
-          <aside className="panel stack">
-            <button className="compact" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-              Kỹ năng & bản đồ · {boss.questionIds.indexOf(current) + 1}/{queue.length}
-            </button>
-            <div className={'stack tactics ' + (expanded ? 'expanded' : '')}>
-              <h3>Kỹ năng · Mỗi thẻ một lần</h3>
-              {skills.map(([skill, label, Icon]) => {
-                const unavailable = skill === 'skip' ? queue.filter((id) => !hits[id]).length < 2 : !q[skill]
-                const reason = used[skill]
-                  ? 'Đã dùng'
-                  : hit
-                    ? 'Đã chốt đáp án'
-                    : unavailable
-                      ? skill === 'skip'
-                        ? 'Chỉ còn một câu'
-                        : 'Câu này không có gợi ý'
-                      : ''
-                return (
-                  <button key={skill} title={reason} disabled={!!reason} onClick={() => useCard(skill)}>
-                    <Icon />
-                    {label}
-                    {used[skill] && <Check />}
-                  </button>
-                )
-              })}
-              <h3>Bản đồ câu hỏi</h3>
-              <div className="qmap">
-                {boss.questionIds.map((id, i) => {
-                  const item = byId.get(id)!
-                  const g = gradeBossQuestion(item, answers[id], exam.scoring)
-                  const [Icon, status, tone] = !hits[id]
-                    ? ([Circle, 'Chưa làm', ''] as const)
-                    : g.isFullyCorrect
-                      ? ([Check, 'Đúng', 'right'] as const)
-                      : g.baseDamage
-                        ? ([CircleDashed, 'Đúng một phần', 'hot'] as const)
-                        : ([X, 'Sai', 'wrong'] as const)
-                  const label = item.numberLabel + ' · ' + status + (id === current ? ' · Đang xem' : '')
+          {!interlude && (
+            <aside className="panel stack">
+              <button className="compact" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+                Kỹ năng & bản đồ · {boss.questionIds.indexOf(current) + 1}/{queue.length}
+              </button>
+              <div className={'stack tactics ' + (expanded ? 'expanded' : '')}>
+                <h3>Kỹ năng · Mỗi thẻ một lần</h3>
+                {skills.map(([skill, label, Icon, subtitle]) => {
+                  const unavailable =
+                    skill === 'skip'
+                      ? queue.filter((id) => !hits[id]).length < 2
+                      : skill !== 'catalyst' && !q[skill]
+                  const reason = used[skill]
+                    ? 'Đã dùng'
+                    : hit
+                      ? 'Đã chốt đáp án'
+                      : unavailable
+                        ? skill === 'skip'
+                          ? 'Chỉ còn một câu'
+                          : 'Câu này không có gợi ý'
+                        : ''
                   return (
                     <button
-                      key={id}
-                      className={tone}
-                      aria-current={id === current}
+                      key={skill}
+                      className={'skill ' + skill}
                       aria-label={label}
-                      title={label}
-                      onClick={() => move(id)}
+                      aria-pressed={skill === 'catalyst' ? run.catalystArmed : undefined}
+                      title={reason}
+                      disabled={!!reason}
+                      onClick={() => useCard(skill)}
                     >
-                      {i + 1}
-                      <Icon size={13} />
+                      <Icon />
+                      {label}
+                      <small>{reason || subtitle}</small>
+                      {used[skill] && <Check />}
                     </button>
                   )
                 })}
+                <h3>Bản đồ câu hỏi</h3>
+                <div className="qmap">
+                  {boss.questionIds.map((id, i) => {
+                    const item = byId.get(id)!
+                    const g = gradeBossQuestion(item, answers[id], exam.scoring)
+                    const [Icon, status, tone] = !hits[id]
+                      ? ([Circle, 'Chưa làm', ''] as const)
+                      : g.isFullyCorrect
+                        ? ([Check, 'Đúng', 'right'] as const)
+                        : g.baseDamage
+                          ? ([CircleDashed, 'Đúng một phần', 'hot'] as const)
+                          : ([X, 'Sai', 'wrong'] as const)
+                    const label = item.numberLabel + ' · ' + status + (id === current ? ' · Đang xem' : '')
+                    return (
+                      <button
+                        key={id}
+                        className={tone}
+                        aria-current={id === current}
+                        aria-label={label}
+                        title={label}
+                        onClick={() => move(id)}
+                      >
+                        {i + 1}
+                        <Icon size={13} />
+                      </button>
+                    )
+                  })}
+                </div>
+                <div className="legend">
+                  <span>
+                    <Circle />
+                    Chưa làm
+                  </span>
+                  <span>
+                    <Check />
+                    Đúng
+                  </span>
+                  <span>
+                    <CircleDashed />
+                    Đúng một phần
+                  </span>
+                  <span>
+                    <X />
+                    Sai
+                  </span>
+                </div>
+                <small>
+                  Đã chốt {questions.length - pending.length}/{questions.length} câu
+                </small>
               </div>
-              <div className="legend">
-                <span>
-                  <Circle />
-                  Chưa làm
-                </span>
-                <span>
-                  <Check />
-                  Đúng
-                </span>
-                <span>
-                  <CircleDashed />
-                  Đúng một phần
-                </span>
-                <span>
-                  <X />
-                  Sai
-                </span>
-              </div>
-              <small>
-                Đã chốt {questions.length - pending.length}/{questions.length} câu
-              </small>
-            </div>
-          </aside>
+            </aside>
+          )}
         </div>
       )}
     </div>

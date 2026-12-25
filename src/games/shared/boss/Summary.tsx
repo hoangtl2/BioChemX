@@ -37,6 +37,9 @@ export function Summary({
         <h1 tabIndex={-1} ref={heading}>
           {run.seconds ? 'Tổng kết' : 'Hết giờ'} · Hạng {score.rank}
         </h1>
+        {run.shields === 5 && questions.every((q) => run.hits[q.id]) && (
+          <strong className="seal">Hạ Boss không trầy xước (Flawless)</strong>
+        )}
         <h2 className="font-lab-mono">
           {number(score.totalScore)} / {number(score.maxPossibleScore)} điểm
           {score.isFull20Scale ? (
