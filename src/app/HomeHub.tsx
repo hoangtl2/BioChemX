@@ -38,7 +38,7 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
         ...exam, resume: !!(await progressStore.getBossCheckpoint(id, exam.id)),
       })))
       if (active) setExams(list)
-    }).catch(err => { if (active) setError(err.message) })
+    }).catch(() => { if (active) setError('Không thể tải danh sách đề.') })
     return () => { active = false }
   }, [id, attempt])
 
@@ -46,39 +46,44 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
     <div className="bench">
       {boss && <section className="panel feature">
         <Illustration game="boss"/>
-        <div className="eyebrow font-lab-mono"><Swords size={19}/> Luyện đề · {subject.name}</div>
+        <div className="eyebrow"><Swords aria-hidden="true" size={19}/> Luyện đề · {subject.name}</div>
         <h1>{boss.title}</h1>
         <p>{boss.description}</p>
         {error && <div role="alert">{error} <button onClick={() => retry(n => n + 1)}>Thử lại</button></div>}
         {!error && !exams && <p role="status">Đang tải danh sách đề…</p>}
         {exams?.length === 0 && <p className="empty">Chưa có đề thi cho môn này.</p>}
         {exams?.map(e => <a className="exam" key={e.id} href={base + 'boss/' + e.id}>
-          {e.resume ? 'Tiếp tục đề' : 'Mở đề'} · {e.title}<ArrowRight size={18}/>
+          {e.resume ? 'Tiếp tục đề' : 'Mở đề'}
+          <span className="exam-title">{e.title}</span>
+          <span aria-hidden="true" className={e.resume ? 'badge resume' : 'badge'}>
+            {e.resume ? 'Tiếp tục' : 'Mở đề'}
+          </span>
+          <ArrowRight aria-hidden="true" size={18}/>
         </a>)}
-        <a className="primary" href={base + 'boss'}>Vào đấu trường Boss <ArrowRight size={19}/></a>
+        <a className="primary" href={base + 'boss'}>Vào đấu trường Boss <ArrowRight aria-hidden="true" size={19}/></a>
       </section>}
       <aside className="panel stats">
-        <h2><ChartNoAxesColumn/>Tiến Độ Cá Nhân</h2>
+        <h2><ChartNoAxesColumn aria-hidden="true"/>Tiến độ cá nhân</h2>
         <dl>
-          <div><dt><Crosshair/>Boss đã hạ</dt><dd>{stats?.bossesCleared ?? '–'}</dd></div>
-          <div><dt><Trophy/>Điểm Boss cao nhất</dt><dd>{stats?.bossBest.toLocaleString('vi-VN') ?? '–'}</dd></div>
-          <div><dt><ListChecks/>Tổng bài luyện nhanh đã hoàn thành</dt>
+          <div><dt><Crosshair aria-hidden="true"/>Boss đã hạ</dt><dd>{stats?.bossesCleared ?? '–'}</dd></div>
+          <div><dt><Trophy aria-hidden="true"/>Điểm Boss cao nhất</dt><dd>{stats?.bossBest.toLocaleString('vi-VN') ?? '–'}</dd></div>
+          <div><dt><ListChecks aria-hidden="true"/>Tổng bài luyện nhanh đã hoàn thành</dt>
             <dd>{stats ? [stats.detectiveBest, stats.impostorBest, stats.dominoBest, stats.memoryBest,
               stats.electrochemBest, stats.equilibriumBest].reduce((n, best) => n + Object.keys(best).length, 0) : '–'}</dd>
           </div>
-          <div><dt><Flame/>Chuỗi ngày ôn</dt><dd>{stats?.streak ?? '–'}</dd></div>
+          <div><dt><Flame aria-hidden="true"/>Chuỗi ngày ôn</dt><dd>{stats?.streak ?? '–'}</dd></div>
         </dl>
       </aside>
     </div>
-    <h2 className="rack-title"><Zap/>Phòng Thí Nghiệm Nhanh</h2>
+    <h2 className="rack-title"><Zap aria-hidden="true"/>Luyện nhanh</h2>
     <div className="rack">
       {games.filter(g => g.id !== 'boss').map(game =>
         <a key={game.id} className={'panel quick ' + game.id} href={base + game.id}>
-          <Illustration game={game.id}/>
+          <div className="vessel"><Illustration game={game.id}/></div>
           <div>
             {counts && game.id !== 'boss' && <small>{counts[game.id]} gói bài</small>}
             <h3>{game.title}</h3><p>{game.description}</p>
-            <span>Vào phòng <ArrowRight size={17}/></span>
+            <span>Vào phòng <ArrowRight aria-hidden="true" size={17}/></span>
           </div>
         </a>)}
     </div>
