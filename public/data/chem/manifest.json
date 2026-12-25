@@ -25,7 +25,7 @@
       "title": "Sáu chuỗi chuyển hóa Hóa 12"
     }
   ],
-  "memoryPacks": [],
+  "memoryPacks": [{ "id": "chem12-cards", "title": "Thẻ ghi nhớ Hóa học 12" }],
   "electrochemPacks": [],
   "equilibriumPacks": []
 }

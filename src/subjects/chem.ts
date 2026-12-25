@@ -13,5 +13,6 @@ export const chem: SubjectConfig = {
     { id: 'detective', label: 'Thám Tử', title: 'Thám Tử Phòng Lab', description: 'Đọc phổ, chọn thuốc thử và tìm tên chất trong lọ mất nhãn.' },
     { id: 'impostor', label: 'Kẻ Mạo Danh', title: 'Tìm Kẻ Mạo Danh', description: 'Đóng vai giám khảo, khoanh lỗi sai và sửa lại lời giải.' },
     { id: 'domino', label: 'Domino', title: 'Domino Chuỗi Phản Ứng', description: 'Chọn tác nhân, tránh bẫy và nối từng mắt xích phản ứng.' },
+    { id: 'memory', label: 'Phản Xạ', title: 'Phản Xạ Chớp Nhoáng', description: 'Lật thẻ 3D ghép màu kết tủa, phức chất, ngọn lửa và tên IUPAC trong 60–90 giây.' },
   ],
 }

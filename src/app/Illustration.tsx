@@ -3,7 +3,13 @@ import type { GameId } from '../subjects/types'
 export function Illustration({ game }: { game: GameId }) {
   return <svg className="art" viewBox="0 0 180 180" aria-hidden="true" fill="none"
     stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    {game === 'domino' ? <>
+    {game === 'memory' ? <>
+      {[ -1, 1 ].map(side => <g key={side} transform={`translate(${90 + side * 34} 92) rotate(${side * 13})`}>
+        <rect x="-33" y="-47" width="66" height="94" rx="10" fill="var(--bg-surface)"/>
+        <path d="M5 -25 -16 4H-3L-6 25 16 -5H3Z" fill="currentColor"/>
+      </g>)}
+      <path d="M90 14V29M67 20l8 12m38-12-8 12M82 159h16"/>
+    </> : game === 'domino' ? <>
       <circle cx="90" cy="90" r="77" strokeDasharray="2 9"/>
       {[0, 1, 2].map(i => <g key={i} transform={`translate(${32+i*42} ${50+i*8}) rotate(${i*12} 16 74)`}>
         <rect width="32" height="74" rx="6" fill="var(--bg-surface)"/>

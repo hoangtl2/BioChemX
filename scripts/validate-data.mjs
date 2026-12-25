@@ -55,6 +55,20 @@ function images(value, subject) {
   }
 }
 
+function memory(data) {
+  check(entries(data.decks, 'decks').length, 'Thiếu bộ thẻ')
+  for (const deck of data.decks) {
+    check(text(deck.title) && text(deck.topic) && [60, 90].includes(deck.timeLimitSec), deck.id + ': sai thông tin bộ thẻ')
+    check(entries(deck.pairs, 'pairs').length >= 6, deck.id + ': cần ít nhất 6 cặp')
+    for (const { id, left, right, fact } of deck.pairs) {
+      check(text(fact) && [left, right].every(face => text(face?.text)
+        && (face.subtext === undefined || text(face.subtext))), id + ': thiếu nội dung thẻ')
+      const color = right.colorHex
+      check(color === undefined || (text(color) && /^#[0-9a-f]{6}$/i.test(color)), id + ': sai mã màu')
+    }
+  }
+}
+
 function domino(data) {
   for (const chain of entries(data.chains, 'chains')) {
     const { id, steps, startSpecies, targetSpecies } = chain
@@ -84,6 +98,7 @@ function pack(data, entry, subject, kind) {
   check(text(data.title) && Array.isArray(data.topicTags) && data.topicTags.every(text)
     && text(data.updatedAt) && Number.isFinite(Date.parse(data.updatedAt)), 'Kiểm tra title, topicTags, updatedAt')
   images(data, subject)
+  if (kind === 'memoryPacks') return memory(data)
   if (kind === 'dominoPacks') return domino(data)
   if (kind in optionalFolders) return
   if (kind !== 'bossExams') {

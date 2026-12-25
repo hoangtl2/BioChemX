@@ -208,3 +208,19 @@ export interface DominoChain extends PackEntry {
 export interface DominoPack extends PackBase {
   chains: DominoChain[]
 }
+
+interface MemoryFace { text: string; subtext?: string }
+export interface MemoryPair {
+  id: string
+  left: MemoryFace
+  right: MemoryFace & { colorHex?: string }
+  fact: string
+}
+export interface MemoryDeck extends PackEntry {
+  topic: string
+  timeLimitSec: 60 | 90
+  pairs: MemoryPair[]
+}
+export interface MemoryPack extends PackBase {
+  decks: MemoryDeck[]
+}

@@ -1,14 +1,15 @@
 import type {
-  BossExam, DominoPack, DetectivePack, ImpostorPack, SubjectManifest as Manifest, ProgressSnapshot as Snapshot,
+  BossExam, MemoryPack, DominoPack, DetectivePack, ImpostorPack, SubjectManifest as Manifest, ProgressSnapshot as Snapshot,
 } from '../domain/schemas'
 export type { Manifest, Snapshot }
 export type { PackEntry } from '../domain/schemas'
-export type Pack = BossExam | DetectivePack | ImpostorPack | DominoPack
+export type Pack = BossExam | DetectivePack | ImpostorPack | DominoPack | MemoryPack
 import type { GameId, SubjectId, SubjectInfo } from '../subjects/types'
 
 export interface ContentRepository {
   getSubjects(): Promise<SubjectInfo[]>
   getManifest(subjectId: SubjectId): Promise<Manifest>
+  getMemoryPack(subjectId: SubjectId, packId: string): Promise<MemoryPack>
   getDominoPack(subjectId: SubjectId, packId: string): Promise<DominoPack>
   getBossExam(subjectId: SubjectId, examId: string): Promise<BossExam>
   getDetectivePack(subjectId: SubjectId, packId: string): Promise<DetectivePack>

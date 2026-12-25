@@ -15,7 +15,8 @@ afterEach(() => {
 
 it('routes only registered games and checks all six pipelines and formulas', () => {
   expect(parseHash('#/chem/domino').page).toBe('domino')
-  for (const path of ['bio/domino','chem/domino/x','chem/memory','chem/electrochem','chem/equilibrium']) {
+  expect(parseHash('#/chem/memory').page).toBe('memory')
+  for (const path of ['bio/domino','chem/domino/x','chem/memory/x','bio/memory','chem/electrochem','chem/equilibrium']) {
     expect(parseHash('#/'+path).page).toBe('home')
   }
   expect(pack.chains).toHaveLength(6)
