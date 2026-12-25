@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 470" font-family="sans-serif" font-weight="600" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round"><title>Độ tan của KCl và NaCl theo nhiệt độ</title>
+<rect x="1" y="1" width="790" height="468" rx="16" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="2"/>
+<text x="153" y="34" font-size="19" fill="#0F172A">Độ tan (g/100 g H₂O)</text>
+<text x="647" y="449" font-size="19" fill="#0F172A">Nhiệt độ (°C)</text>
+<path d="M475 28h50" stroke="#0B5ED7" stroke-width="3" fill="none" />
+<text x="562" y="35" font-size="20" fill="#0B5ED7">KCl</text>
+<path d="M614 28h50" stroke="#0F766E" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+<text x="701" y="35" font-size="20" fill="#0F766E">NaCl</text>
+<path d="M82 379H732" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="51" y="385" font-size="17" fill="#0F172A">25</text>
+<path d="M82 334H732" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="51" y="340" font-size="17" fill="#0F172A">30</text>
+<path d="M82 289H732" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="51" y="295" font-size="17" fill="#0F172A">35</text>
+<path d="M82 244H732" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="51" y="250" font-size="17" fill="#0F172A">40</text>
+<path d="M82 199H732" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="51" y="205" font-size="17" fill="#0F172A">45</text>
+<path d="M82 154H732" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="51" y="160" font-size="17" fill="#0F172A">50</text>
+<path d="M82 109H732" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="51" y="115" font-size="17" fill="#0F172A">55</text>
+<path d="M82 64H732" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="51" y="70" font-size="17" fill="#0F172A">60</text>
+<path d="M82.0 64V379" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="82.0" y="405" font-size="17" fill="#0F172A">0</text>
+<path d="M147.0 64V379" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="147.0" y="405" font-size="17" fill="#0F172A">10</text>
+<path d="M212.0 64V379" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="212.0" y="405" font-size="17" fill="#0F172A">20</text>
+<path d="M277.0 64V379" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="277.0" y="405" font-size="17" fill="#0F172A">30</text>
+<path d="M342.0 64V379" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="342.0" y="405" font-size="17" fill="#0F172A">40</text>
+<path d="M407.0 64V379" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="407.0" y="405" font-size="17" fill="#0F172A">50</text>
+<path d="M472.0 64V379" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="472.0" y="405" font-size="17" fill="#0F172A">60</text>
+<path d="M537.0 64V379" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="537.0" y="405" font-size="17" fill="#0F172A">70</text>
+<path d="M602.0 64V379" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="602.0" y="405" font-size="17" fill="#0F172A">80</text>
+<path d="M667.0 64V379" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="667.0" y="405" font-size="17" fill="#0F172A">90</text>
+<path d="M732.0 64V379" stroke="#DCE3EE" stroke-width="1.5" fill="none" />
+<text x="732.0" y="405" font-size="17" fill="#0F172A">100</text>
+<path d="M82 54V379H750M76 62l6 -8 6 8M742 373l8 6 -8 6" stroke="#0F172A" stroke-width="2" fill="none" />
+<path d="M82.0 347.5 147.0 316 212.0 291.7 277.0 218.8 537.0 169.3 732.0 94.6" stroke="#0B5ED7" stroke-width="3.5" fill="none" />
+<circle cx="82.0" cy="347.5" r="5" fill="#0B5ED7"/>
+<text x="105.0" y="373.5" font-size="17" fill="#0B5ED7">28,5</text>
+<circle cx="147.0" cy="316" r="5" fill="#0B5ED7"/>
+<text x="147.0" y="342" font-size="17" fill="#0B5ED7">32</text>
+<circle cx="212.0" cy="291.7" r="5" fill="#0B5ED7"/>
+<text x="212.0" y="319.7" font-size="17" fill="#0B5ED7">34,7</text>
+<circle cx="277.0" cy="218.8" r="5" fill="#0B5ED7"/>
+<text x="277.0" y="205.8" font-size="17" fill="#0B5ED7">42,8</text>
+<circle cx="537.0" cy="169.3" r="5" fill="#0B5ED7"/>
+<text x="537.0" y="156.3" font-size="17" fill="#0B5ED7">48,3</text>
+<circle cx="732.0" cy="94.6" r="5" fill="#0B5ED7"/>
+<text x="732.0" y="81.6" font-size="17" fill="#0B5ED7">56,6</text>
+<path d="M82.0 283.6 147.0 282.7 212.0 281.8 277.0 273.7 537.0 266.5 732.0 252.1" stroke="#0F766E" stroke-width="3.5" fill="none" stroke-dasharray="8 6"/>
+<circle cx="82.0" cy="283.6" r="5" fill="#0F766E"/>
+<text x="105.0" y="269.6" font-size="17" fill="#0F766E">35,6</text>
+<circle cx="147.0" cy="282.7" r="5" fill="#0F766E"/>
+<text x="147.0" y="268.7" font-size="17" fill="#0F766E">35,7</text>
+<circle cx="212.0" cy="281.8" r="5" fill="#0F766E"/>
+<text x="212.0" y="267.8" font-size="17" fill="#0F766E">35,8</text>
+<circle cx="277.0" cy="273.7" r="5" fill="#0F766E"/>
+<text x="277.0" y="301.7" font-size="17" fill="#0F766E">36,7</text>
+<circle cx="537.0" cy="266.5" r="5" fill="#0F766E"/>
+<text x="537.0" y="294.5" font-size="17" fill="#0F766E">37,5</text>
+<circle cx="732.0" cy="252.1" r="5" fill="#0F766E"/>
+<text x="732.0" y="280.1" font-size="17" fill="#0F766E">39,1</text>
+</svg>

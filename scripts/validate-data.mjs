@@ -61,10 +61,46 @@ function pack(data, entry, subject, kind) {
   images(data, subject)
   if (kind !== 'bossExams') {
     check(entries(data.cases, 'cases').length, 'Thiếu hồ sơ')
+    if (kind === 'detectivePacks') {
+      const catalog = new Set(entries(data.reagentCatalog, 'reagentCatalog').map(r => r.id))
+      check(catalog.size, 'Thiếu thuốc thử')
+      for (const c of data.cases) {
+        const keys = Object.keys(c.reagents ?? {})
+        check(keys.length === catalog.size && keys.every(id => catalog.has(id)), c.id + ': sai danh sách thuốc thử')
+        check(entries(c.candidateChoices, 'candidateChoices').some(x => x.id === c.correctChoiceId), c.id + ': sai đáp án')
+      }
+    } else {
+      for (const c of data.cases) {
+        const steps = entries(c.steps, 'steps')
+        check(steps.some(s => s.isImpostor === true), c.id + ': thiếu bước sai')
+        for (const step of steps.filter(s => s.isImpostor)) {
+          check(Array.isArray(step.fixOptions) && step.fixOptions.length === 3 && step.fixOptions.every(text)
+            && Number.isInteger(step.correctFixIndex) && step.correctFixIndex >= 0
+            && step.correctFixIndex < step.fixOptions.length, c.id + '/' + step.id + ': sai correctFixIndex hoặc fixOptions')
+        }
+      }
+    }
     return
   }
+  const { part1, part2, part3, part2Curve } = data.scoring ?? {}
+  const positive = n => Number.isFinite(n) && n > 0
+  check([part1, part2, part3].every(positive) && Array.isArray(part2Curve) && part2Curve.length === 4
+    && part2Curve.every((n, i) => positive(n) && (i === 0 || n > part2Curve[i - 1]))
+    && part2Curve[3] === 1, 'Sai trọng số scoring hoặc part2Curve')
   const remaining = new Set(entries(data.questions, 'questions').map(q => q.id))
   check(remaining.size, 'Thiếu câu hỏi')
+  for (const q of data.questions) {
+    check(['mcq', 'true_false', 'short_answer'][q.part - 1] === q.type && [1, 2, 3].includes(q.part), q.id + ': sai loại câu')
+    if (q.part === 1) {
+      check(Array.isArray(q.options) && q.options.length === 4 && q.options.every(text)
+        && Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex < 4, q.id + ': sai options hoặc correctIndex')
+    } else if (q.part === 2) {
+      check(Array.isArray(q.statements) && q.statements.length === 4
+        && q.statements.every((s, i) => s.label === 'abcd'[i] && text(s.text) && typeof s.isTrue === 'boolean'), q.id + ': sai statements')
+    } else {
+      check(Array.isArray(q.acceptedAnswers) && q.acceptedAnswers.length && q.acceptedAnswers.every(text), q.id + ': thiếu đáp án')
+    }
+  }
   for (const boss of entries(data.bosses, 'bosses')) {
     check(Array.isArray(boss.questionIds) && boss.questionIds.length, boss.id + ': thiếu questionIds')
     for (const id of boss.questionIds) check(remaining.delete(id), 'Câu hỏi không tồn tại hoặc trùng: ' + id)

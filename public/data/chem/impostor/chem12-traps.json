@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-traps",
+  "title": "Tìm lỗi sai • Sáu bẫy HSG Hóa 12",
+  "topicTags": [
+    "Điện hóa",
+    "Ester",
+    "Oxi hóa – khử"
+  ],
+  "updatedAt": "2026-12-26",
+  "cases": [
+    {
+      "id": "imp-01",
+      "title": "Bảo vệ đường ống thép",
+      "topic": "Ăn mòn",
+      "problemPrompt": "Nối nguồn một chiều với ống thép và điện cực phụ trong đất ẩm thế nào để hạn chế gỉ?",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Thép mất electron khi Fe hòa tan.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Nối thép với cực dương.",
+          "isImpostor": true,
+          "errorReason": "Cực dương hút electron khỏi thép.",
+          "correctStatement": "Nối thép với cực âm.",
+          "fixOptions": [
+            "Nối cả hai điện cực với cực dương.",
+            "Nối thép với cực âm.",
+            "Để thép cách điện với nguồn."
+          ],
+          "correctFixIndex": 1
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Điện cực phụ nối với cực dương.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Ống được bảo vệ là anode.",
+          "isImpostor": true,
+          "errorReason": "Nguồn cấp electron để phản ứng khử diễn ra trên thép.",
+          "correctStatement": "Thép là cathode.",
+          "fixOptions": [
+            "Thép là cathode.",
+            "Thép là cầu muối.",
+            "Thép luân phiên làm hai cực dưới dòng một chiều."
+          ],
+          "correctFixIndex": 0
+        }
+      ],
+      "takeaway": "Muốn hạn chế Fe nhường electron, hãy cấp electron cho thép."
+    },
+    {
+      "id": "imp-02",
+      "title": "Pin Galvani Cu–Ag",
+      "topic": "Điện hóa",
+      "problemPrompt": "Pin gồm Cu trong \\ce{CuSO4}, Ag trong \\ce{AgNO3} và cầu \\ce{NH4NO3}. Xác định sản phẩm và chiều di chuyển ion.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Ag là cathode, \\ce{Ag^+ + e- -> Ag}.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Tại anode, \\ce{Cu -> Cu^+ + e-}.",
+          "isImpostor": true,
+          "errorReason": "Cặp điện cực đang xét là Cu(II)/Cu.",
+          "correctStatement": "\\ce{Cu -> Cu^{2+} + 2e-}",
+          "fixOptions": [
+            "\\ce{Cu^{2+} + 2e- -> Cu}",
+            "\\ce{Cu -> Cu^{3+} + 3e-}",
+            "\\ce{Cu -> Cu^{2+} + 2e-}"
+          ],
+          "correctFixIndex": 2
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Electron đi qua tải từ Cu đến Ag.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "\\ce{NH4^+} di chuyển về phía anode.",
+          "isImpostor": true,
+          "errorReason": "Dung dịch phía Cu tích thêm điện tích dương.",
+          "correctStatement": "\\ce{NH4^+} về Ag, \\ce{NO3^-} về Cu.",
+          "fixOptions": [
+            "Cả hai ion về Cu.",
+            "\\ce{NH4^+} về Ag, \\ce{NO3^-} về Cu.",
+            "Chỉ electron qua cầu muối."
+          ],
+          "correctFixIndex": 1
+        }
+      ],
+      "takeaway": "Xét dấu điện tích tích lũy trong từng ngăn trước khi chọn chiều ion."
+    },
+    {
+      "id": "imp-03",
+      "title": "Hiệu suất ester hóa",
+      "topic": "Ester",
+      "problemPrompt": "Đun 12 g acetic acid với 4,6 g ethanol, thu 7,04 g ethyl acetate. Tính hiệu suất.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Có 0,20 mol acid và 0,10 mol ethanol.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Tỉ lệ phản ứng acid và alcohol là 1 : 1.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Lượng ester thực tế là 7,04/88 = 0,08 mol.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Theo acid, hiệu suất là 0,08/0,20 = 40%.",
+          "isImpostor": true,
+          "errorReason": "Ethanol giới hạn lượng ester tối đa ở 0,10 mol.",
+          "correctStatement": "Theo ethanol, hiệu suất là 0,08/0,10 = 80%.",
+          "fixOptions": [
+            "Theo tổng số mol ban đầu, hiệu suất là 26,67%.",
+            "Theo lượng ethanol dư, hiệu suất là 20%.",
+            "Theo ethanol, hiệu suất là 0,08/0,10 = 80%."
+          ],
+          "correctFixIndex": 2
+        }
+      ],
+      "takeaway": "Chia số mol mỗi chất cho hệ số phản ứng và chọn giá trị nhỏ nhất."
+    },
+    {
+      "id": "imp-04",
+      "title": "Xà phòng hóa phenyl acetate",
+      "topic": "Ester phenol",
+      "problemPrompt": "Đun 0,10 mol \\ce{CH3COOC6H5} với NaOH dư đến hoàn toàn. Xác định lượng kiềm phản ứng và các muối.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Phân tử có một liên kết ester.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Cắt liên kết ester tạo acetate và phenol ở bước đầu.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Tổng lượng NaOH tiêu thụ là 0,10 mol.",
+          "isImpostor": true,
+          "errorReason": "Phenol mới sinh còn phản ứng với kiềm.",
+          "correctStatement": "Cần 0,20 mol NaOH.",
+          "fixOptions": [
+            "Cần 0,30 mol NaOH.",
+            "Cần 0,05 mol NaOH.",
+            "Cần 0,20 mol NaOH."
+          ],
+          "correctFixIndex": 2
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Sau phản ứng còn phenol tự do và một muối.",
+          "isImpostor": true,
+          "errorReason": "Trong kiềm dư phenol chuyển thành phenolate.",
+          "correctStatement": "Có 0,10 mol mỗi muối \\ce{CH3COONa} và \\ce{C6H5ONa}.",
+          "fixOptions": [
+            "Có 0,10 mol mỗi muối \\ce{CH3COONa} và \\ce{C6H5ONa}.",
+            "Chỉ có sodium phenolate.",
+            "Thu được ethanol và sodium benzoate."
+          ],
+          "correctFixIndex": 0
+        }
+      ],
+      "takeaway": "Kiểm tra nguyên tử gắn trực tiếp với O phía alcohol của ester."
+    },
+    {
+      "id": "imp-05",
+      "title": "Tinh chế đồng trong dung dịch \\ce{CuSO4}",
+      "topic": "Điện phân",
+      "problemPrompt": "Mô tả quá trình chuyển đồng từ tấm đồng thô sang lá đồng tinh khiết.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Nối đồng thô với cực dương của nguồn.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Tại anode, \\ce{Cu^{2+} + 2e- -> Cu}.",
+          "isImpostor": true,
+          "errorReason": "Quá trình ghi trên là sự khử ở cathode.",
+          "correctStatement": "Tại anode, \\ce{Cu -> Cu^{2+} + 2e-}.",
+          "fixOptions": [
+            "Tại anode, \\ce{Cu -> Cu^+ + e-} là phản ứng chính.",
+            "Chỉ nước bị oxi hóa ở anode đồng.",
+            "Tại anode, \\ce{Cu -> Cu^{2+} + 2e-}."
+          ],
+          "correctFixIndex": 2
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Ion đồng(II) nhận electron trên lá đồng tinh khiết.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Nếu chỉ Cu tham gia, mỗi 2 mol electron chuyển 1 mol Cu.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Anode luôn xảy ra oxi hóa, kể cả khi điện phân."
+    },
+    {
+      "id": "imp-06",
+      "title": "Magnetite gặp sulfuric acid",
+      "topic": "Oxi hóa – khử",
+      "problemPrompt": "So sánh phản ứng của \\ce{Fe3O4} với \\ce{H2SO4} loãng và đặc nóng dư, giả sử sản phẩm khử là \\ce{SO2} nếu có.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Một đơn vị oxide có một Fe(II) và hai Fe(III).",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Acid loãng oxi hóa hết Fe(II) thành Fe(III) và giải phóng \\ce{SO2}.",
+          "isImpostor": true,
+          "errorReason": "Acid loãng chỉ hòa tan oxide, bảo toàn cả hai mức oxi hóa.",
+          "correctStatement": "\\ce{Fe3O4 + 4H2SO4 -> FeSO4 + Fe2(SO4)3 + 4H2O}",
+          "fixOptions": [
+            "\\ce{Fe3O4 + 4H2SO4 -> FeSO4 + Fe2(SO4)3 + 4H2O}",
+            "Acid loãng chỉ tạo \\ce{FeSO4}.",
+            "Acid loãng giải phóng \\ce{H2} và chỉ tạo muối Fe(III)."
+          ],
+          "correctFixIndex": 0
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Trong acid đặc nóng, mỗi Fe(II) nhường một electron.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Hai electron khử một S(VI) xuống S(IV).",
+          "isImpostor": false
+        },
+        {
+          "id": "s5",
+          "label": "Bước 5",
+          "text": "\\ce{2Fe3O4 + 10H2SO4 -> 3Fe2(SO4)3 + SO2 + 10H2O}",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Xét nồng độ và nhiệt độ của acid trước khi cân bằng electron."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 546 487" font-family="sans-serif" font-weight="600" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round"><title>Maltose dạng vòng và dạng mở ở đầu khử</title>
+<rect x="1" y="1" width="544" height="485" rx="16" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="2"/>
+<g transform="translate(129 112) rotate(0)">
+<g>
+<path d="M-72 0 -40 -36H23 M50 -26 72 0 40 36H-40L-72 0 M-40 -36V-67M-40 36V6M40 36V67" stroke="#0F172A" stroke-width="3" fill="none" />
+<path d="M-40 36H40" stroke="#0F172A" stroke-width="5" fill="none" />
+<path d="M-72 0V31" stroke="#0F172A" stroke-width="3" fill="none" />
+</g>
+<text x="38" y="-30" font-size="17" fill="#DC2626">O</text>
+<text x="-40" y="-76" font-size="17" fill="#0F766E">CH₂OH</text>
+<text x="-40" y="-1" font-size="17" fill="#0F766E">OH</text>
+<text x="40" y="87" font-size="17" fill="#0F766E">OH</text>
+<text x="-72" y="52" font-size="17" fill="#0F766E">OH</text>
+</g>
+<g transform="translate(129 112) rotate(0)">
+<path d="M72 0 102 26 M125 26 155 0" stroke="#0B5ED7" stroke-width="3" fill="none" />
+<text x="114" y="39" font-size="20" fill="#0B5ED7">O</text>
+</g>
+<g transform="translate(129 374) rotate(0)">
+<g>
+<path d="M-72 0 -40 -36H23 M50 -26 72 0 40 36H-40L-72 0 M-40 -36V-67M-40 36V6M40 36V67" stroke="#0F172A" stroke-width="3" fill="none" />
+<path d="M-40 36H40" stroke="#0F172A" stroke-width="5" fill="none" />
+<path d="M-72 0V31" stroke="#0F172A" stroke-width="3" fill="none" />
+</g>
+<text x="38" y="-30" font-size="17" fill="#DC2626">O</text>
+<text x="-40" y="-76" font-size="17" fill="#0F766E">CH₂OH</text>
+<text x="-40" y="-1" font-size="17" fill="#0F766E">OH</text>
+<text x="40" y="87" font-size="17" fill="#0F766E">OH</text>
+<text x="-72" y="52" font-size="17" fill="#0F766E">OH</text>
+</g>
+<g transform="translate(129 374) rotate(0)">
+<path d="M72 0 102 26 M125 26 155 0" stroke="#0B5ED7" stroke-width="3" fill="none" />
+<text x="114" y="39" font-size="20" fill="#0B5ED7">O</text>
+</g>
+<g transform="translate(356 112) rotate(0)">
+<g>
+<path d="M-72 0 -40 -36H23 M50 -26 72 0 40 36H-40L-72 0 M-40 -36V-67M-40 36V6M40 36V67" stroke="#0F172A" stroke-width="3" fill="none" />
+<path d="M-40 36H40" stroke="#0F172A" stroke-width="5" fill="none" />
+<path d="M72 0V31" stroke="#0F172A" stroke-width="3" fill="none" />
+</g>
+<text x="38" y="-30" font-size="17" fill="#DC2626">O</text>
+<text x="-40" y="-76" font-size="17" fill="#0F766E">CH₂OH</text>
+<text x="-40" y="-1" font-size="17" fill="#0F766E">OH</text>
+<text x="40" y="87" font-size="17" fill="#0F766E">OH</text>
+<text x="72" y="52" font-size="17" fill="#0F766E">OH</text>
+</g>
+<text x="490" y="120" font-size="23" fill="#0B5ED7">(I)</text>
+<text x="245" y="253" font-size="42" fill="#0B5ED7">⇌</text>
+<text x="300" y="249" font-size="20" fill="#0F172A">(1)</text>
+<g transform="translate(284 374) rotate(0)">
+<path d="M0 0 45 -27 90 0 128 -23 M0 0 -2 43 35 69 M45 -27V-58M90 0V33M-2 43 -26 62" stroke="#0F172A" stroke-width="3" fill="none" />
+<text x="45" y="-68" font-size="17" fill="#0F766E">OH</text>
+<text x="90" y="51" font-size="17" fill="#0F766E">OH</text>
+<text x="154" y="-21" font-size="19" fill="#DC2626">CHO</text>
+<text x="68" y="82" font-size="17" fill="#0F766E">CH₂OH</text>
+<text x="-40" y="77" font-size="17" fill="#0F766E">OH</text>
+</g>
+<text x="490" y="421" font-size="23" fill="#0B5ED7">(II)</text>
+</svg>

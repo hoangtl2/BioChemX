@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 726 218" font-family="sans-serif" font-weight="600" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round"><title>Ba đồng phân ortho</title>
+<rect x="1" y="1" width="724" height="216" rx="16" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="2"/>
+<g transform="translate(85 112) rotate(0)">
+<g transform="translate(0 0) rotate(0)">
+<path d="M-50 0 -25 -43H25L50 0 25 43H-25Z M-37 -4 -20 -33 M21 -33 39 -2 M-18 33H18" stroke="#0F172A" stroke-width="3" fill="none" />
+</g>
+<path d="M25 -43 45 -72 M50 0H78" stroke="#0F172A" stroke-width="3" fill="none" />
+<text x="54" y="-80" font-size="20" fill="#0F766E">OH</text>
+<text x="120" y="7" font-size="20" fill="#0B5ED7">COCH₃</text>
+<text x="25" y="84" font-size="20" fill="#0F172A">(A)</text>
+</g>
+<g transform="translate(327 112) rotate(0)">
+<g transform="translate(0 0) rotate(0)">
+<path d="M-50 0 -25 -43H25L50 0 25 43H-25Z M-37 -4 -20 -33 M21 -33 39 -2 M-18 33H18" stroke="#0F172A" stroke-width="3" fill="none" />
+</g>
+<path d="M25 -43 45 -72 M50 0H78" stroke="#0F172A" stroke-width="3" fill="none" />
+<text x="54" y="-80" font-size="20" fill="#0F766E">CH₂OH</text>
+<text x="120" y="7" font-size="20" fill="#0B5ED7">CHO</text>
+<text x="25" y="84" font-size="20" fill="#0F172A">(B)</text>
+</g>
+<g transform="translate(569 112) rotate(0)">
+<g transform="translate(0 0) rotate(0)">
+<path d="M-50 0 -25 -43H25L50 0 25 43H-25Z M-37 -4 -20 -33 M21 -33 39 -2 M-18 33H18" stroke="#0F172A" stroke-width="3" fill="none" />
+</g>
+<path d="M25 -43 45 -72 M50 0H78" stroke="#0F172A" stroke-width="3" fill="none" />
+<text x="54" y="-80" font-size="20" fill="#0F766E">COOH</text>
+<text x="120" y="7" font-size="20" fill="#0B5ED7">CH₃</text>
+<text x="25" y="84" font-size="20" fill="#0F172A">(C)</text>
+</g>
+</svg>

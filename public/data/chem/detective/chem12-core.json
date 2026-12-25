@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-core",
+  "title": "Thám tử hóa học • Sáu mẫu chưa biết",
+  "topicTags": [
+    "Phổ IR",
+    "Nhận biết"
+  ],
+  "updatedAt": "2026-12-26",
+  "description": "Dữ liệu phổ mô phỏng. Dùng phần mẫu mới cho mỗi phép thử.",
+  "reagentCatalog": [
+    {
+      "id": "tollens",
+      "label": "Thuốc thử Tollens",
+      "formula": "\\ce{[Ag(NH3)2]OH}"
+    },
+    {
+      "id": "br2",
+      "label": "Nước brom",
+      "formula": "\\ce{Br2}"
+    },
+    {
+      "id": "cuoh2",
+      "label": "Đồng(II) hydroxide trong kiềm",
+      "formula": "\\ce{Cu(OH)2 / OH^-}"
+    },
+    {
+      "id": "naoh",
+      "label": "Kiềm nóng",
+      "formula": "\\ce{NaOH}"
+    },
+    {
+      "id": "hcl",
+      "label": "Acid loãng",
+      "formula": "\\ce{HCl}"
+    },
+    {
+      "id": "quytim",
+      "label": "Quỳ tím",
+      "formula": "Chỉ thị acid–base"
+    }
+  ],
+  "cases": [
+    {
+      "id": "det-01",
+      "codeName": "Giọt hương",
+      "name": "Methyl anthranilate",
+      "formula": "\\ce{o-H2N-C6H4-COOCH3}",
+      "category": "Amino ester",
+      "irPeaks": [
+        {
+          "wavenumber": 3480,
+          "bond": "N–H",
+          "intensity": "trung bình"
+        },
+        {
+          "wavenumber": 3370,
+          "bond": "N–H",
+          "intensity": "trung bình"
+        },
+        {
+          "wavenumber": 1695,
+          "bond": "C=O ester",
+          "intensity": "mạnh"
+        }
+      ],
+      "msData": {
+        "molarMass": 151
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không có gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Nước brom nhạt màu do thế trên vòng hoạt hóa bởi amino.",
+          "visualEffect": "color_change",
+          "colorHex": "#F8FAFC"
+        },
+        "cuoh2": {
+          "phenomenon": "Không có phức xanh lam của polyol ở nhiệt độ thường.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "naoh": {
+          "phenomenon": "Lớp dầu mất dần khi tạo sodium anthranilate và methanol.",
+          "visualEffect": "dissolve",
+          "colorHex": "#E0F2FE"
+        },
+        "hcl": {
+          "phenomenon": "Tan do proton hóa amino thành muối ammonium.",
+          "visualEffect": "dissolve",
+          "colorHex": "#E0F2FE"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ ẩm không đổi màu rõ.",
+          "visualEffect": "none",
+          "colorHex": "#8051AD"
+        }
+      },
+      "extraHint": "Hai nhóm thế nằm kề nhau.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Methyl benzoate",
+          "formula": "\\ce{C6H5COOCH3}"
+        },
+        {
+          "id": "b",
+          "label": "Aniline",
+          "formula": "\\ce{C6H5NH2}"
+        },
+        {
+          "id": "c",
+          "label": "Methyl anthranilate",
+          "formula": "\\ce{o-H2N-C6H4-COOCH3}"
+        },
+        {
+          "id": "d",
+          "label": "Acetanilide",
+          "formula": "\\ce{C6H5NHCOCH3}"
+        },
+        {
+          "id": "e",
+          "label": "Anthranilic acid",
+          "formula": "\\ce{o-H2N-C6H4-COOH}"
+        },
+        {
+          "id": "f",
+          "label": "Ethyl benzoate",
+          "formula": "\\ce{C6H5COOC2H5}"
+        }
+      ],
+      "correctChoiceId": "c",
+      "optimalPathNote": "Chỉ thử HCl loãng để nhận ra nhóm base rồi dùng M = 151 phân biệt với aniline và amino acid. Nếu có sẵn phổ, cặp N–H cùng C=O ester đủ để chọn."
+    },
+    {
+      "id": "det-02",
+      "codeName": "Tinh thể M",
+      "name": "Maltose",
+      "formula": "\\ce{C12H22O11}",
+      "category": "Disaccharide",
+      "irPeaks": [
+        {
+          "wavenumber": 3350,
+          "bond": "O–H",
+          "intensity": "rộng"
+        }
+      ],
+      "msData": {
+        "molarMass": 342
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Xuất hiện gương bạc khi hâm ấm.",
+          "visualEffect": "mirror",
+          "colorHex": "#C0C0C0"
+        },
+        "br2": {
+          "phenomenon": "Nước brom mất màu do oxi hóa đầu khử.",
+          "visualEffect": "color_change",
+          "colorHex": "#F8FAFC"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa tan cho dung dịch xanh lam đậm ở nhiệt độ thường.",
+          "visualEffect": "dissolve",
+          "colorHex": "#1741AA"
+        },
+        "naoh": {
+          "phenomenon": "Không có kết tủa đặc trưng, kiềm nóng có thể làm đường phân hủy.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không đổi màu ngay, khi đun thủy phân thành glucose.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ giữ màu tím.",
+          "visualEffect": "none",
+          "colorHex": "#8051AD"
+        }
+      },
+      "extraHint": "Thủy phân hoàn toàn chỉ cho một loại monosaccharide.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Sucrose",
+          "formula": "\\ce{C12H22O11}"
+        },
+        {
+          "id": "b",
+          "label": "Glucose",
+          "formula": "\\ce{C6H12O6}"
+        },
+        {
+          "id": "c",
+          "label": "Fructose",
+          "formula": "\\ce{C6H12O6}"
+        },
+        {
+          "id": "d",
+          "label": "Glycerol",
+          "formula": "\\ce{C3H5(OH)3}"
+        },
+        {
+          "id": "e",
+          "label": "Maltose",
+          "formula": "\\ce{C12H22O11}"
+        },
+        {
+          "id": "f",
+          "label": "Sorbitol",
+          "formula": "\\ce{C6H14O6}"
+        }
+      ],
+      "correctChoiceId": "e",
+      "optimalPathNote": "M = 342 chỉ giữ lại hai disaccharide. Một lần thử Tollens loại sucrose vì không có đầu khử tự do."
+    },
+    {
+      "id": "det-03",
+      "codeName": "Hai lớp",
+      "name": "Ethyl formate",
+      "formula": "\\ce{HCOOC2H5}",
+      "category": "Ester formate",
+      "irPeaks": [
+        {
+          "wavenumber": 1730,
+          "bond": "C=O ester",
+          "intensity": "mạnh"
+        },
+        {
+          "wavenumber": 2820,
+          "bond": "C–H formyl (mô phỏng)",
+          "intensity": "trung bình"
+        },
+        {
+          "wavenumber": 2720,
+          "bond": "C–H formyl (mô phỏng)",
+          "intensity": "trung bình"
+        }
+      ],
+      "msData": {
+        "molarMass": 74
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Hâm trong thuốc thử kiềm, formate sinh ra khử bạc tạo gương.",
+          "visualEffect": "mirror",
+          "colorHex": "#C0C0C0"
+        },
+        "br2": {
+          "phenomenon": "Không mất màu nhanh khi lắc lạnh, brom có thể phân bố giữa hai pha.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "cuoh2": {
+          "phenomenon": "Không tạo phức xanh đậm ở nhiệt độ thường.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "naoh": {
+          "phenomenon": "Hai lớp chuyển thành một pha khi tạo \\ce{HCOONa} và ethanol.",
+          "visualEffect": "dissolve",
+          "colorHex": "#E0F2FE"
+        },
+        "hcl": {
+          "phenomenon": "Không đổi màu ngay, thủy phân chậm trong acid.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ ẩm giữ màu tím khi thử mẫu mới.",
+          "visualEffect": "none",
+          "colorHex": "#8051AD"
+        }
+      },
+      "extraHint": "Dải C–H giả lập không đủ để kết luận có aldehyde tự do.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Ethyl formate",
+          "formula": "\\ce{HCOOC2H5}"
+        },
+        {
+          "id": "b",
+          "label": "Methyl acetate",
+          "formula": "\\ce{CH3COOCH3}"
+        },
+        {
+          "id": "c",
+          "label": "Propanoic acid",
+          "formula": "\\ce{C2H5COOH}"
+        },
+        {
+          "id": "d",
+          "label": "Ethanal",
+          "formula": "\\ce{CH3CHO}"
+        },
+        {
+          "id": "e",
+          "label": "Ethyl acetate",
+          "formula": "\\ce{CH3COOC2H5}"
+        },
+        {
+          "id": "f",
+          "label": "Butan-1-ol",
+          "formula": "\\ce{C4H9OH}"
+        }
+      ],
+      "correctChoiceId": "a",
+      "optimalPathNote": "Trong nhóm M = 74, chỉ ester của formic acid cho gương bạc khi hâm với Tollens. Dừng sau phép thử này."
+    },
+    {
+      "id": "det-04",
+      "codeName": "Lớp dầu A",
+      "name": "Aniline",
+      "formula": "\\ce{C6H5NH2}",
+      "category": "Amine thơm",
+      "irPeaks": [
+        {
+          "wavenumber": 3430,
+          "bond": "N–H",
+          "intensity": "trung bình"
+        },
+        {
+          "wavenumber": 3350,
+          "bond": "N–H",
+          "intensity": "trung bình"
+        }
+      ],
+      "msData": {
+        "molarMass": 93
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không tạo gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Mất màu brom và xuất hiện kết tủa trắng 2,4,6-tribromoaniline.",
+          "visualEffect": "precipitate",
+          "colorHex": "#FFFFFF"
+        },
+        "cuoh2": {
+          "phenomenon": "Không có phức xanh lam đặc trưng của polyol.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "naoh": {
+          "phenomenon": "Lớp dầu không chuyển thành muối tan.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Tan do tạo \\ce{C6H5NH3Cl}.",
+          "visualEffect": "dissolve",
+          "colorHex": "#E0F2FE"
+        },
+        "quytim": {
+          "phenomenon": "Không làm đổi màu quỳ tím.",
+          "visualEffect": "none",
+          "colorHex": "#8051AD"
+        }
+      },
+      "extraHint": "Cặp electron trên N liên hợp với vòng thơm.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Phenol",
+          "formula": "\\ce{C6H5OH}"
+        },
+        {
+          "id": "b",
+          "label": "Benzylamine",
+          "formula": "\\ce{C6H5CH2NH2}"
+        },
+        {
+          "id": "c",
+          "label": "Toluene",
+          "formula": "\\ce{C6H5CH3}"
+        },
+        {
+          "id": "d",
+          "label": "Aniline",
+          "formula": "\\ce{C6H5NH2}"
+        },
+        {
+          "id": "e",
+          "label": "Nitrobenzene",
+          "formula": "\\ce{C6H5NO2}"
+        },
+        {
+          "id": "f",
+          "label": "Acetanilide",
+          "formula": "\\ce{C6H5NHCOCH3}"
+        }
+      ],
+      "correctChoiceId": "d",
+      "optimalPathNote": "Thử HCl để giữ hai amine. Quỳ tím trên mẫu mới loại benzylamine vì chất này làm quỳ hóa xanh. Nếu biết M = 93 có thể chọn ngay."
+    },
+    {
+      "id": "det-05",
+      "codeName": "Giọt nhớt",
+      "name": "Glycerol",
+      "formula": "\\ce{C3H5(OH)3}",
+      "category": "Polyol",
+      "irPeaks": [
+        {
+          "wavenumber": 3300,
+          "bond": "O–H",
+          "intensity": "rộng"
+        }
+      ],
+      "msData": {
+        "molarMass": 92
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không tạo bạc kim loại.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Nước brom giữ màu vàng cam.",
+          "visualEffect": "none",
+          "colorHex": "#D97706"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa tan tạo dung dịch xanh lam đậm do các OH kề nhau.",
+          "visualEffect": "dissolve",
+          "colorHex": "#1741AA"
+        },
+        "naoh": {
+          "phenomenon": "Không có kết tủa hay khí.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không tạo muối ammonium với HCl loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ vẫn tím.",
+          "visualEffect": "none",
+          "colorHex": "#8051AD"
+        }
+      },
+      "extraHint": "Phân tử có ba carbon đều gắn OH.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Ethanol",
+          "formula": "\\ce{C2H5OH}"
+        },
+        {
+          "id": "b",
+          "label": "Glycerol",
+          "formula": "\\ce{C3H5(OH)3}"
+        },
+        {
+          "id": "c",
+          "label": "Ethylene glycol",
+          "formula": "\\ce{C2H4(OH)2}"
+        },
+        {
+          "id": "d",
+          "label": "Glucose",
+          "formula": "\\ce{C6H12O6}"
+        },
+        {
+          "id": "e",
+          "label": "Toluene",
+          "formula": "\\ce{C6H5CH3}"
+        },
+        {
+          "id": "f",
+          "label": "Propan-1,3-diol",
+          "formula": "\\ce{HOCH2CH2CH2OH}"
+        }
+      ],
+      "correctChoiceId": "b",
+      "optimalPathNote": "M = 92 còn glycerol và toluene. Một phép thử với đồng(II) hydroxide lạnh cho phức xanh đậm là đủ."
+    },
+    {
+      "id": "det-06",
+      "codeName": "Dung dịch lam",
+      "name": "Dung dịch \\ce{CuSO4} (ion \\ce{[Cu(H2O)6]^{2+}})",
+      "formula": "\\ce{CuSO4}",
+      "category": "Muối vô cơ",
+      "irPeaks": [
+        {
+          "wavenumber": 3400,
+          "bond": "O–H",
+          "intensity": "rộng"
+        },
+        {
+          "wavenumber": 1100,
+          "bond": "S–O sulfate",
+          "intensity": "trung bình"
+        }
+      ],
+      "msData": {
+        "molarMass": 160,
+        "fragments": [
+          {
+            "mz": 63,
+            "intensity": 100,
+            "note": "Ion nguyên tử đồng trong phổ nguyên tố mô phỏng"
+          },
+          {
+            "mz": 65,
+            "intensity": 45,
+            "note": "Đồng vị đồng thứ hai"
+          }
+        ]
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Trong môi trường ammonia dư tạo phức xanh thẫm \\ce{[Cu(NH3)4]^{2+}}, không có gương bạc.",
+          "visualEffect": "dissolve",
+          "colorHex": "#1741AA"
+        },
+        "br2": {
+          "phenomenon": "Không làm mất màu brom do phản ứng khử.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "cuoh2": {
+          "phenomenon": "Ion đồng gặp kiềm tạo thêm kết tủa xanh lơ.",
+          "visualEffect": "precipitate",
+          "colorHex": "#60BFFA"
+        },
+        "naoh": {
+          "phenomenon": "Ban đầu tạo \\ce{Cu(OH)2} xanh lơ, đun nóng chuyển thành \\ce{CuO} đen.",
+          "visualEffect": "precipitate",
+          "colorHex": "#60BFFA"
+        },
+        "hcl": {
+          "phenomenon": "Dung dịch vẫn xanh khi thêm ít acid loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Dung dịch đủ đậm đặc làm quỳ ngả đỏ do thủy phân.",
+          "visualEffect": "color_change",
+          "colorHex": "#DC5266"
+        }
+      },
+      "extraHint": "M tính cho muối khan. Màu xanh lam do phức aqua của Cu(II).",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Iron(II) sulfate",
+          "formula": "\\ce{FeSO4}"
+        },
+        {
+          "id": "b",
+          "label": "Zinc sulfate",
+          "formula": "\\ce{ZnSO4}"
+        },
+        {
+          "id": "c",
+          "label": "Copper(II) chloride",
+          "formula": "\\ce{CuCl2}"
+        },
+        {
+          "id": "d",
+          "label": "Nickel(II) sulfate",
+          "formula": "\\ce{NiSO4}"
+        },
+        {
+          "id": "e",
+          "label": "Copper(II) nitrate",
+          "formula": "\\ce{Cu(NO3)2}"
+        },
+        {
+          "id": "f",
+          "label": "Dung dịch \\ce{CuSO4} (ion \\ce{[Cu(H2O)6]^{2+}})",
+          "formula": "\\ce{CuSO4}"
+        }
+      ],
+      "correctChoiceId": "f",
+      "optimalPathNote": "Dùng tín hiệu sulfate và màu xanh lam để chọn ngay. Nếu thiếu phổ, dùng ammonia dư nhận diện Cu(II), rồi đối chiếu M khan bằng 160."
+    }
+  ]
+}
