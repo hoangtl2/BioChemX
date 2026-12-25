@@ -4,6 +4,7 @@ import { HomeHub } from './HomeHub'
 import { useRoute } from './router'
 import { ThemeProvider } from './ThemeContext'
 
+const DetectiveLab = lazy(() => import('../games/shared/detective/DetectiveLab'))
 const BossGame = lazy(() => import('../games/shared/boss/BossGame'))
 
 export function App() {
@@ -13,6 +14,8 @@ export function App() {
     <Layout subject={subject} page={page}>
       {page === 'boss' ? <Suspense fallback={<p>Đang tải phòng chơi…</p>}>
         <BossGame key={subject.id} subject={subject} examId={examId}/>
+      </Suspense> : page === 'detective' ? <Suspense fallback={<p>Đang tải phòng chơi…</p>}>
+        <DetectiveLab key={subject.id} subject={subject}/>
       </Suspense> : game ? <section className="panel">
         <h1>{game.title}</h1>
         <p>Phòng chơi đang được chuẩn bị.</p>
