@@ -11,7 +11,7 @@
 - [x] M2: Bắc Ninh HSG 12 research, Full 44-question 20pt exam & expanded packs (dual-verified) — **COMPLETE** (585 KaTeX/mhchem exprs + Python math audit = 0 errors)
 - [x] M3: Unified UI/UX upgrade (`docs/design-rules.md`) — **COMPLETE** (Shell, HomeHub & all 7 game stylesheets elevated; zero violet/emoji/uppercase)
 - [x] M4: `biochemx.me` DNS check & Live Chromium QA (`/tmp/biochemx-qa`) — **COMPLETE** (`biochemx.me` DNS live -> `public/CNAME` added; 0 JS/404/overflow issues across 1440/390/320 Light & Dark)
-- [ ] M5: Bounded improvement loop (up to 6 rounds: A→B→C × 2)
+- [ ] M5: Bounded improvement loop (Round 1/6 complete — Cycle 1 Round A done)
 
 ---
 
@@ -48,6 +48,14 @@
   - Checked Home + all 7 games (`9` routes) at `1440px`, `390px`, and `320px`, Light & Dark modes: **`0` JS/console errors, `0` HTTP 404s, `0` broken images, `0px` horizontal overflow**.
   - **Visual eye-check catch & fix:** Spotted oversized 44×44px raw `<input type="checkbox">` on `Cần Gạt Cân Bằng`; refined into a crisp 44px porcelain pill `<label>` with a 18px checkbox in `equilibrium.css` and re-verified visually in Chromium.
 
+### M5 — Bounded Improvement Loop (Max 6 Single Rounds = 2 Cycles A→B→C)
+- **Round 1 (Cycle 1 · Round A — Content Expansion):** Expanded all 4 Phase 2 Chemistry 12 games (`original-bn-style` | Audit: `dual-ai`):
+  - `domino/chem12-hsg-chains.json` (+4 chains / 16 steps / 32 traps -> **10 total Domino chains**: Saccharose→Ethyl acetate, Methane→Buna rubber, Benzene→2,4,6-tribromoaniline, Bauxite→Al→Al₂O₃).
+  - `memory/chem12-organic-cards.json` (+2 decks / 16 pairs -> **5 decks / 40 total pairs**: Organic Qualitative Tests & CTGDPT 2018 Monomers↔Polymers).
+  - `electrochem/chem12-cells.json` (+4 cases -> **12 total Electrochem cases**: Mg–Cu `2.696 V`, Fe–Ag `1.239 V`, AgNO₃ inert graphite, CuCl₂ active Cu anode).
+  - `equilibrium/chem12-lechatelier.json` (+2 systems / 24 turns -> **5 systems / 60 total Le Chatelier turns**: Contact Process `SO₂+O₂⇌SO₃` & `N₂O₄⇌2NO₂` color shift).
+  - Updated `ElectrochemGame.test.tsx`, `EquilibriumGame.test.tsx`, and `MemoryGame.test.tsx` to cover 100% of expanded datasets (all 50/50 tests green).
+
 ## Chemistry Audit & `human-review-flags`
 Flags for quick teacher scan in the morning:
 1. **`det-08` / `det-09` (Glucose & Fructose solid-state IR):** Only broad O–H peak (~3350 cm⁻¹) listed (no C=O stretch) because crystalline monosaccharides exist predominantly as cyclic hemiacetal/hemiketal forms. Confirm this matches your class's IR teaching convention.
@@ -56,6 +64,7 @@ Flags for quick teacher scan in the morning:
 4. **`bac-ninh-2026-mock-44.json` `p1-q6` (Lime–soda water softening):** Uses `8 mmol Ca(OH)₂` + `4 mmol Na₂CO₃` assuming `Mg²⁺` precipitates as `Mg(OH)₂` and `Ca²⁺` as `CaCO₃`. Exact charge balance verified (`8 mmol Na⁺` / `4 mmol SO₄²⁻`).
 5. **`bac-ninh-2026-mock-44.json` `p2-q5` + `ethyl-propionate-ir.svg`:** Simulated Gaussian IR spectrum highlights `2980`, `1740` (C=O), and `1185` cm⁻¹ (C–O) for ethyl propanoate (`C₅H₁₀O₂`); check that peak annotations match your preferred textbook range (`1750–1735` / `1300–1000 cm⁻¹`).
 6. **`bac-ninh-2026-mock-44.json` `p3-q2` & `p3-q3` rounding:** Copper electroplating time `3002.22 s -> 3002 s` (`tolerance ±0.5`); biodiesel methyl palmitate `105.367 kg -> 105.4 kg` (`tolerance ±0.05`). Confirm atomic masses (`Cu = 64`, `F = 96500`) match provincial exam conventions.
+7. **`electrochem/chem12-cells.json` `mg-cu` (`2.696 V` vs `2.71 V`):** Built-in `standardPotentials` table uses CTGDPT 2018 `-2.356 V` for `Mg²⁺/Mg` and `+0.340 V` for `Cu²⁺/Cu` (`E°pin = 2.696 V`); explanation also mentions `2.71 V` for books rounding `Mg²⁺/Mg` to `-2.37 V`.
 
 ## How to Merge to `main` (Morning Review)
 ```bash

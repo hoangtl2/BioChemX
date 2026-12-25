@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-organic-cards",
+  "title": "Thẻ hữu cơ và polymer Hóa 12",
+  "topicTags": [
+    "Nhận biết chất",
+    "Polymer"
+  ],
+  "updatedAt": "2026-12-26",
+  "decks": [
+    {
+      "id": "organic-tests",
+      "title": "Phản ứng nhận biết hữu cơ đặc trưng",
+      "topic": "Nhận biết chất",
+      "timeLimitSec": 90,
+      "pairs": [
+        {
+          "id": "glucose",
+          "left": {
+            "text": "Glucose + Cu(OH)₂ trong kiềm, đun nóng"
+          },
+          "right": {
+            "text": "Cu₂O đỏ gạch",
+            "colorHex": "#B74726"
+          },
+          "fact": "Khi đun nóng trong kiềm, glucose khử Cu(II) thành Cu(I), tạo kết tủa Cu₂O."
+        },
+        {
+          "id": "fructose",
+          "left": {
+            "text": "Fructose + thuốc thử Tollens, đun ấm"
+          },
+          "right": {
+            "text": "Lớp silver sáng như gương",
+            "colorHex": "#C0C0C0"
+          },
+          "fact": "Trong môi trường kiềm, fructose chuyển hóa một phần thành aldose có thể khử phức silver(I)."
+        },
+        {
+          "id": "phenol",
+          "left": {
+            "text": "Phenol + nước bromine dư"
+          },
+          "right": {
+            "text": "2,4,6-tribromophenol trắng",
+            "colorHex": "#FFFFFF"
+          },
+          "fact": "Nhóm –OH hoạt hóa vòng benzene. Nước bromine mất màu và xuất hiện kết tủa C₆H₂Br₃OH."
+        },
+        {
+          "id": "aniline",
+          "left": {
+            "text": "Aniline + nước bromine dư"
+          },
+          "right": {
+            "text": "2,4,6-tribromoaniline trắng",
+            "colorHex": "#FFFFFF"
+          },
+          "fact": "Nhóm –NH₂ định hướng thế vào vị trí 2, 4 và 6. Kết tủa C₆H₂Br₃NH₂ cũng có màu trắng như sản phẩm của phenol."
+        },
+        {
+          "id": "biuret",
+          "left": {
+            "text": "Tripeptide + Cu(OH)₂ trong kiềm"
+          },
+          "right": {
+            "text": "Phức biuret màu tím",
+            "colorHex": "#853FA1"
+          },
+          "fact": "Hai liên kết peptide của tripeptide cho phép tạo phức màu tím với Cu(II) trong kiềm."
+        },
+        {
+          "id": "starch",
+          "left": {
+            "text": "Tinh bột + dung dịch iodine"
+          },
+          "right": {
+            "text": "Phức xanh tím đậm",
+            "colorHex": "#24205E"
+          },
+          "fact": "Các ion polyiodide nằm trong xoắn amylose. Màu nhạt đi khi đun nóng và trở lại khi để nguội."
+        },
+        {
+          "id": "glycerol",
+          "left": {
+            "text": "Glycerol + Cu(OH)₂ ở nhiệt độ thường"
+          },
+          "right": {
+            "text": "Dung dịch xanh lam đậm",
+            "colorHex": "#104CA5"
+          },
+          "fact": "Các nhóm –OH liền kề giúp glycerol hòa tan Cu(OH)₂ tạo phức xanh lam đậm."
+        },
+        {
+          "id": "acetate",
+          "left": {
+            "text": "Acetic acid + CaCO₃"
+          },
+          "right": {
+            "text": "Sủi bọt CO₂ không màu"
+          },
+          "fact": "Hai mol acetic acid phản ứng với một mol calcium carbonate tạo calcium acetate, nước và một mol CO₂."
+        }
+      ]
+    },
+    {
+      "id": "polymer-fibres",
+      "title": "Monomer ↔ Polymer & Tơ sợi CTGDPT 2018",
+      "topic": "Polymer và tơ sợi",
+      "timeLimitSec": 60,
+      "pairs": [
+        {
+          "id": "pe",
+          "left": {
+            "text": "Ethylene"
+          },
+          "right": {
+            "text": "PE"
+          },
+          "fact": "Trùng hợp CH₂=CH₂ tạo polyethylene với mắt xích –CH₂–CH₂–."
+        },
+        {
+          "id": "pvc",
+          "left": {
+            "text": "Vinyl chloride"
+          },
+          "right": {
+            "text": "PVC"
+          },
+          "fact": "Khi CH₂=CHCl trùng hợp, mỗi mắt xích poly(vinyl chloride) giữ lại một nguyên tử chlorine."
+        },
+        {
+          "id": "ps",
+          "left": {
+            "text": "Styrene"
+          },
+          "right": {
+            "text": "PS"
+          },
+          "fact": "Trùng hợp styrene tạo polystyrene có nhóm phenyl gắn vào mạch chính."
+        },
+        {
+          "id": "pmma",
+          "left": {
+            "text": "Methyl methacrylate"
+          },
+          "right": {
+            "text": "PMMA · Thủy tinh hữu cơ"
+          },
+          "fact": "Liên kết đôi trong CH₂=C(CH₃)COOCH₃ mở ra khi trùng hợp, nhóm ester được giữ nguyên."
+        },
+        {
+          "id": "pan",
+          "left": {
+            "text": "Acrylonitrile"
+          },
+          "right": {
+            "text": "Tơ nitron (olon)"
+          },
+          "fact": "Trùng hợp CH₂=CHCN tạo polyacrylonitrile có nhóm –C≡N ở mạch nhánh."
+        },
+        {
+          "id": "capron",
+          "left": {
+            "text": "Caprolactam"
+          },
+          "right": {
+            "text": "Tơ capron (nylon-6)"
+          },
+          "fact": "Trùng hợp mở vòng caprolactam tạo polyamide có sáu nguyên tử carbon trong mỗi mắt xích."
+        },
+        {
+          "id": "nylon66",
+          "left": {
+            "text": "Hexamethylenediamine + adipic acid"
+          },
+          "right": {
+            "text": "Nylon-6,6"
+          },
+          "fact": "Hai monomer đều có sáu nguyên tử carbon. Phản ứng trùng ngưng tạo liên kết amide và giải phóng nước."
+        },
+        {
+          "id": "pet",
+          "left": {
+            "text": "Ethylene glycol + terephthalic acid"
+          },
+          "right": {
+            "text": "PET"
+          },
+          "fact": "Diol và dicarboxylic acid trùng ngưng tạo polyester có vòng benzene trong mạch chính."
+        }
+      ]
+    }
+  ]
+}

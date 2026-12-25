@@ -19,6 +19,8 @@ it('checks thermochemistry, formulas and every shift in order', () => {
     [-2, 'exothermic', '-92', 'bffbffbfnnnf'],
     [1, 'endothermic', '+178', 'fbbfnnnfbfnn'],
     [0, 'endothermic', '+180', 'fbnnffbfnnnf'],
+    [-1, 'exothermic', '-198', 'bffbnfbfbbnb'],
+    [1, 'endothermic', '+57', 'fbbfbffbnfnf'],
   ])
   for (const s of pack.systems) {
     katex.renderToString(s.equation)
