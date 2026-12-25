@@ -5,22 +5,19 @@ import { useRoute } from './router'
 import { ThemeProvider } from './ThemeContext'
 
 const DetectiveLab = lazy(() => import('../games/shared/detective/DetectiveLab'))
+const ImpostorGame = lazy(() => import('../games/shared/impostor/ImpostorGame'))
 const BossGame = lazy(() => import('../games/shared/boss/BossGame'))
 
 export function App() {
   const { subject, page, examId } = useRoute()
-  const game = subject.games.find(g => g.id === page)
   return <ThemeProvider>
     <Layout subject={subject} page={page}>
-      {page === 'boss' ? <Suspense fallback={<p>Đang tải phòng chơi…</p>}>
-        <BossGame key={subject.id} subject={subject} examId={examId}/>
-      </Suspense> : page === 'detective' ? <Suspense fallback={<p>Đang tải phòng chơi…</p>}>
-        <DetectiveLab key={subject.id} subject={subject}/>
-      </Suspense> : game ? <section className="panel">
-        <h1>{game.title}</h1>
-        <p>Phòng chơi đang được chuẩn bị.</p>
-        <a className="primary" href={'#/' + subject.id}>Về Phòng Lab</a>
-      </section> : <HomeHub key={subject.id} subject={subject}/>}
+      <Suspense fallback={<p>Đang tải phòng chơi…</p>}>
+        {page === 'boss' ? <BossGame key={subject.id} subject={subject} examId={examId}/> :
+          page === 'detective' ? <DetectiveLab key={subject.id} subject={subject}/> :
+          page === 'impostor' ? <ImpostorGame key={subject.id} subject={subject}/> :
+          <HomeHub key={subject.id} subject={subject}/>}
+      </Suspense>
     </Layout>
   </ThemeProvider>
 }

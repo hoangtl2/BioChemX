@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, ChartNoAxesColumn, Crosshair, Flame, Swords, Trophy, Zap } from 'lucide-react'
+import { ArrowRight, ChartNoAxesColumn, Crosshair, FilePenLine, Search, Flame, Swords, Trophy, Zap } from 'lucide-react'
 import { contentRepository, progressStore } from '../services'
 import type { PackEntry, Snapshot } from '../services/types'
 import type { SubjectConfig } from '../subjects/types'
@@ -9,6 +9,7 @@ type Exam = PackEntry & { resume: boolean }
 
 export function HomeHub({ subject }: { subject: SubjectConfig }) {
   const [stats, setStats] = useState<Snapshot>()
+  const [counts, setCounts] = useState<{ detective: number; impostor: number }>()
   const [exams, setExams] = useState<Exam[]>()
   const [error, setError] = useState('')
   const [attempt, retry] = useState(0)
@@ -22,9 +23,12 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
     progressStore.getSnapshot(id).then(value => {
       if (active) setStats(value)
     }).catch(() => { if (active) setError('Không thể đọc tiến độ.') })
-    contentRepository.getManifest(id).then(m => Promise.all(m.bossExams.map(async exam => ({
-      ...exam, resume: !!(await progressStore.getBossCheckpoint(id, exam.id)),
-    })))).then(list => {
+    contentRepository.getManifest(id).then(async m => {
+      if (!active) return
+      setCounts({ detective: m.detectivePacks.length, impostor: m.impostorPacks.length })
+      const list = await Promise.all(m.bossExams.map(async exam => ({
+        ...exam, resume: !!(await progressStore.getBossCheckpoint(id, exam.id)),
+      })))
       if (active) setExams(list)
     }).catch(err => { if (active) setError(err.message) })
     return () => { active = false }
@@ -49,7 +53,9 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
         <h2><ChartNoAxesColumn/>Tiến Độ Cá Nhân</h2>
         <dl>
           <div><dt><Crosshair/>Boss đã hạ</dt><dd>{stats?.bossesCleared ?? '–'}</dd></div>
-          <div><dt><Trophy/>Điểm cao nhất</dt><dd>{stats?.bossBest.toLocaleString('vi-VN') ?? '–'}</dd></div>
+          <div><dt><Trophy/>Điểm Boss cao nhất</dt><dd>{stats?.bossBest.toLocaleString('vi-VN') ?? '–'}</dd></div>
+          <div><dt><Search/>Hồ sơ Thám Tử đã phá</dt><dd>{stats ? Object.keys(stats.detectiveBest).length : '–'}</dd></div>
+          <div><dt><FilePenLine/>Hồ sơ Kẻ Mạo Danh đã chấm</dt><dd>{stats ? Object.keys(stats.impostorBest).length : '–'}</dd></div>
           <div><dt><Flame/>Chuỗi ngày ôn</dt><dd>{stats?.streak ?? '–'}</dd></div>
         </dl>
       </aside>
@@ -59,7 +65,9 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
       {games.filter(g => g.id !== 'boss').map(game =>
         <a key={game.id} className={'panel quick ' + game.id} href={base + game.id}>
           <Illustration game={game.id}/>
-          <div><h3>{game.title}</h3><p>{game.description}</p>
+          <div>
+            {counts && game.id !== 'boss' && <small>{counts[game.id]} bộ hồ sơ</small>}
+            <h3>{game.title}</h3><p>{game.description}</p>
             <span>Vào phòng <ArrowRight size={17}/></span>
           </div>
         </a>)}

@@ -1,0 +1,76 @@
+.examiner { display: grid; gap: 18px; max-width: 980px; margin: auto }
+.examiner h1 { font-size: clamp(22px, 3vw, 30px); margin-block: 8px }
+.examiner h2 { font-size: 19px; margin-bottom: 10px }
+.examiner :is(button,select,label) { min-height: 44px; min-width: 44px; max-width: 100% }
+.mark-bar, .examiner label { display: flex; align-items: center; gap: 12px }
+.mark-bar { flex-wrap: wrap; justify-content: space-between; margin-top: 16px }
+.panel.mark-bar { margin-top: 0; padding-block: 16px }
+.mark-bar strong { font-size: 22px; color: var(--accent-primary) }
+.mark-bar :is(button,select), .fixes button {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  margin: 0;
+}
+.examiner label { cursor: pointer; font-size: 14px }
+.examiner input {
+  appearance: none;
+  cursor: pointer;
+  flex: 0 0 44px;
+  border-radius: 24px;
+  padding: 3px;
+  background: var(--text-secondary);
+}
+.examiner input::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: var(--bg-surface);
+  border-radius: 50%;
+}
+.examiner input:checked { background: var(--accent-success) }
+.examiner input:checked::before { transform: translateX(20px) }
+.case-grid, .comparison { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 260px),1fr)); gap: 16px }
+.case-grid button, .fixes { display: grid; gap: 10px; text-align: left }
+.case-grid strong { font-size: 19px }
+.case-grid small, .step-line b { color: var(--text-secondary) }
+.examiner button:enabled:hover { border-color: var(--accent-primary) }
+.topic { justify-self: start; font-size: 13px; font-weight: 600; color: var(--accent-primary); background: var(--soft); padding: 4px 10px; border-radius: 18px }
+.examiner article { border-top: 1px solid var(--border-subtle); padding-block: 12px; min-width: 0 }
+.paper { background-image: linear-gradient(to right, transparent 11px, color-mix(in srgb,var(--accent-danger) 35%,transparent) 11px 12px,transparent 12px) }
+.step-line {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: baseline;
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  border: 2px solid transparent;
+  border-radius: 14px;
+}
+.step-line:disabled { cursor: default; color: var(--text-secondary) }
+.examiner .step-line[aria-expanded=true] { border-color: var(--accent-danger); border-radius: 28px 16px 30px 19px }
+.examiner .red-ink, .step-line[aria-expanded=true] b { color: var(--accent-danger) }
+.green-ink { color: var(--accent-success) }
+.examiner aside, .fixes { margin-top: 10px; padding: 16px; border-radius: 12px; background: var(--accent-success-soft) }
+.fixes { background: var(--bg-surface-muted) }
+.fixes button { text-align: left; background: var(--bg-surface) }
+.comparison { margin-bottom: 10px }
+.paper [role=status]:not(:empty) {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92vw;
+  padding: 12px 18px;
+  border: 1px solid var(--accent-danger);
+  border-radius: 12px;
+  background: var(--accent-danger-soft);
+  pointer-events: none;
+}
+@media (max-width: 540px) {
+  .step-line { grid-template-columns: 1fr; gap: 4px }
+}
