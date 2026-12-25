@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import mock44 from '../../../../public/data/chem/boss-exams/bac-ninh-2026-mock-44.json'
+import mock02 from '../../../../public/data/chem/boss-exams/bac-ninh-2026-mock-02.json'
 import real0304 from '../../../../public/data/chem/boss-exams/bac-ninh-2025-0304.json'
 import type { BossExam, BossQuestion, ShortAnswerQuestion } from '../../schemas'
 import { gradeBossQuestion, summarizeBossRun, type BossAnswer } from '../bossScoring'
@@ -20,18 +21,21 @@ function perfectAnswers(exam: BossExam): Record<string, BossAnswer> {
 
 describe('shipped Bac Ninh Boss exams end-to-end audit', () => {
   const fullExam = mock44 as BossExam
+  const fullExam2 = mock02 as BossExam
   const officialSample = real0304 as BossExam
 
-  it('scores bac-ninh-2026-mock-44 as a full 44-question 20-point provincial exam', () => {
-    const summary = summarizeBossRun(fullExam.questions, perfectAnswers(fullExam), fullExam.scoring)
-    expect(summary.isFull20Scale).toBe(true)
-    expect(summary.part1).toEqual({ count: 30, earned: 9, max: 9 })
-    expect(summary.part2).toEqual({ count: 8, earned: 8, max: 8 })
-    expect(summary.part3).toEqual({ count: 6, earned: 3, max: 3 })
-    expect(summary.maxPossibleScore).toBe(20)
-    expect(summary.totalScore).toBe(20)
-    expect(summary.correctCount).toBe(44)
-    expect(summary.rank).toBe('S')
+  it('scores both 44-question mock exams as full 20-point provincial exams', () => {
+    for (const exam of [fullExam, fullExam2]) {
+      const summary = summarizeBossRun(exam.questions, perfectAnswers(exam), exam.scoring)
+      expect(summary.isFull20Scale).toBe(true)
+      expect(summary.part1).toEqual({ count: 30, earned: 9, max: 9 })
+      expect(summary.part2).toEqual({ count: 8, earned: 8, max: 8 })
+      expect(summary.part3).toEqual({ count: 6, earned: 3, max: 3 })
+      expect(summary.maxPossibleScore).toBe(20)
+      expect(summary.totalScore).toBe(20)
+      expect(summary.correctCount).toBe(44)
+      expect(summary.rank).toBe('S')
+    }
   })
 
   it('accepts Vietnamese decimal commas, tolerance bounds, and spaced statement lists on Part III', () => {

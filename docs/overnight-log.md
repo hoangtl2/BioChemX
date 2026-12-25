@@ -11,7 +11,7 @@
 - [x] M2: Bắc Ninh HSG 12 research, Full 44-question 20pt exam & expanded packs (dual-verified) — **COMPLETE** (585 KaTeX/mhchem exprs + Python math audit = 0 errors)
 - [x] M3: Unified UI/UX upgrade (`docs/design-rules.md`) — **COMPLETE** (Shell, HomeHub & all 7 game stylesheets elevated; zero violet/emoji/uppercase)
 - [x] M4: `biochemx.me` DNS check & Live Chromium QA (`/tmp/biochemx-qa`) — **COMPLETE** (`biochemx.me` DNS live -> `public/CNAME` added; 0 JS/404/overflow issues across 1440/390/320 Light & Dark)
-- [ ] M5: Bounded improvement loop (Round 3/6 complete — Cycle 1 A→B→C complete)
+- [ ] M5: Bounded improvement loop (Round 4/6 complete — Cycle 2 Round A done: 2nd full 44-question 20pt exam added)
 
 ---
 
@@ -60,10 +60,13 @@
   - Added consistent `44px` `"Thử lại"` retry buttons inside load-error `[role="alert"]` states across all 7 games.
   - Polished `index.html` (`BioChemX` title, full 7-game Vietnamese description, Light/Dark `theme-color`).
   - Re-ran Playwright Chromium QA across all routes (`1440px` & `390px`) + live Domino keyboard navigation (`0` errors, `0` 404s, `0px` overflow); cleaned `/tmp/biochemx-qa`.
-- *(this commit)* **Round 3 (Cycle 1 · Round C — Audit, Edge-Case Tests & DNS Re-Check):**
+- `5546edd` **Round 3 (Cycle 1 · Round C — Audit, Edge-Case Tests & DNS Re-Check):**
   - Re-checked `dig @8.8.8.8 +short A biochemx.me` (all 4 official GitHub Pages IPs healthy, `public/CNAME` & `dist/CNAME` verified).
   - Added `src/domain/scoring/__tests__/examAudit.test.ts` (+4 integration tests -> **56/56 tests green**) auditing both shipped Bắc Ninh Boss exams end-to-end (`isFull20Scale === true`, `20.0/20.0`, Vietnamese comma decimals, tolerance bounds, spaced `statement_list`, stepped Part II curve `[0.1, 0.25, 0.5, 1.0]`).
   - Re-ran full Python + KaTeX/mhchem audit across 100% of `public/data/chem/` (**686 expressions, 0 errors**, 100% schema/math checks passed).
+- *(this commit)* **Round 4 (Cycle 2 · Round A — 2nd Full 44-Question 20-Point Bắc Ninh Mock Exam + 2 SVGs):**
+  - Created `public/data/chem/boss-exams/bac-ninh-2026-mock-02.json` (**30 Part I + 8 Part II + 6 Part III = 44 questions = 20.0 pts**, 4 Bosses of 11 questions) — `original-bn-style` | Audit: `dual-ai` (Codex + Gemini line-by-line independent audit + Python math audit + Vitest `examAudit.test.ts`). Total Boss bank now **108 verified questions across 3 exams** (1 official sample + 2 full 44-question 20-point mock exams).
+  - Created 2 crisp vector SVGs (< 6 KB each, zero violet): `titration-curve-acid-base.svg` (analytical weak-acid CH₃COOH/NaOH pH curve with phenolphthalein indicator band) and `aspirin-synthesis-scheme.svg`.
 
 ## Chemistry Audit & `human-review-flags`
 Flags for quick teacher scan in the morning:
@@ -74,6 +77,7 @@ Flags for quick teacher scan in the morning:
 5. **`bac-ninh-2026-mock-44.json` `p2-q5` + `ethyl-propionate-ir.svg`:** Simulated Gaussian IR spectrum highlights `2980`, `1740` (C=O), and `1185` cm⁻¹ (C–O) for ethyl propanoate (`C₅H₁₀O₂`); check that peak annotations match your preferred textbook range (`1750–1735` / `1300–1000 cm⁻¹`).
 6. **`bac-ninh-2026-mock-44.json` `p3-q2` & `p3-q3` rounding:** Copper electroplating time `3002.22 s -> 3002 s` (`tolerance ±0.5`); biodiesel methyl palmitate `105.367 kg -> 105.4 kg` (`tolerance ±0.05`). Confirm atomic masses (`Cu = 64`, `F = 96500`) match provincial exam conventions.
 7. **`electrochem/chem12-cells.json` `mg-cu` (`2.696 V` vs `2.71 V`):** Built-in `standardPotentials` table uses CTGDPT 2018 `-2.356 V` for `Mg²⁺/Mg` and `+0.340 V` for `Cu²⁺/Cu` (`E°pin = 2.696 V`); explanation also mentions `2.71 V` for books rounding `Mg²⁺/Mg` to `-2.37 V`.
+8. **`bac-ninh-2026-mock-02.json` `p3-q1`, `p3-q3`, `p3-q5` rounding:** LPG useful heating value `39.801 -> 39.8 MJ/kg`, aspirin yield `26.163 -> 26.2 kg`, nylon-6,6 adipic acid `9.125 -> 9.1 tấn` (all `±0.05` tolerance). Also note `p2-q5` (c) highlights the classic `FeCl₃` purple-violet phenol test for residual salicylic acid in crude aspirin.
 
 ## How to Merge to `main` (Morning Review)
 ```bash

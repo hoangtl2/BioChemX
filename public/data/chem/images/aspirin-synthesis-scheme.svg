@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 290" font-family="sans-serif" font-size="19" text-anchor="middle" fill="#0F172A" stroke-linejoin="round">
+<title>Điều chế aspirin bằng phản ứng acetyl hóa nhóm OH phenol của salicylic acid</title>
+<rect x="1" y="1" width="958" height="288" rx="16" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="2"/>
+<defs>
+<g id="acid">
+<path d="M0 0H44L66 38L44 76H0L-22 38ZM4 6H40M58 38L40 69M-14 38L4 69M0 0L-22 -38H-51M-25 -36L-10 -62M-19 -36L-4 -59M44 0L60 -28" fill="none" stroke="#0F172A" stroke-width="2.6"/>
+<text x="-68" y="-31">HO</text><text x="0" y="-69">O</text><text x="66" y="-31" fill="#0F766E">O</text>
+</g>
+</defs>
+<use href="#acid" x="95" y="110"/><text x="177" y="79" fill="#0F766E">H</text>
+<use href="#acid" x="595" y="110"/>
+<g stroke="#0F172A" stroke-width="2.6" fill="none">
+<path d="M670 60L699 50L737 72M696 52V24M702 52V24" stroke="#0F766E" transform="translate(0 12)"/>
+<path d="M251 143L289 121L317 137M337 137L365 121L403 143M286 123V90M292 123V90M362 123V90M368 123V90"/>
+<path d="M809 143L847 121L874 137M844 123V90M850 123V90"/>
+<path d="M426 130H529"/>
+</g>
+<path d="M533 130L517 123V137Z"/>
+<text x="289" y="85">O</text><text x="365" y="85">O</text><text x="327" y="150">O</text>
+<text x="699" y="31" fill="#0F766E">O</text><text x="847" y="85">O</text><text x="892" y="150">OH</text>
+<text x="479" y="95">H₂SO₄</text><text x="479" y="116" font-size="16">(xúc tác)</text>
+<g font-size="28"><text x="210" y="140">+</text><text x="763" y="140">+</text></g>
+<g font-weight="600"><text x="113" y="226">Salicylic acid</text><text x="327" y="226">Acetic anhydride</text><text x="643" y="226">Aspirin</text><text x="858" y="226">Acetic acid</text></g>
+<g fill="#0F766E"><text x="113" y="258">C₇H₆O₃</text><text x="327" y="258">(CH₃CO)₂O</text><text x="643" y="258">C₉H₈O₄</text><text x="858" y="258">CH₃COOH</text></g>
+</svg>
