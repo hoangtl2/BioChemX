@@ -100,6 +100,9 @@ function chamberTint(system: string, shift: Direction | undefined, stimulus = ''
   if (system === 'cobalt-complex') {
     return shift === 'forward' ? 'cobalt' : shift === 'backward' ? 'rose' : 'neutral'
   }
+  if (system === 'chromate-dichromate') {
+    return shift === 'forward' ? 'dichromate' : shift === 'backward' ? 'chromate' : 'neutral'
+  }
   if (system === 'n2o4-no2' || system === 'nitrogen-dioxide') {
     return shift === 'forward' ? 'brown' : shift === 'backward' ? 'pale' : 'neutral'
   }

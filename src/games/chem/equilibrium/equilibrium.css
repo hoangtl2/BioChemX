@@ -72,6 +72,8 @@
 
 .eq-reactor[data-tint=rose] { --chamber: #ee527e }
 .eq-reactor[data-tint=cobalt] { --chamber: #0875dd }
+.eq-reactor[data-tint=chromate] { --chamber: #eab308 }
+.eq-reactor[data-tint=dichromate] { --chamber: #ea580c }
 .eq-reactor[data-tint=brown] { --chamber: #994507 }
 .eq-reactor[data-tint=pale] { --chamber: #ffda84 }
 .eq-reactor[data-tint=warm] { --chamber: #ef920a }

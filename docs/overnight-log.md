@@ -237,3 +237,7 @@ git merge --ff-only overnight/2026-12-26-pack-expansion && git push origin main
   - **`human-review-flags` (Cycle 3 R1):**
     1. `equilibrium/chem12-applied-lechatelier.json` `esterification`: uses `ΔrH° ≈ −4 kJ` (slightly exothermic liquid-phase esterification); some textbooks treat ethyl acetate esterification as nearly thermoneutral (`ΔH ≈ 0`).
     2. `equilibrium/chem12-applied-lechatelier.json` `chromate-dichromate` (`dilute` turn): doubling volume raises `Q = [Cr₂O₇²⁻]/([CrO₄²⁻]²[H⁺]²)` by `2³ = 8×`, shifting backward toward yellow `CrO₄²⁻`.
+- **Cycle 3 · Round 2 — Chromate/Dichromate Chamber Tint, Smart Reactor Gauge Labels & Chromium QA:**
+  - Added authentic golden-yellow (`#eab308`) ↔ dichromate-orange (`#ea580c`) chamber tints for `chromate-dichromate` in `EquilibriumGame.tsx` and `equilibrium.css`.
+  - Eye-inspection caught `Áp suất` appearing on aqueous pH/concentration turns; upgraded `ReactorGauge.tsx` to display context-accurate labels (`Nhiệt độ`, `Áp suất`, `pH / Nồng độ`, `Nồng độ`) and tuned needle deflection for removal/dilution/neutral turns.
+  - Verified live in Playwright Chromium (`1440px` Light & `390px` Dark) across both new Equilibrium & Memory packs (`0` JS errors, `0` 404s, `0px` overflow) and cleaned `/tmp/biochemx-qa`.
