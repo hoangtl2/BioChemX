@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Check, Timer, Trophy, Zap } from 'lucide-react'
 import { ChemText } from '../../../components/ChemText'
 import type { MemoryDeck, MemoryPack, MemoryPair } from '../../../domain/schemas'
-import { contentRepository, progressStore } from '../../../services'
+import { contentRepository, playSound, progressStore } from '../../../services'
 import type { SubjectConfig } from '../../../subjects/types'
 import './memory.css'
 
@@ -148,15 +148,18 @@ function Round({ pack, deck, count, back }: Selection & { count: number; back: (
     const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
     setSeconds(remaining)
     if (!remaining) return
+    playSound('flip')
     if (!open.length) return setOpen([index])
     setMoves(m => m + 1)
     const { pair } = cards[index]
     if (pair === cards[open[0]].pair) {
+      playSound(matched.length + 1 === count ? 'victory' : combo ? 'combo' : 'correct')
       setMatched([...matched, pair])
       setCombo(c => c + 1)
       setToast(pair)
       setOpen([])
     } else {
+      playSound('wrong')
       setCombo(0)
       setOpen([...open, index])
     }

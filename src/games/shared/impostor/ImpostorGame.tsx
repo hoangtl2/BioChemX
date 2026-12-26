@@ -4,7 +4,7 @@ import { ChemText, renderChemInline } from '../../../components/ChemText'
 import { ImageLightbox } from '../../../components/ImageLightbox'
 import type { ImpostorCase, ImpostorPack, PackEntry } from '../../../domain/schemas'
 import { calculateImpostorScore, IMPOSTOR_RULES as rules } from '../../../domain/scoring/impostorScoring'
-import { contentRepository, progressStore } from '../../../services'
+import { contentRepository, playSound, progressStore } from '../../../services'
 import type { SubjectConfig, SubjectId } from '../../../subjects/types'
 import './impostor.css'
 
@@ -151,6 +151,7 @@ function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) 
   }
 
   function penalize(message: string) {
+    playSound('wrong')
     setStrikes(n => n + 1)
     setNotice(message + (untimed ? ' +1 lượt nhầm' : ' +1 lượt nhầm · −5 giây'))
   }
@@ -201,8 +202,10 @@ function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) 
           <button className="step-line" disabled={done} aria-expanded={editing} onClick={() => {
             if (!inTime()) return
             setNotice('')
-            if (step.isImpostor) open(step.id)
-            else {
+            if (step.isImpostor) {
+              if (!editing) playSound('stamp')
+              open(step.id)
+            } else {
               setChecked([...checked, step.id])
               penalize('Bước này hoàn toàn chính xác!')
             }
@@ -218,6 +221,7 @@ function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) 
             {step.fixOptions?.map((option, index) => <button key={index} onClick={() => {
               if (!inTime()) return
               if (index !== step.correctFixIndex) return penalize('Chưa đúng, thử lại nhé!')
+              playSound('victory')
               setChecked([...checked, step.id])
               setNotice('')
               open('')

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Heart } from 'lucide-react'
 import { renderChemInline } from '../../../components/ChemText'
 import type { PackEntry, EquilibriumPack, EquilibriumSystem, Perturbation } from '../../../domain/schemas'
-import { contentRepository, progressStore } from '../../../services'
+import { contentRepository, playSound, progressStore } from '../../../services'
 import { ReactorGauge } from './ReactorGauge'
 import './equilibrium.css'
 
@@ -115,6 +115,8 @@ function Reactor({ system, slow, save, exit }: Props) {
   function answer(choice?: Direction) {
     const correct = choice === turn.direction
     const remaining = lives - Number(!correct)
+    const perfect = index + 1 === total && remaining === system.lives
+    playSound(!correct ? 'wrong' : perfect ? 'victory' : 'correct')
     if (index + 1 === total && remaining) save(score(remaining))
     streak(correct ? combo + 1 : 0)
     if (correct) next()

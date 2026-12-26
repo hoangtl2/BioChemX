@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { renderChemInline } from '../../../components/ChemText'
 import type { PackEntry, ElectrochemPack } from '../../../domain/schemas'
-import { contentRepository, progressStore } from '../../../services'
+import { contentRepository, playSound, progressStore } from '../../../services'
 import { blank, errors, points, volts, type Answer, type Item } from './grading'
 import { CellDiagram } from './CellDiagram'
 import './electrochem.css'
@@ -95,6 +95,7 @@ function Experiment({ active, item, save }: { active: boolean; item: Item; save:
   }
   function check() {
     const wrong = errors(item, answer)
+    playSound(wrong.length ? 'wrong' : 'circuit')
     if (wrong.length) {
       count(mistakes + 1)
       report(wrong)

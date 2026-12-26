@@ -22,7 +22,7 @@
   font-family: "JetBrains Mono", monospace;
   font-variant-numeric: tabular-nums;
 }
-header a, header button, .bench a, .bench button, .rack a, .toolbar, header nav, .switcher, .stats h2, .rack-title, .stats dt, .eyebrow, .quick span {
+header a, header button, .bench a, .bench button, .rack a, .toolbar, .toolbar-actions, header nav, .switcher, .stats h2, .rack-title, .stats dt, .eyebrow, .quick span {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -202,7 +202,8 @@ footer { border-top: 1px solid var(--border-subtle); padding-block: 22px; font-s
   .theme span { display: none }
   .toolbar { padding-block: 8px }
   .switcher { order: 3; margin-inline: auto }
-  .theme { margin-left: auto }
+  .toolbar-actions { margin-left: auto }
+  .theme { width: 44px; padding: 0 }
   .feature { padding-right: 20px }
   .feature .art { width: 22%; top: 12px; transform: none }
   .feature h1, .eyebrow { max-width: 78% }

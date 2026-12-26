@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
   ArrowLeft,
   BookOpen,
@@ -24,7 +24,7 @@ import { gradeBossQuestion, summarizeBossRun, type BossAnswer } from '../../../d
 import { progressStore } from '../../../services'
 import type { SubjectConfig } from '../../../subjects/types'
 import { BossVisual, taunt } from './BossVisual'
-import { isMuted, setMuted, playSfx } from './sfx'
+import { isMuted, subscribeSound, toggleMuted, playSfx } from './sfx'
 import { duration, clock, hp, number, phases, start, submit, type Run, type Skill } from './run'
 import { correct, Prompt, Question, type Notes } from './Question'
 import { Summary } from './Summary'
@@ -40,7 +40,7 @@ type Props = { subject: SubjectConfig; exam: BossExam; initial: Run; choose: () 
 
 export function BossArena({ subject, exam, initial, choose }: Props) {
   const [run, setRun] = useState(initial)
-  const [silent, setSilent] = useState(isMuted)
+  const silent = useSyncExternalStore(subscribeSound, isMuted, isMuted)
   const [impact, setImpact] = useState<string>()
   useEffect(() => {
     if (!impact) return
@@ -230,10 +230,10 @@ export function BossArena({ subject, exam, initial, choose }: Props) {
             Danh sách đề
           </a>
           <button
+            aria-pressed={!silent}
             aria-label={silent ? 'Bật âm thanh' : 'Tắt âm thanh'}
             onClick={() => {
-              setMuted(!silent)
-              setSilent(!silent)
+              toggleMuted()
               playSfx('card')
             }}
           >

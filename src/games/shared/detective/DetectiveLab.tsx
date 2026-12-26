@@ -4,7 +4,7 @@ import { ChemText, renderChemInline } from '../../../components/ChemText'
 import { ScienceDialog } from '../../../components/ScienceDialog'
 import type { DetectivePack, PackEntry } from '../../../domain/schemas'
 import { calculateDetectiveRank, deductDetectivePoints, DETECTIVE_COSTS as costs } from '../../../domain/scoring/detectiveScoring'
-import { contentRepository, progressStore } from '../../../services'
+import { contentRepository, playSound, progressStore } from '../../../services'
 import type { SubjectConfig } from '../../../subjects/types'
 import { Infrared, MassSpectrum, Tube } from './Instruments'
 import './detective.css'
@@ -109,6 +109,7 @@ function Investigation({pack,index,back,next}: Session) {
   function buy(key: string, cost: number, label: ReactNode, name?: string) {
     const used = bought.includes(key)
     return <button key={key} aria-label={name ? name + (used ? " · Đã mở" : budget < cost ? " · Không đủ điểm vốn" : " · " + cost + " điểm") : undefined} disabled={used || budget < cost} onClick={() => {
+      playSound('flip')
       setPurchases({...purchases, [key]: cost})
       setBudget(deductDetectivePoints(budget,cost))
     }}>
@@ -120,6 +121,7 @@ function Investigation({pack,index,back,next}: Session) {
 
   function guess(id: string) {
     if (id !== sample.correctChoiceId) {
+      playSound('wrong')
       eliminate([...removed,id])
       const remaining = deductDetectivePoints(budget,costs.wrongGuess)
       setBudget(remaining)
@@ -127,6 +129,7 @@ function Investigation({pack,index,back,next}: Session) {
       return
     }
     choose(false)
+    playSound('victory')
     win(true)
     Promise.all([
       progressStore.recordDetectiveBest(pack.subject,pack.id,sample.id,budget),

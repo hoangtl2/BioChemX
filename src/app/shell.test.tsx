@@ -72,3 +72,15 @@ it('shows item totals and exam counts from the manifest alone', async () => {
   }
   expect(request).not.toHaveBeenCalled()
 })
+
+it('persists both states of the header sound toggle', async () => {
+  vi.spyOn(contentRepository, 'getManifest').mockResolvedValue(manifest as SubjectManifest)
+  render(<App/>)
+  await screen.findAllByText(/· 44 câu/)
+  const key = 'biochemx:v1:ui:sfx'
+  fireEvent.click(screen.getByRole('button', { name: 'Tắt âm thanh', pressed: true }))
+  expect(localStorage.getItem(key)).toBe('off')
+  fireEvent.click(screen.getByRole('button', { name: 'Bật âm thanh', pressed: false }))
+  expect(localStorage.getItem(key)).toBe('on')
+  expect(screen.getByRole('button', { name: 'Tắt âm thanh', pressed: true })).toBeTruthy()
+})

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, FlaskConical, Heart, Timer, Trophy } from 'lucide-react'
 import { ChemText, renderChemInline } from '../../../components/ChemText'
 import type { DominoCard, DominoChain, DominoPack, PackEntry } from '../../../domain/schemas'
-import { contentRepository, progressStore } from '../../../services'
+import { contentRepository, playSound, progressStore } from '../../../services'
 import type { SubjectConfig, SubjectId } from '../../../subjects/types'
 import './domino.css'
 
@@ -129,6 +129,7 @@ function Run({ chain, speed, back, save }: {
   function choose(card: DominoCard) {
     const miss = card.id !== step.correctCardId
     const next = miss ? Math.max(0, index-1) : index+1
+    playSound(miss ? 'boom' : next === chain.steps.length ? 'victory' : 'correct')
     mark(miss)
     explain(miss ? card.trapSideProduct ?? step.explanation : step.explanation)
     if (miss) count(errors+1)
