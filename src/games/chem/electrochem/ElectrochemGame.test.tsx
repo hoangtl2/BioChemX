@@ -79,3 +79,20 @@ it('shows oxygen and a copper deposit for inert graphite', async () => {
   expect(screen.getByText('O₂')).toBeTruthy()
   expect(screen.getByText('Cu bám')).toBeTruthy()
 })
+
+it('starts a fresh experiment when switching packs with matching case ids', async () => {
+  const second = { ...pack, id: 'second', title: 'Điện hóa nâng cao',
+    cases: pack.cases.map(c => ({ ...c, title: 'Nâng cao ' + c.title })) }
+  vi.spyOn(contentRepository, 'getManifest').mockResolvedValue({
+    subject: 'chem', schemaVersion: 1, bossExams: [], impostorPacks: [], detectivePacks: [], electrochemPacks: [pack, second],
+  })
+  vi.spyOn(contentRepository, 'getElectrochemPack').mockImplementation(async (_, id) => id === pack.id ? pack : second)
+  render(<ElectrochemGame/>)
+  fireEvent.change(await screen.findByRole('textbox'), { target: { value: '1,10' } })
+  const group = screen.getByRole('group', { name: 'Gói bài điện hóa' })
+  fireEvent.click(within(group).getByRole('button', { name: second.title, pressed: false }))
+  await screen.findByRole('heading', { name: second.cases[0].title })
+  expect(within(group).getByRole('button', { pressed: true }).textContent).toBe(second.title)
+  expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('')
+  expect(screen.getAllByRole('combobox')).toHaveLength(4)
+})

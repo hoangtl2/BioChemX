@@ -1,3 +1,5 @@
+import manifest from '../../public/data/chem/manifest.json'
+import type { SubjectManifest } from '../domain/schemas'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { App } from './App'
@@ -7,6 +9,7 @@ import { progressStore, contentRepository } from '../services'
 afterEach(() => {
   localStorage.clear()
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
 it('keeps malformed and inactive routes out of game views', () => {
@@ -34,7 +37,7 @@ it('retries failed reads, caches the manifest and links saved exams', async () =
   const request = vi.fn().mockRejectedValueOnce(new Error()).mockResolvedValue({
     ok: true, json: async () => ({
       schemaVersion: 1, subject: 'chem', bossExams: [{ id: 'a', title: 'Đề A' }],
-      detectivePacks: [], impostorPacks: [],
+      detectivePacks: [{ id: 'legacy', title: 'Gói cũ' }], impostorPacks: [],
     }),
   })
   vi.stubGlobal('fetch', request)
@@ -44,7 +47,20 @@ it('retries failed reads, caches the manifest and links saved exams', async () =
   expect((await screen.findByText(/Tiếp tục đề/)).getAttribute('href')).toBe('#/chem/boss/a')
   await contentRepository.getManifest('chem')
   expect(request).toHaveBeenCalledTimes(2)
+  expect(screen.getByText('1 gói bài')).toBeTruthy()
   fireEvent.click(screen.getByText('Bàn Sứ'))
   expect(document.documentElement.dataset.theme).toBe('dark')
   expect(localStorage.getItem('biochemx:v1:ui:theme')).toBe('dark')
+})
+
+it('shows item totals and exam counts from the manifest alone', async () => {
+  vi.spyOn(contentRepository, 'getManifest').mockResolvedValue(manifest as SubjectManifest)
+  const request = vi.fn()
+  vi.stubGlobal('fetch', request)
+  render(<App/>)
+  expect(await screen.findAllByText(/· 44 câu/)).toHaveLength(2)
+  for (const label of ['12 mẫu chất', '12 hồ sơ', '10 chuỗi', '5 bộ thẻ', '12 bài tập', '5 hệ cân bằng']) {
+    expect(screen.getByText(label)).toBeTruthy()
+  }
+  expect(request).not.toHaveBeenCalled()
 })

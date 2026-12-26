@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { renderChemInline } from '../../../components/ChemText'
-import type { ElectrochemPack } from '../../../domain/schemas'
+import type { PackEntry, ElectrochemPack } from '../../../domain/schemas'
 import { contentRepository, progressStore } from '../../../services'
 import { blank, errors, points, volts, type Answer, type Item } from './grading'
 import { CellDiagram } from './CellDiagram'
 import './electrochem.css'
 
 export default function ElectrochemGame() {
+  const [packs, setPacks] = useState<PackEntry[]>([])
+  const [selectedId, setSelectedId] = useState('')
   const [pack, setPack] = useState<ElectrochemPack>()
   const [failed, fail] = useState(false)
   const [attempt, retry] = useState(0)
@@ -14,17 +16,27 @@ export default function ElectrochemGame() {
     fail(false)
     let active = true
     contentRepository.getManifest('chem').then(m => {
-      const entry = m.electrochemPacks?.[0]
-      if (!entry) throw new Error('Thiếu gói')
-      return contentRepository.getElectrochemPack('chem', entry.id)
+      if (!active) return
+      const list = m.electrochemPacks
+      if (!list?.length) throw new Error('Thiếu gói bài')
+      setPacks(list)
+      return contentRepository.getElectrochemPack('chem', selectedId || list[0].id)
     }).then(data => { if (active) setPack(data) }).catch(() => { if (active) fail(true) })
     return () => { active = false }
-  }, [attempt])
+  }, [attempt, selectedId])
   return <section className="ec">
     <h1>Kỹ Sư Pin Điện &amp; Điện Phân</h1>
+    {packs.length > 1 && <div className="ec-packs" role="group" aria-label="Gói bài điện hóa">
+      {packs.map(entry => <button type="button" key={entry.id}
+        aria-pressed={entry.id === (selectedId || packs[0].id)} onClick={() => {
+          if (entry.id === (selectedId || packs[0].id)) return
+          setSelectedId(entry.id)
+          setPack(undefined)
+        }}>{entry.title}</button>)}
+    </div>}
     {failed ? <div role="alert">Không thể tải bài điện hóa.{' '}
       <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
-    </div> : pack ? <Lab pack={pack}/> : 'Đang tải…'}
+    </div> : pack ? <Lab key={pack.id} pack={pack}/> : 'Đang tải…'}
   </section>
 }
 

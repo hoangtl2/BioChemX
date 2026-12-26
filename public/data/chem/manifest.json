@@ -4,67 +4,80 @@
   "bossExams": [
     {
       "id": "bac-ninh-2025-0304",
-      "title": "Đề HSG Tỉnh Bắc Ninh 2025–2026 (Mã 0304 — Tuyển chọn 20 câu)"
+      "title": "Đề HSG Tỉnh Bắc Ninh 2025–2026 (Mã 0304 — Tuyển chọn 20 câu)",
+      "itemCount": 20
     },
     {
       "id": "bac-ninh-2026-mock-44",
-      "title": "Đề thi thử HSG Hóa học 12 tỉnh Bắc Ninh 2026"
+      "title": "Đề thi thử HSG Hóa học 12 tỉnh Bắc Ninh 2026",
+      "itemCount": 44
     },
     {
       "id": "bac-ninh-2026-mock-02",
-      "title": "Đề thi thử HSG Hóa học 12 tỉnh Bắc Ninh — Đề số 2"
+      "title": "Đề thi thử HSG Hóa học 12 tỉnh Bắc Ninh — Đề số 2",
+      "itemCount": 44
     }
   ],
   "detectivePacks": [
     {
       "id": "chem12-core",
-      "title": "Thám tử hóa học • Sáu mẫu chưa biết"
+      "title": "Thám tử hóa học • Sáu mẫu chưa biết",
+      "itemCount": 6
     },
     {
       "id": "chem12-advanced",
-      "title": "Thám tử hóa học • Sáu mẫu hữu cơ nâng cao"
+      "title": "Thám tử hóa học • Sáu mẫu hữu cơ nâng cao",
+      "itemCount": 6
     }
   ],
   "impostorPacks": [
     {
       "id": "chem12-traps",
-      "title": "Tìm lỗi sai • Sáu bẫy HSG Hóa 12"
+      "title": "Tìm lỗi sai • Sáu bẫy HSG Hóa 12",
+      "itemCount": 6
     },
     {
       "id": "chem12-advanced-traps",
-      "title": "Tìm lỗi sai • Sáu bẫy HSG chuyên sâu"
+      "title": "Tìm lỗi sai • Sáu bẫy HSG chuyên sâu",
+      "itemCount": 6
     }
   ],
   "dominoPacks": [
     {
       "id": "chem12-chains",
-      "title": "Sáu chuỗi chuyển hóa Hóa 12"
+      "title": "Sáu chuỗi chuyển hóa Hóa 12",
+      "itemCount": 6
     },
     {
       "id": "chem12-hsg-chains",
-      "title": "Bốn chuỗi chuyển hóa HSG Hóa 12"
+      "title": "Bốn chuỗi chuyển hóa HSG Hóa 12",
+      "itemCount": 4
     }
   ],
   "memoryPacks": [
     {
       "id": "chem12-cards",
-      "title": "Thẻ ghi nhớ Hóa học 12"
+      "title": "Thẻ ghi nhớ Hóa học 12",
+      "itemCount": 3
     },
     {
       "id": "chem12-organic-cards",
-      "title": "Thẻ hữu cơ và polymer Hóa 12"
+      "title": "Thẻ hữu cơ và polymer Hóa 12",
+      "itemCount": 2
     }
   ],
   "electrochemPacks": [
     {
       "id": "chem12-cells",
-      "title": "Pin điện và điện phân"
+      "title": "Pin điện và điện phân",
+      "itemCount": 12
     }
   ],
   "equilibriumPacks": [
     {
       "id": "chem12-lechatelier",
-      "title": "Chuyển dịch cân bằng hóa học"
+      "title": "Chuyển dịch cân bằng hóa học",
+      "itemCount": 5
     }
   ]
 }

@@ -159,6 +159,11 @@ function pack(data, entry, subject, kind) {
   check(data.id === entry.id && data.subject === subject, 'id hoặc subject không khớp manifest')
   check(text(data.title) && Array.isArray(data.topicTags) && data.topicTags.every(text)
     && text(data.updatedAt) && Number.isFinite(Date.parse(data.updatedAt)), 'Kiểm tra title, topicTags, updatedAt')
+  if (entry.itemCount !== undefined) {
+    const field = { bossExams: 'questions', dominoPacks: 'chains', memoryPacks: 'decks', equilibriumPacks: 'systems' }[kind] ?? 'cases'
+    check(Number.isInteger(entry.itemCount) && entry.itemCount > 0, 'itemCount phải là số nguyên dương')
+    check(entry.itemCount === data[field]?.length, 'itemCount không khớp số phần tử trong ' + field)
+  }
   images(data, subject)
   if (kind === 'equilibriumPacks') return equilibrium(data)
   if (kind === 'electrochemPacks') return electrochem(data)

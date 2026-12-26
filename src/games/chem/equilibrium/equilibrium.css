@@ -62,3 +62,9 @@
   .eq button:enabled:active { transform: scale(.985); box-shadow: var(--shadow-sm) }
   .eq-gauge g { transition: transform 240ms cubic-bezier(.22,1.12,.36,1) }
 }
+
+.eq-packs { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:16px; }
+.eq-packs button { border-radius:999px; overflow-wrap:anywhere; font-weight:600 }
+.eq-packs button { padding:8px 16px; border:1px solid var(--border-strong); background:var(--bg-surface) }
+.eq-packs button:hover { border-color:var(--accent-primary) }
+.eq-packs button[aria-pressed=true] { background:var(--subject-chem-soft); color:var(--accent-primary); border-color:currentColor }

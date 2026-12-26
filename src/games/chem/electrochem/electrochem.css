@@ -63,3 +63,6 @@
   }
   .ec :is(button, select):enabled:active { transform: scale(.985); box-shadow: var(--shadow-sm) }
 }
+
+.ec-packs { display:flex; flex-wrap:wrap; gap:8px; }
+.ec-packs button { border-radius:999px; overflow-wrap:anywhere; font-weight:600 }

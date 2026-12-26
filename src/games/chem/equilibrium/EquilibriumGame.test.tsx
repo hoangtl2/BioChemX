@@ -72,3 +72,20 @@ it('supports untimed keyboard play, final-turn review and persistent best scores
   expect(screen.getByText('Kỷ lục · 92/100')).toBeTruthy()
   expect((await progressStore.getSnapshot('chem')).streak).toBe(1)
 })
+
+it('leaves the active reactor when switching packs', async () => {
+  const second = { ...pack, id: 'second', title: 'Cân bằng nâng cao',
+    systems: [{ ...pack.systems[0], title: 'Hệ nâng cao' }] }
+  vi.spyOn(contentRepository, 'getManifest').mockResolvedValue({
+    subject: 'chem', schemaVersion: 1, bossExams: [], impostorPacks: [], detectivePacks: [], equilibriumPacks: [pack, second],
+  })
+  vi.spyOn(contentRepository, 'getEquilibriumPack').mockImplementation(async (_, id) => id === pack.id ? pack : second)
+  render(<EquilibriumGame/>)
+  fireEvent.click(await screen.findByText(pack.systems[0].title))
+  expect(screen.getByRole('progressbar')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: second.title, pressed: false }))
+  await screen.findByText(second.systems[0].title)
+  expect(screen.getByRole('button', { name: second.title, pressed: true })).toBeTruthy()
+  expect(screen.queryByRole('progressbar')).toBeNull()
+  expect(screen.getByRole('switch')).toBeTruthy()
+})

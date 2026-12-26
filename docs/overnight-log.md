@@ -105,3 +105,20 @@ cd /home/hoangtl2/.gemini/antigravity/scratch/biochemx
 git log --oneline main..overnight/2026-12-26
 git switch main && git merge --ff-only overnight/2026-12-26 && git push origin main
 ```
+
+
+---
+
+# BioChemX Pack Expansion Run (`overnight/2026-12-26-pack-expansion`)
+
+- **Started:** 2026-12-26 07:00 (+07) from `origin/main` (`9cdfac2`, post PR #3)
+- **Coordinator:** Antigravity (Gemini) | **Worker:** Codex CLI (`gpt-6.3-astra`, `model_reasoning_effort="low"`)
+
+## Expansion Status
+- [x] M1: Real item counts on `HomeHub` + multi-pack pill selectors in `ElectrochemGame` & `EquilibriumGame` — **COMPLETE** (`59/59` tests)
+- [ ] M2: HSG 12 provincial research + 6 new Olympiad/creative packs (`detective`, `impostor`, `domino`, `memory`, `electrochem`, `equilibrium`)
+- [ ] M3: Expanded unit tests & Chromium QA (`/tmp/biochemx-qa`)
+- [ ] M4: Bounded 3-round enhancement loop
+
+## Expansion Commit Log
+- **M1 (Real Counts & Multi-Pack Selectors):** Added validated optional `itemCount` to `PackEntry` / `manifest.json` / `scripts/validate-data.mjs`, updated `HomeHub.tsx` to display real counts (`12 mẫu chất`, `12 hồ sơ`, `10 chuỗi`, `5 bộ thẻ`, `12 bài tập`, `5 hệ cân bằng`, `· 44 câu`) without extra JSON fetches, added accessible pill-bar multi-pack selectors in `ElectrochemGame` & `EquilibriumGame`, and added 3 unit tests (`59/59` passing).

@@ -8,9 +8,18 @@ import { Illustration } from './Illustration'
 type Exam = PackEntry & { resume: boolean }
 type QuickGameId = Exclude<GameId, 'boss'>
 
+function countLabel(packs: PackEntry[] = [], unit: string) {
+  let total = 0
+  for (const pack of packs) {
+    if (pack.itemCount === undefined) return packs.length + ' gói bài'
+    total += pack.itemCount
+  }
+  return packs.length ? total + ' ' + unit : '0 gói bài'
+}
+
 export function HomeHub({ subject }: { subject: SubjectConfig }) {
   const [stats, setStats] = useState<Snapshot>()
-  const [counts, setCounts] = useState<Partial<Record<QuickGameId, number>>>()
+  const [counts, setCounts] = useState<Record<QuickGameId, string>>()
   const [exams, setExams] = useState<Exam[]>()
   const [error, setError] = useState('')
   const [attempt, retry] = useState(0)
@@ -27,12 +36,12 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
     contentRepository.getManifest(id).then(async m => {
       if (!active) return
       setCounts({
-        detective: m.detectivePacks.length,
-        impostor: m.impostorPacks.length,
-        domino: m.dominoPacks?.length ?? 0,
-        memory: m.memoryPacks?.length ?? 0,
-        electrochem: m.electrochemPacks?.length ?? 0,
-        equilibrium: m.equilibriumPacks?.length ?? 0,
+        detective: countLabel(m.detectivePacks, 'mẫu chất'),
+        impostor: countLabel(m.impostorPacks, 'hồ sơ'),
+        domino: countLabel(m.dominoPacks, 'chuỗi'),
+        memory: countLabel(m.memoryPacks, 'bộ thẻ'),
+        electrochem: countLabel(m.electrochemPacks, 'bài tập'),
+        equilibrium: countLabel(m.equilibriumPacks, 'hệ cân bằng'),
       })
       const list = await Promise.all(m.bossExams.map(async exam => ({
         ...exam, resume: !!(await progressStore.getBossCheckpoint(id, exam.id)),
@@ -54,7 +63,7 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
         {exams?.length === 0 && <p className="empty">Chưa có đề thi cho môn này.</p>}
         {exams?.map(e => <a className="exam" key={e.id} href={base + 'boss/' + e.id}>
           {e.resume ? 'Tiếp tục đề' : 'Mở đề'}
-          <span className="exam-title">{e.title}</span>
+          <span className="exam-title">{e.title}{e.itemCount !== undefined && !e.title.includes(e.itemCount + ' câu') && <small> · {e.itemCount} câu</small>}</span>
           <span aria-hidden="true" className={e.resume ? 'badge resume' : 'badge'}>
             {e.resume ? 'Tiếp tục' : 'Mở đề'}
           </span>
@@ -81,7 +90,7 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
         <a key={game.id} className={'panel quick ' + game.id} href={base + game.id}>
           <div className="vessel"><Illustration game={game.id}/></div>
           <div>
-            {counts && game.id !== 'boss' && <small>{counts[game.id]} gói bài</small>}
+            {counts && game.id !== 'boss' && <small>{counts[game.id]}</small>}
             <h3>{game.title}</h3><p>{game.description}</p>
             <span>Vào phòng <ArrowRight aria-hidden="true" size={17}/></span>
           </div>

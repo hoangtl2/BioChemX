@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Heart } from 'lucide-react'
 import { renderChemInline } from '../../../components/ChemText'
-import type { EquilibriumPack, EquilibriumSystem, Perturbation } from '../../../domain/schemas'
+import type { PackEntry, EquilibriumPack, EquilibriumSystem, Perturbation } from '../../../domain/schemas'
 import { contentRepository, progressStore } from '../../../services'
 import { ReactorGauge } from './ReactorGauge'
 import './equilibrium.css'
@@ -22,6 +22,8 @@ function Reaction({ system }: { system: EquilibriumSystem }) {
 }
 
 export default function EquilibriumGame() {
+  const [packs, setPacks] = useState<PackEntry[]>([])
+  const [selectedId, setSelectedId] = useState('')
   const [pack, setPack] = useState<EquilibriumPack>()
   const [best, setBest] = useState<Record<string, number>>({})
   const [warning, warn] = useState('')
@@ -33,12 +35,14 @@ export default function EquilibriumGame() {
     fail(false)
     let active = true
     contentRepository.getManifest('chem').then(m => {
-      const entry = m.equilibriumPacks?.[0]
-      if (!entry) throw new Error()
-      return contentRepository.getEquilibriumPack('chem', entry.id)
+      if (!active) return
+      const list = m.equilibriumPacks
+      if (!list?.length) throw new Error('Thiếu gói bài')
+      setPacks(list)
+      return contentRepository.getEquilibriumPack('chem', selectedId || list[0].id)
     }).then(data => { if (active) setPack(data) }).catch(() => { if (active) fail(true) })
     return () => { active = false }
-  }, [attempt])
+  }, [attempt, selectedId])
   useEffect(() => {
     progressStore.getSnapshot('chem').then(s => setBest(s.equilibriumBest))
       .catch(() => warn('Không thể đọc kỷ lục.'))
@@ -56,6 +60,15 @@ export default function EquilibriumGame() {
 
   return <section className="eq">
     <h1>Cần Gạt Cân Bằng</h1>
+    {packs.length > 1 && <div className="eq-packs" role="group" aria-label="Gói bài cân bằng">
+      {packs.map(entry => <button type="button" key={entry.id}
+        aria-pressed={entry.id === (selectedId || packs[0].id)} onClick={() => {
+          if (entry.id === (selectedId || packs[0].id)) return
+          setSelectedId(entry.id)
+          setPack(undefined)
+          select(undefined)
+        }}>{entry.title}</button>)}
+    </div>}
     {warning && <p role="alert">{warning}</p>}
     {system ? <Reactor system={system} slow={slow} save={save} exit={() => select(undefined)}/> :
       pack ? <>

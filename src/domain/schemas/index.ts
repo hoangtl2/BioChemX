@@ -1,7 +1,7 @@
 import type { SubjectId } from '../../subjects/types'
 
 // Pack IDs double as filenames within each game's directory.
-export interface PackEntry { id: string; title: string }
+export interface PackEntry { id: string; title: string; itemCount?: number }
 export interface SubjectManifest {
   schemaVersion: 1
   subject: SubjectId
