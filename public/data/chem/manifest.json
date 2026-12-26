@@ -62,6 +62,11 @@
       "id": "chem12-hsg-chains",
       "title": "Bốn chuỗi chuyển hóa HSG Hóa 12",
       "itemCount": 4
+    },
+    {
+      "id": "chem12-olympiad-chains",
+      "title": "Năm chuỗi chuyển hóa Olympic HSG Hóa 12",
+      "itemCount": 5
     }
   ],
   "memoryPacks": [
@@ -74,6 +79,11 @@
       "id": "chem12-organic-cards",
       "title": "Thẻ hữu cơ và polymer Hóa 12",
       "itemCount": 2
+    },
+    {
+      "id": "chem12-olympiad-cards",
+      "title": "Thẻ Olympic HSG Hóa 12",
+      "itemCount": 3
     }
   ],
   "electrochemPacks": [
