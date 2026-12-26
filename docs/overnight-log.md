@@ -176,3 +176,22 @@ cd /home/hoangtl2/.gemini/antigravity/scratch/biochemx
 git switch main && git pull origin main
 git merge --ff-only overnight/2026-12-26-pack-expansion && git push origin main
 ```
+
+
+---
+
+# BioChemX Continuous Upgrade Run (UI 2.0 + HSG Content & SVG Loop)
+
+- **Started:** 2026-12-26 07:43 (+07) on `overnight/2026-12-26-pack-expansion` (continuing from `eeead7d`)
+- **Commit Policy:** Every commit includes `Co-authored-by: hoangguet <hoangviethoang37@gmail.com>`
+- **Coordinator:** Antigravity (Gemini) | **Worker:** Codex CLI (`gpt-6.3-astra`, `model_reasoning_effort="low"`) — **0 quota errors**
+
+## Phase A — Web UI & Game Effects 2.0 (COMPLETE)
+- `b2861da` **Task 1 — Shared Lab Sound System & Header Toggle:** Created `src/services/sound.ts` (13 Web Audio SFX, `biochemx:v1:ui:sfx`), synchronized Header & Boss mute buttons via `useSyncExternalStore`, wired contextual SFX into all 7 games, added persistence unit test (`62/62` tests).
+- `ed4998d` **Task 2 — HomeHub Conquest Progress Bars & Lab Visual Depth:** Added deduplicated per-game conquest progress bars (`role="progressbar"`, semantic `--ink`/`--wash`, GPU `scaleX`) on all 6 quick-game cards + dual-axis laboratory coordinate grid on Hero + vessel rings (`63/63` tests).
+- `64c2fd1` **Task 3A — Chemical Effects 2.0 (Detective, Impostor, Domino, Memory + CelebrationBurst):** Created lightweight SVG/CSS `CelebrationBurst`, live animated SVG test tubes (`gas`, `precipitate`, `mirror`, `color-change`), bouncing crimson examiner stamp `"Bắt trúng lỗi!"` + 15s pulse, Domino reaction rail + Speedrun medal, Memory 3D flip sheen + popping Combo badge + 15s warning.
+- `e5d7747` **Task 3B — Chemical Effects 2.0 (Electrochem, Equilibrium, Boss):** Animated electron particles & radiant LED halo in Galvani mode, rising gas bubbles (`H₂`, `O₂`, `Cl₂`) & metallic cathode plating in Electrolysis mode, chemistry-aware chamber tints (Cobalt complex pink↔blue, `N₂O₄/NO₂`, warm/cool) & 1-heart needle tremble in Equilibrium, S/A rank victory burst in Boss Summary.
+- *(QA verified)* **Task 4 — Full Chromium Visual QA (`/tmp/biochemx-qa` cleaned):** Checked Home (Light/Dark, `1440px`/`390px`/`320px`) + all 7 live interactive games: **`0` JS errors, `0` HTTP 404s, `0px` horizontal overflow**; visually inspected every screenshot by eye.
+
+## Phase B — Continuous Enhancement Loop (Running until `.stop-overnight` or user stop)
+- *(in progress)* Cycle 1 · Round 1 starting...
