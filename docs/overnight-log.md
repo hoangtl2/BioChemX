@@ -222,3 +222,7 @@ git merge --ff-only overnight/2026-12-26-pack-expansion && git push origin main
   - **`human-review-flags` (Cycle 2 R1):**
     1. `domino/chem12-applied-chains.json` `copper-complex-cycle` step 4: notes that acidifying `[Cu(NH₃)₄](OH)₂` with `H₂SO₄` yields a mixed aqueous solution of `CuSO₄` and `(NH₄)₂SO₄` (not pure isolated `CuSO₄`).
     2. `electrochem/chem12-applied-cells.json` `al-cu` (`2.016 V`): prompt explicitly states ignoring the passive `Al₂O₃` oxide layer so standard `Al³⁺/Al = −1.676 V` applies cleanly.
+- **Cycle 2 · Round 2 — Live Chromium QA of KI Diaphragm & Ag Electroplating Cells + Bug Fixes:**
+  - Solved both `ki-membrane` and `agno3-plating` live in Playwright Chromium (`1440px` Light & `390px` Dark) plus checked `chem12-applied-chains` (`Chuyển hóa đồng`).
+  - Eye-inspection caught and fixed two real UI bugs: replaced hardcoded `'Cu (anode tan)'` label in `ElectrochemGame.tsx` with dynamic stripping of `\ce{...}` so `Ag (anode tan)` renders accurately; colored `active_ag` silver electrodes metallic silver `#94A3B8` instead of copper amber in `CellDiagram.tsx`.
+  - Re-verified fixed silver electroplating cell live in Chromium (`0` JS errors, `0` 404s, `0px` overflow) and cleaned `/tmp/biochemx-qa`.

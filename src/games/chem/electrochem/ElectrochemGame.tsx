@@ -134,7 +134,7 @@ function Experiment({ active, item, save }: { active: boolean; item: Item; save:
                 const rank = order.indexOf(x)
                 return <button key={x} aria-pressed={rank >= 0} onClick={() =>
                   change({ [side]: rank < 0 ? [...order,x] : order.filter(y => y !== x) })}>
-                  {rank >= 0 && (rank+1) + '. '}{x.includes('anode tan') ? 'Cu (anode tan)' : renderChemInline(x)}
+                  {rank >= 0 && (rank+1) + '. '}{x.includes('anode tan') ? x.replace(/^\\ce\{(.+)\}$/, '$1') : renderChemInline(x)}
                 </button>
               })}</div>
             </div>

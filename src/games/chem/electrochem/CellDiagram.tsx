@@ -61,7 +61,7 @@ export function CellDiagram({ item, answer, solved }: { item: Item; answer: Answ
         <rect x="-61" y="103" width="122" height="34" rx="9" fill={surface}/>
         <text y="126">{i ? pin ? 'Cathode (+)' : 'Cathode (−)' : pin ? 'Anode (−)' : 'Anode (+)'}</text>
         <rect x="-12" y="143" width="24" height={active && solved && !i ? 78 : 104} rx="4"
-          fill={pair ? blue : active ? amber : 'var(--text-secondary)'} stroke="none"/>
+          fill={pair ? blue : activeMetal === 'Cu' ? amber : activeMetal === 'Ag' ? '#94A3B8' : 'var(--text-secondary)'} stroke="none"/>
         {gas && [-20,21,-29,28,-22,19].map((cx,j) =>
           <g key={j} transform={`translate(${cx} 238)`}>
             <circle cy={-j*9} r={3+j%3} stroke={blue} strokeWidth="1.6" fill={surface}
