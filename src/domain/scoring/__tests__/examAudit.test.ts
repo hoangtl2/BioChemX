@@ -107,4 +107,21 @@ describe('shipped Bac Ninh Boss exams end-to-end audit', () => {
       expect(new Set(assigned).size).toBe(ids.length)
     }
   })
+
+  it('validates Mock 04 Part III Vietnamese comma decimals and exact integers', () => {
+    const byId = new Map<string, BossQuestion>(fullExam4.questions.map((q) => [q.id, q]))
+    const pairs: Array<[string, string, string]> = [
+      ['p3-q1', '38', '39'],
+      ['p3-q2', '4,76', '4,75'],
+      ['p3-q3', '88,64', '88,65'],
+      ['p3-q4', '10,26', '10,25'],
+      ['p3-q5', '7', '6'],
+      ['p3-q6', '74,7', '74,6'],
+    ]
+    for (const [id, ok, bad] of pairs) {
+      const q = byId.get(id) as ShortAnswerQuestion
+      expect(gradeBossQuestion(q, ok, fullExam4.scoring).pointsEarned).toBe(0.5)
+      expect(gradeBossQuestion(q, bad, fullExam4.scoring).pointsEarned).toBe(0)
+    }
+  })
 })

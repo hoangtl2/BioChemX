@@ -258,3 +258,9 @@ git merge --ff-only overnight/2026-12-26-pack-expansion && git push origin main
     2. `p1-q9` & `p1-q10` (Nernst & concentration cell): Olympiad-grade electrochemistry using explicit `29,6 mV` / `59,2 mV` per decade formulas given in the prompt so students don't need to memorize constants.
     3. `p2-q6` (`¹³C`-labeled acetophenone MS): high-differentiation isotopic fragmentation check (`C₆H₅⁺ = 77` unchanged; `C₆H₅¹³CO⁺ = 106`, `CH₃¹³CO⁺ = 44`).
     4. `p3-q2` (copper electrorefining Ag anode mud): `100/21 = 4,7619%` rounded to `4,76%` (`numericTolerance: 0`).
+- *(clean QA pass, no code churn)* **Cycle 4 · Round 2 — Live Chromium Visual QA of HomeHub (5 Exams) & Mock Exam 04 SVGs:**
+  - Verified HomeHub with 5 Boss exams + Mock Exam 04 Boss Arena rendering `na2co3-hcl-titration-curve.svg`, `maxwell-boltzmann-catalyst.svg`, and `acetophenone-ir-ms.svg` at `1440px` & `390px` (Light & Dark): **`0` JS errors, `0` 404s, `0px` horizontal overflow**, centered crisp SVGs. Cleaned `/tmp/biochemx-qa`.
+- **Cycle 4 · Round 3 — Mock 04 Edge Tests & Comprehensive Cycle 4 Audit:**
+  - Added Mock 04 Part III edge-case scoring test (`38`, `4,76`, `88,64`, `10,26`, `7`, `74,7`) in `src/domain/scoring/__tests__/examAudit.test.ts` -> **68/68 tests passing across 11 files**.
+  - Re-ran full 100% Python + XML + KaTeX/mhchem audit across all packs & **21 valid SVGs** (`< 15 KB`, 0 violet, 0 KaTeX errors), `validate:data`, `typecheck`, `test`, `build` green, `/tmp` cleaned.
+  - **Cycle 4 Totals:** Boss **5 exams / 196q (4 full 44q/20pt)** · Detective **4 packs / 24** · Impostor **4 packs / 24** · Domino **4 packs / 20** · Memory **4 packs / 11 decks (88 pairs)** · Electrochem **3 packs / 24** · Equilibrium **3 packs / 11 systems (132 turns)** · **21 SVGs**.
