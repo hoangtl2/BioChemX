@@ -129,6 +129,7 @@ main { padding-block: clamp(20px, 5vw, 62px) }
   box-shadow: var(--shadow-sm);
 }
 .exam-title { flex: 1; min-width: 0; font-size: 14px; color: var(--text-primary) }
+.exam-title small { color: var(--text-secondary); font-weight: 500; white-space: nowrap }
 .exam .badge, .exam svg { flex: none; margin-left: 8px }
 .exam .badge {
   padding: 4px 9px;

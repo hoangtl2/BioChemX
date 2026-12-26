@@ -117,7 +117,7 @@ git switch main && git merge --ff-only overnight/2026-12-26 && git push origin m
 ## Expansion Status
 - [x] M1: Real item counts on `HomeHub` + multi-pack pill selectors in `ElectrochemGame` & `EquilibriumGame` — **COMPLETE** (`59/59` tests)
 - [x] M2: HSG 12 provincial research + 6 new Olympiad/creative packs (`detective`, `impostor`, `domino`, `memory`, `electrochem`, `equilibrium`) — **COMPLETE** (`61/61` tests, 100% dual-ai + Python + KaTeX audited)
-- [ ] M3: Expanded unit tests & Chromium QA (`/tmp/biochemx-qa`)
+- [x] M3: Expanded unit tests & Chromium QA (`/tmp/biochemx-qa`) — **COMPLETE** (`0` JS/404/overflow issues; visual eye-check fixed long Cobalt complex formula clipping via 2-col Equilibrium cards & `nowrap` exam count)
 - [ ] M4: Bounded 3-round enhancement loop
 
 ## Expansion Commit Log
@@ -128,10 +128,13 @@ git switch main && git merge --ff-only overnight/2026-12-26 && git push origin m
 - `e6a8cc1` **M2.2 Olympiad Domino & Memory Packs (`original-hsg-creative` | `dual-ai`):**
   - `domino/chem12-olympiad-chains.json` (+5 chains / 21 steps / 42 traps -> **15 total Domino chains**: Cumene→Picric acid, Phenol→Aspirin→2 salts, Starch→Maltose→Calcium gluconate, Ethylene→PET→recycling, Iron oxidation-state redox).
   - `memory/chem12-olympiad-cards.json` (+3 decks / 24 pairs -> **8 decks / 64 total pairs**: 3d transition-metal complexes, Applied pharma & industry, HSG catalysts & conditions).
-- *(this commit)* **M2.3 Olympiad Electrochem & Equilibrium Packs (`original-hsg-creative` | `dual-ai`):**
+- `37eee2f` **M2.3 Olympiad Electrochem & Equilibrium Packs (`original-hsg-creative` | `dual-ai`):**
   - `electrochem/chem12-olympiad-cells.json` (+6 cases -> **18 total Electrochem cases**: Al–Ag `2.475 V`, Zn–Fe sacrificial `0.323 V`, Ni–Ag 4-electrode `1.056 V`, CuCl₂ inert, CuSO₄+NaCl anode switch, Copper electroplating active Cu anode).
   - `equilibrium/chem12-olympiad-lechatelier.json` (+3 systems / 36 turns -> **8 systems / 96 total Le Chatelier turns**: Methanol synthesis, Water–Gas Shift `Δn=0`, Thermochromic `[Co(H₂O)₆]²⁺ + 4Cl⁻ ⇌ [CoCl₄]²⁻ + 6H₂O` pink↔blue aqueous complex).
   - Added audit unit tests for both packs (`61/61` tests passing).
+- *(this commit)* **M3 — Live Chromium Visual QA & Layout Refinements:**
+  - Verified real item counts (`18 mẫu chất`, `18 hồ sơ`, `15 chuỗi`, `8 bộ thẻ`, `18 bài tập`, `8 hệ cân bằng`) and interactive pack switching across all 6 games at `1440px` & `390px`, Light & Dark (`0` JS errors, `0` 404s, `0px` horizontal overflow).
+  - Eye-check catches fixed & re-verified: switched `.eq-systems` to 2-column desktop cards so long aqueous complex equation `[Co(H₂O)₆]²⁺ + 4Cl⁻ ⇌ [CoCl₄]²⁻ + 6H₂O` renders with `0px` clipping; added muted `white-space: nowrap` styling on `.exam-title small` (`· 44 câu`). Cleaned `/tmp/biochemx-qa`.
 
 ### Expansion `human-review-flags`
 1. **`det-13` (Salicylic acid + `Br₂` water):** Decolorizes bromine water and forms white precipitate (bromination / decarboxylative 2,4,6-tribromophenol under excess bromine water).
