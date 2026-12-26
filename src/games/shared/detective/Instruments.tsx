@@ -45,21 +45,36 @@ export function Infrared({ irPeaks: peaks, irImage, subject }: DetectiveCase & {
 }
 
 export function MassSpectrum({ molarMass, fragments = [] }: MsData) {
-  const ions = [...fragments, { mz: molarMass, intensity: 100, note: 'Ion phân tử' }]
+  const ions = [...fragments, { mz: molarMass, intensity: 100, note: 'Ion phân tử (M⁺)' }]
+  const [index, select] = useState(0)
+  const selected = index < ions.length ? index : 0
+  const active = fragments.length > 0 ? ions[selected] : undefined
   const max = Math.max(...ions.map(f => f.mz))
   return <article>
     <h3>Phổ MS</h3>
     <strong className="dl-mass font-lab-mono">M = {molarMass} g/mol</strong>
+    {active && <output className="dl-tag font-lab-mono" style={{ marginTop: 8 }}>
+      m/z = {active.mz} · {active.note ?? 'Mảnh ion'}
+    </output>}
     <svg className="dl-plot" role="img" aria-label="Phổ MS theo m/z" viewBox="0 0 560 165">
       <path d="M24 10V126H540" fill="none" stroke="currentColor"/>
       <text x="24" y="151">0</text><text x="280" y="151">m/z</text>
-      {ions.map(({mz,intensity,note},i) => <g key={i} transform={`translate(${24 + 480*mz/max} 126)`}>
-        <title>{mz} · {note}</title>
+      {ions.map(({mz,intensity,note},i) => <g key={i} transform={`translate(${24 + 480*mz/max} 126)`}
+        onPointerEnter={active && (() => select(i))} onClick={active && (() => select(i))}>
+        <title>{mz} · {note ?? 'Mảnh ion'}</title>
         <rect y={-intensity} height={intensity} x="-2" width="4"
-          fill={i === fragments.length ? 'var(--accent-primary)' : 'currentColor'}/>
+          fill={active && selected === i ? 'var(--accent-amber)' :
+            i === fragments.length ? 'var(--accent-primary)' : 'currentColor'}/>
         <text y={-intensity-7}>{mz}</text>
+        {active && <rect x="-10" y="-120" width="20" height="120" fill="transparent" cursor="pointer"/>}
       </g>)}
     </svg>
+    {active && <table><thead><tr><th>m/z</th><th>Mảnh ion</th><th>Cường độ</th></tr></thead>
+      <tbody>{ions.map((ion,i) => <tr key={i} onMouseEnter={() => select(i)}>
+        <td><button type="button" className="font-lab-mono" aria-pressed={selected === i} onClick={() => select(i)}>{ion.mz}</button></td>
+        <td>{ion.note ?? 'Mảnh ion'}</td><td>{i === fragments.length ? 'M⁺' : ion.intensity + '%'}</td>
+      </tr>)}</tbody>
+    </table>}
   </article>
 }
 
