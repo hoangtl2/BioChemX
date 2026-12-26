@@ -226,3 +226,7 @@ git merge --ff-only overnight/2026-12-26-pack-expansion && git push origin main
   - Solved both `ki-membrane` and `agno3-plating` live in Playwright Chromium (`1440px` Light & `390px` Dark) plus checked `chem12-applied-chains` (`Chuyển hóa đồng`).
   - Eye-inspection caught and fixed two real UI bugs: replaced hardcoded `'Cu (anode tan)'` label in `ElectrochemGame.tsx` with dynamic stripping of `\ce{...}` so `Ag (anode tan)` renders accurately; colored `active_ag` silver electrodes metallic silver `#94A3B8` instead of copper amber in `CellDiagram.tsx`.
   - Re-verified fixed silver electroplating cell live in Chromium (`0` JS errors, `0` 404s, `0px` overflow) and cleaned `/tmp/biochemx-qa`.
+- **Cycle 2 · Round 3 — Regression Tests & Comprehensive Cycle 2 Audit:**
+  - Added regression tests in `src/games/chem/electrochem/ElectrochemGame.test.tsx` (verifying `Ag (anode tan)` dynamic label, `Ag tan` / `Ag bám` live solve, and applied Galvani voltages `3.155 V`, `2.016 V`, `0.637 V`) and `src/games/chem/domino/DominoGame.test.tsx` (auditing all 5 applied chains & mhchem formulas) -> **66/66 tests passing across 11 files**.
+  - Full Python + XML + KaTeX/mhchem audit passed 100% (`0` errors, `18` valid SVGs `< 15 KB`), `validate:data`, `typecheck`, `test`, `build` all green, `/tmp` cleaned.
+  - **Cycle 2 Totals:** Boss **4 exams / 152q** · Detective **4 packs / 24** · Impostor **4 packs / 24** · Domino **4 packs / 20** · Memory **3 packs / 8 decks (64 pairs)** · Electrochem **3 packs / 24** · Equilibrium **2 packs / 8 systems (96 turns)** · **18 SVGs**.

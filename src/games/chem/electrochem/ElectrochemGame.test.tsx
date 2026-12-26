@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import data from '../../../../public/data/chem/electrochem/chem12-cells.json'
 import olympiad from '../../../../public/data/chem/electrochem/chem12-olympiad-cells.json'
+import applied from '../../../../public/data/chem/electrochem/chem12-applied-cells.json'
 import type { ElectrochemPack } from '../../../domain/schemas'
 import { contentRepository, progressStore } from '../../../services'
 import ElectrochemGame from './ElectrochemGame'
@@ -125,4 +126,33 @@ it('audits Olympic electrode choices, voltages and discharge products', () => {
     expect(c.anodeOrder).toEqual([first, '\\ce{H2O}'])
     expect(c.cathodeOrder).toEqual(['\\ce{Cu^2+}', '\\ce{H2O}'])
   }
+})
+
+it('renders dynamic Ag (anode tan) and audits applied high-voltage & plating cells', async () => {
+  const extra = applied as ElectrochemPack
+  expect(extra.standardPotentials).toEqual(pack.standardPotentials)
+  expect(extra.cases).toHaveLength(6)
+  expect(extra.cases.filter(c => c.mode === 'galvani').map(c => [c.id, c.targetVoltage])).toEqual([
+    ['mg-ag', 3.155],
+    ['al-cu', 2.016],
+    ['zn-pb', 0.637],
+  ])
+  vi.spyOn(contentRepository, 'getManifest').mockResolvedValue({
+    subject: 'chem', schemaVersion: 1, bossExams: [], impostorPacks: [], detectivePacks: [], electrochemPacks: [extra],
+  })
+  vi.spyOn(contentRepository, 'getElectrochemPack').mockResolvedValue(extra)
+  render(<ElectrochemGame/>)
+  fireEvent.click(await screen.findByText('Bình Điện Phân'))
+  fireEvent.click(screen.getByText('Mạ bạc bằng anode bạc tan'))
+  const agBtn = screen.getByText('Ag (anode tan)')
+  expect(agBtn.closest('button')).toBeTruthy()
+  fireEvent.click(agBtn)
+  const rows = document.querySelectorAll<HTMLElement>('.ec-row')
+  fireEvent.click(within(rows[1]).getAllByRole('button')[1])
+  fireEvent.click(within(rows[1]).getAllByRole('button')[0])
+  fireEvent.click(screen.getByText(/Ag bám ở cathode, Ag tan ở anode/))
+  fireEvent.click(screen.getByText(/Kiểm tra ·/))
+  await screen.findByText('Kỷ lục · 100 điểm')
+  expect(screen.getByText('Ag tan')).toBeTruthy()
+  expect(screen.getByText('Ag bám')).toBeTruthy()
 })
