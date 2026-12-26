@@ -206,3 +206,7 @@ git merge --ff-only overnight/2026-12-26-pack-expansion && git push origin main
     1. `p3-q1` (`SO₂` limestone scrubber): exact `5000/57 = 87,72 kg` rounded to nearest integer `88 kg` (`numericTolerance: 0`).
     2. `p1-q21` & `p2-q6` (`methyl-salicylate-ir-ms.svg`): ester `C=O` at `1680 cm⁻¹` reflects intramolecular H-bonding + ring conjugation (lower than typical aliphatic ester `1735–1750 cm⁻¹`), and `m/z = 120` is the classic ortho-effect loss of `CH₃OH` (`32 Da`).
     3. `p1-q9` (`Fe³⁺/Fe` Latimer potential): uses `ΔG° = −nFE°` (`(0,77 + 2×(−0,44))/3 = −0,037 V`), an Olympiad-grade extension beyond standard E° subtraction.
+- **Cycle 1 · Round 2 — Nomenclature Normalization, Typo Cleanup & Centered Diagram UX + Chromium QA:**
+  - Fixed spelling typos (`nitrobenzenee`, `bromobenzenee`, `1,3-dinitrobenzeneee`, `benzeneediazonium`) in `public/data/chem/domino/chem12-chains.json` and normalized legacy `"brom"` -> CTGDPT 2018 `"bromine"` across `chem12-core.json` and `chem12-chains.json`.
+  - Upgraded `.science-thumbnail` in `src/components/science.css` (`display: flex; justify-content: center; width: 100%`, `img { width: 100%; max-height: 24rem; object-fit: contain }`) so all inline scientific SVGs render symmetrically centered and crisp in both Light & Dark themes (catching and fixing an SVG collapse edge case during eye-inspection).
+  - Re-verified live in Playwright Chromium (`1440px` & `390px`, Light & Dark, `0` JS errors, `0` 404s, `0px` overflow) and cleaned `/tmp/biochemx-qa`.

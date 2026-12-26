@@ -14,8 +14,18 @@
 .science-table th { background: var(--bg-surface-muted); font-weight: 600 }
 .science-table td { border-top: 1px solid var(--border-subtle) }
 .science-table :is(th, td) + * { border-left: 1px solid var(--border-subtle) }
-.science-thumbnail { cursor: zoom-in; min-width: 44px; min-height: 44px; padding: 8px; background: white }
-.science-thumbnail img { max-height: 18rem }
+.science-thumbnail {
+  cursor: zoom-in;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  background: white;
+}
+.science-thumbnail img { display: block; width: 100%; max-height: 24rem; object-fit: contain }
 .science-dialog {
   margin: auto;
   padding: 0;

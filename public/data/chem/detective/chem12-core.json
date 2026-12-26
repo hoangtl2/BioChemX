@@ -17,7 +17,7 @@
     },
     {
       "id": "br2",
-      "label": "Nước brom",
+      "label": "Nước bromine",
       "formula": "\\ce{Br2}"
     },
     {
@@ -75,7 +75,7 @@
           "colorHex": "#CBD5E1"
         },
         "br2": {
-          "phenomenon": "Nước brom nhạt màu do thế trên vòng hoạt hóa bởi amino.",
+          "phenomenon": "Nước bromine nhạt màu do thế trên vòng hoạt hóa bởi amino.",
           "visualEffect": "color_change",
           "colorHex": "#F8FAFC"
         },
@@ -159,7 +159,7 @@
           "colorHex": "#C0C0C0"
         },
         "br2": {
-          "phenomenon": "Nước brom mất màu do oxi hóa đầu khử.",
+          "phenomenon": "Nước bromine mất màu do oxi hóa đầu khử.",
           "visualEffect": "color_change",
           "colorHex": "#F8FAFC"
         },
@@ -248,7 +248,7 @@
           "colorHex": "#C0C0C0"
         },
         "br2": {
-          "phenomenon": "Không mất màu nhanh khi lắc lạnh, brom có thể phân bố giữa hai pha.",
+          "phenomenon": "Không mất màu nhanh khi lắc lạnh, bromine có thể phân bố giữa hai pha.",
           "visualEffect": "none",
           "colorHex": "#CBD5E1"
         },
@@ -337,7 +337,7 @@
           "colorHex": "#CBD5E1"
         },
         "br2": {
-          "phenomenon": "Mất màu brom và xuất hiện kết tủa trắng 2,4,6-tribromoaniline.",
+          "phenomenon": "Mất màu bromine và xuất hiện kết tủa trắng 2,4,6-tribromoaniline.",
           "visualEffect": "precipitate",
           "colorHex": "#FFFFFF"
         },
@@ -421,7 +421,7 @@
           "colorHex": "#CBD5E1"
         },
         "br2": {
-          "phenomenon": "Nước brom giữ màu vàng cam.",
+          "phenomenon": "Nước bromine giữ màu vàng cam.",
           "visualEffect": "none",
           "colorHex": "#D97706"
         },
@@ -527,7 +527,7 @@
           "colorHex": "#CBD5E1"
         },
         "br2": {
-          "phenomenon": "Mất màu nước brom và xuất hiện ngay kết tủa trắng 2,4,6-tribromophenol.",
+          "phenomenon": "Mất màu nước bromine và xuất hiện ngay kết tủa trắng 2,4,6-tribromophenol.",
           "visualEffect": "precipitate",
           "colorHex": "#FFFFFF"
         },
@@ -552,7 +552,7 @@
           "colorHex": "#8051AD"
         }
       },
-      "extraHint": "Nhóm \\ce{-OH} gắn trực tiếp vào nguyên tử carbon của vòng benzene; phản ứng thế brom xảy ra rất dễ dàng ở các vị trí ortho và para.",
+      "extraHint": "Nhóm \\ce{-OH} gắn trực tiếp vào nguyên tử carbon của vòng benzene; phản ứng thế bromine xảy ra rất dễ dàng ở các vị trí ortho và para.",
       "candidateChoices": [
         {
           "id": "a",
@@ -586,7 +586,7 @@
         }
       ],
       "correctChoiceId": "a",
-      "optimalPathNote": "Thử nước brom thấy kết tủa trắng ngay loại hết trừ phenol và aniline; thêm 1 phép đo M = 94 (hoặc thử NaOH thấy tan) là chốt chính xác Phenol với 70 điểm còn lại."
+      "optimalPathNote": "Thử nước bromine thấy kết tủa trắng ngay loại hết trừ phenol và aniline; thêm 1 phép đo M = 94 (hoặc thử NaOH thấy tan) là chốt chính xác Phenol với 70 điểm còn lại."
     }
   ]
 }
