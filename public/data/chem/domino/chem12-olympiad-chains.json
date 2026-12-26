@@ -1,0 +1,695 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-olympiad-chains",
+  "title": "Năm chuỗi chuyển hóa Olympic HSG Hóa 12",
+  "topicTags": [
+    "Phenol",
+    "Carbohydrate",
+    "Polymer",
+    "Iron"
+  ],
+  "updatedAt": "2026-12-26",
+  "chains": [
+    {
+      "id": "cumene-picric",
+      "title": "Từ benzene đến picric acid qua cumene",
+      "startSpecies": "Benzene",
+      "targetSpecies": "Picric acid",
+      "steps": [
+        {
+          "fromSpecies": "Benzene",
+          "toSpecies": "Cumene",
+          "correctCardId": "c1-0",
+          "explanation": "Trong môi trường acid, propene gắn vào vòng benzene qua carbon giữa, tạo isopropylbenzene.",
+          "trapIds": [
+            "c1-1",
+            "c1-2"
+          ]
+        },
+        {
+          "fromSpecies": "Cumene",
+          "toSpecies": "Phenol",
+          "correctCardId": "c2-0",
+          "explanation": "Cumene bị oxi hóa thành hydroperoxide. Acid xúc tác phân cắt chất này thành phenol và acetone.",
+          "trapIds": [
+            "c2-1",
+            "c2-2"
+          ]
+        },
+        {
+          "fromSpecies": "Phenol",
+          "toSpecies": "Sodium phenolate",
+          "correctCardId": "c3-0",
+          "explanation": "Phenol nhường proton cho OH⁻, tạo sodium phenolate và nước.",
+          "trapIds": [
+            "c3-1",
+            "c3-2"
+          ]
+        },
+        {
+          "fromSpecies": "Sodium phenolate",
+          "toSpecies": "Phenol",
+          "correctCardId": "c4-0",
+          "explanation": "Carbonic acid mạnh hơn phenol nên proton hóa ion phenolate, đồng thời tạo sodium hydrogencarbonate.",
+          "trapIds": [
+            "c4-1",
+            "c4-2"
+          ]
+        },
+        {
+          "fromSpecies": "Phenol",
+          "toSpecies": "Picric acid",
+          "correctCardId": "c5-0",
+          "explanation": "Nhóm –OH hoạt hóa vòng và định hướng thế vào các vị trí 2, 4, 6. Picric acid là 2,4,6-trinitrophenol.",
+          "trapIds": [
+            "c5-1",
+            "c5-2"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "c1-0",
+          "label": "Propene, xúc tác acid",
+          "formula": "\\ce{CH2=CH-CH3}, \\ce{H+}",
+          "isTrap": false
+        },
+        {
+          "id": "c1-1",
+          "label": "Ethylene, xúc tác acid",
+          "formula": "\\ce{CH2=CH2}, \\ce{H+}",
+          "isTrap": true,
+          "trapSideProduct": "Ethylene chỉ đưa nhóm ethyl vào vòng, tạo ethylbenzene."
+        },
+        {
+          "id": "c1-2",
+          "label": "Acyl hóa Friedel–Crafts",
+          "formula": "\\ce{CH3CH2COCl}, \\ce{AlCl3}",
+          "isTrap": true,
+          "trapSideProduct": "Sản phẩm là propiophenone, còn nhóm carbonyl."
+        },
+        {
+          "id": "c2-0",
+          "label": "Oxi hóa rồi phân cắt bằng acid loãng",
+          "formula": "\\ce{O2}, \\ce{H2SO4}",
+          "isTrap": false
+        },
+        {
+          "id": "c2-1",
+          "label": "Oxi hóa mạch nhánh, đun nóng rồi acid hóa",
+          "formula": "\\ce{KMnO4}, \\ce{H+}",
+          "isTrap": true,
+          "trapSideProduct": "Carbon cạnh vòng còn hydrogen nên mạch nhánh bị oxi hóa thành nhóm carboxyl, tạo benzoic acid."
+        },
+        {
+          "id": "c2-2",
+          "label": "Chỉ oxi hóa đến hydroperoxide",
+          "formula": "\\ce{O2}",
+          "isTrap": true,
+          "trapSideProduct": "Cumene hydroperoxide chưa phân cắt thành phenol và acetone."
+        },
+        {
+          "id": "c3-0",
+          "label": "Dung dịch kiềm",
+          "formula": "\\ce{NaOH}",
+          "isTrap": false
+        },
+        {
+          "id": "c3-1",
+          "label": "Muối hydrogencarbonate",
+          "formula": "\\ce{NaHCO3}",
+          "isTrap": true,
+          "trapSideProduct": "Phenol quá yếu để đẩy carbonic acid ra khỏi muối này."
+        },
+        {
+          "id": "c3-2",
+          "label": "Nước bromine dư",
+          "formula": "\\ce{Br2 + H2O}",
+          "isTrap": true,
+          "trapSideProduct": "Phenol tạo kết tủa trắng 2,4,6-tribromophenol."
+        },
+        {
+          "id": "c4-0",
+          "label": "Sục khí vào dung dịch ở nhiệt độ thường",
+          "formula": "\\ce{CO2 + H2O}",
+          "isTrap": false
+        },
+        {
+          "id": "c4-1",
+          "label": "Khí khô, áp suất cao, 125 °C",
+          "formula": "\\ce{CO2}",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng Kolbe–Schmitt tạo chủ yếu sodium salicylate."
+        },
+        {
+          "id": "c4-2",
+          "label": "Methyl hóa",
+          "formula": "\\ce{CH3I}",
+          "isTrap": true,
+          "trapSideProduct": "Ion phenolate thế iodide, tạo anisole."
+        },
+        {
+          "id": "c5-0",
+          "label": "Nitro hóa bằng hỗn hợp acid đặc",
+          "formula": "\\ce{HNO3}, \\ce{H2SO4}",
+          "isTrap": false
+        },
+        {
+          "id": "c5-1",
+          "label": "Nitro hóa bằng acid loãng, lạnh",
+          "formula": "\\ce{HNO3}",
+          "isTrap": true,
+          "trapSideProduct": "Chủ yếu thu được hỗn hợp 2-nitrophenol và 4-nitrophenol."
+        },
+        {
+          "id": "c5-2",
+          "label": "Bromine trong nước, dư",
+          "formula": "\\ce{Br2 + H2O}",
+          "isTrap": true,
+          "trapSideProduct": "Ba vị trí này nhận bromine, tạo 2,4,6-tribromophenol."
+        }
+      ]
+    },
+    {
+      "id": "salicylic-aspirin",
+      "title": "Từ phenol đến aspirin và các muối thủy phân",
+      "startSpecies": "Phenol",
+      "targetSpecies": "Disodium salicylate + sodium acetate",
+      "steps": [
+        {
+          "fromSpecies": "Phenol",
+          "toSpecies": "Sodium phenolate",
+          "correctCardId": "c1-0",
+          "explanation": "Phenol nhường proton cho OH⁻, tạo sodium phenolate và nước.",
+          "trapIds": [
+            "c1-1",
+            "c1-2"
+          ]
+        },
+        {
+          "fromSpecies": "Sodium phenolate",
+          "toSpecies": "Salicylic acid",
+          "correctCardId": "c2-0",
+          "explanation": "Phản ứng Kolbe–Schmitt đưa nhóm carboxyl vào vị trí ortho so với –OH. Acid hóa muối thu được salicylic acid.",
+          "trapIds": [
+            "c2-1",
+            "c2-2"
+          ]
+        },
+        {
+          "fromSpecies": "Salicylic acid",
+          "toSpecies": "Aspirin",
+          "correctCardId": "c3-0",
+          "explanation": "Acetic anhydride acetyl hóa nhóm –OH phenol, giữ nguyên nhóm –COOH của salicylic acid.",
+          "trapIds": [
+            "c3-1",
+            "c3-2"
+          ]
+        },
+        {
+          "fromSpecies": "Aspirin",
+          "toSpecies": "Disodium salicylate + sodium acetate",
+          "correctCardId": "c4-0",
+          "explanation": "Một mol aspirin tiêu thụ ba mol NaOH để trung hòa –COOH, thủy phân ester và khử proton của –OH phenol vừa tạo.",
+          "trapIds": [
+            "c4-1",
+            "c4-2"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "c1-0",
+          "label": "Dung dịch kiềm",
+          "formula": "\\ce{NaOH}",
+          "isTrap": false
+        },
+        {
+          "id": "c1-1",
+          "label": "Muối hydrogencarbonate",
+          "formula": "\\ce{NaHCO3}",
+          "isTrap": true,
+          "trapSideProduct": "Phenol quá yếu để đẩy carbonic acid ra khỏi muối này."
+        },
+        {
+          "id": "c1-2",
+          "label": "Nước bromine dư",
+          "formula": "\\ce{Br2 + H2O}",
+          "isTrap": true,
+          "trapSideProduct": "Phenol tạo kết tủa trắng 2,4,6-tribromophenol."
+        },
+        {
+          "id": "c2-0",
+          "label": "Áp suất cao, 125 °C rồi acid hóa",
+          "formula": "\\ce{CO2}, \\ce{H+}",
+          "isTrap": false
+        },
+        {
+          "id": "c2-1",
+          "label": "Sục khí vào nước ở nhiệt độ thường",
+          "formula": "\\ce{CO2 + H2O}",
+          "isTrap": true,
+          "trapSideProduct": "Carbonic acid giải phóng phenol, không gắn thêm carbon vào vòng."
+        },
+        {
+          "id": "c2-2",
+          "label": "Chỉ acid hóa",
+          "formula": "\\ce{HCl}",
+          "isTrap": true,
+          "trapSideProduct": "Ion phenolate nhận proton tạo phenol."
+        },
+        {
+          "id": "c3-0",
+          "label": "Acetic anhydride, xúc tác acid",
+          "formula": "\\ce{(CH3CO)2O}, \\ce{H2SO4}",
+          "isTrap": false
+        },
+        {
+          "id": "c3-1",
+          "label": "Ester hóa với methanol",
+          "formula": "\\ce{CH3OH}, \\ce{H2SO4}",
+          "isTrap": true,
+          "trapSideProduct": "Nhóm –COOH tạo methyl salicylate."
+        },
+        {
+          "id": "c3-2",
+          "label": "Trung hòa bằng hydrogencarbonate",
+          "formula": "\\ce{NaHCO3}",
+          "isTrap": true,
+          "trapSideProduct": "Thu được sodium salicylate, nước và CO₂."
+        },
+        {
+          "id": "c4-0",
+          "label": "Kiềm dư, đun nóng",
+          "formula": "\\ce{NaOH}",
+          "isTrap": false
+        },
+        {
+          "id": "c4-1",
+          "label": "Thủy phân trong acid loãng, đun nóng",
+          "formula": "\\ce{H2O}, \\ce{H+}",
+          "isTrap": true,
+          "trapSideProduct": "Thu được salicylic acid và acetic acid ở dạng acid tự do."
+        },
+        {
+          "id": "c4-2",
+          "label": "Một đương lượng kiềm, lạnh, phản ứng nhanh",
+          "formula": "\\ce{NaOH}",
+          "isTrap": true,
+          "trapSideProduct": "Ban đầu chỉ nhóm –COOH bị trung hòa, tạo sodium acetylsalicylate."
+        }
+      ]
+    },
+    {
+      "id": "glucose-sorbitol-gluconate",
+      "title": "Từ tinh bột đến calcium gluconate",
+      "startSpecies": "Tinh bột",
+      "targetSpecies": "Calcium gluconate",
+      "steps": [
+        {
+          "fromSpecies": "Tinh bột",
+          "toSpecies": "Maltose",
+          "correctCardId": "c1-0",
+          "explanation": "β-Amylase cắt liên kết α-1,4 từ đầu không khử, giải phóng từng đơn vị maltose và để lại dextrin ở điểm nhánh.",
+          "trapIds": [
+            "c1-1",
+            "c1-2"
+          ]
+        },
+        {
+          "fromSpecies": "Maltose",
+          "toSpecies": "Glucose",
+          "correctCardId": "c2-0",
+          "explanation": "Maltase cắt liên kết α-1,4 trong maltose, cho hai phân tử glucose.",
+          "trapIds": [
+            "c2-1",
+            "c2-2"
+          ]
+        },
+        {
+          "fromSpecies": "Glucose",
+          "toSpecies": "Gluconic acid",
+          "correctCardId": "c3-0",
+          "explanation": "Nước bromine oxi hóa nhóm –CHO ở dạng mạch hở thành –COOH và giữ nguyên nhóm –CH₂OH.",
+          "trapIds": [
+            "c3-1",
+            "c3-2"
+          ]
+        },
+        {
+          "fromSpecies": "Gluconic acid",
+          "toSpecies": "Calcium gluconate",
+          "correctCardId": "c4-0",
+          "explanation": "Hai phân tử gluconic acid trung hòa một đơn vị CaCO₃, giải phóng CO₂ và nước.",
+          "trapIds": [
+            "c4-1",
+            "c4-2"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "c1-0",
+          "label": "Thủy phân bằng β-amylase",
+          "formula": "\\ce{H2O}",
+          "isTrap": false
+        },
+        {
+          "id": "c1-1",
+          "label": "Thủy phân hoàn toàn trong acid nóng",
+          "formula": "\\ce{H2O}, \\ce{H+}",
+          "isTrap": true,
+          "trapSideProduct": "Sản phẩm cuối là glucose."
+        },
+        {
+          "id": "c1-2",
+          "label": "Thử bằng dung dịch iodine",
+          "formula": "\\ce{I2}, \\ce{KI}",
+          "isTrap": true,
+          "trapSideProduct": "Iodine tạo phức xanh tím với amylose, không cắt mạch tinh bột."
+        },
+        {
+          "id": "c2-0",
+          "label": "Thủy phân bằng maltase",
+          "formula": "\\ce{H2O}",
+          "isTrap": false
+        },
+        {
+          "id": "c2-1",
+          "label": "Dùng thuốc thử Tollens, đun ấm",
+          "formula": "\\ce{[Ag(NH3)2]+}, \\ce{OH-}",
+          "isTrap": true,
+          "trapSideProduct": "Đầu khử bị oxi hóa thành maltobionate và bạc tách ra."
+        },
+        {
+          "id": "c2-2",
+          "label": "Hydrogen hóa, đun nóng",
+          "formula": "\\ce{H2}, \\ce{Ni}",
+          "isTrap": true,
+          "trapSideProduct": "Đầu khử chuyển thành nhóm alcohol, tạo maltitol."
+        },
+        {
+          "id": "c3-0",
+          "label": "Nước bromine trung tính",
+          "formula": "\\ce{Br2 + H2O}",
+          "isTrap": false
+        },
+        {
+          "id": "c3-1",
+          "label": "Hydrogen hóa, đun nóng",
+          "formula": "\\ce{H2}, \\ce{Ni}",
+          "isTrap": true,
+          "trapSideProduct": "Nhóm –CHO bị khử thành –CH₂OH, tạo sorbitol."
+        },
+        {
+          "id": "c3-2",
+          "label": "Đồng phân hóa trong kiềm loãng",
+          "formula": "\\ce{OH-}",
+          "isTrap": true,
+          "trapSideProduct": "Glucose chuyển hóa thuận nghịch thành fructose và mannose."
+        },
+        {
+          "id": "c4-0",
+          "label": "Trung hòa bằng calcium carbonate",
+          "formula": "\\ce{CaCO3}",
+          "isTrap": false
+        },
+        {
+          "id": "c4-1",
+          "label": "Trung hòa bằng sodium carbonate",
+          "formula": "\\ce{Na2CO3}",
+          "isTrap": true,
+          "trapSideProduct": "Muối tạo thành là sodium gluconate."
+        },
+        {
+          "id": "c4-2",
+          "label": "Ester hóa với ethanol dư, xúc tác acid",
+          "formula": "\\ce{C2H5OH}, \\ce{H+}",
+          "isTrap": true,
+          "trapSideProduct": "Nhóm –COOH có thể tạo ethyl gluconate, không có nguồn ion calcium."
+        }
+      ]
+    },
+    {
+      "id": "ethylene-pet",
+      "title": "Từ ethylene đến PET và thu hồi monomer",
+      "startSpecies": "Ethylene",
+      "targetSpecies": "Disodium terephthalate + ethylene glycol",
+      "steps": [
+        {
+          "fromSpecies": "Ethylene",
+          "toSpecies": "1,2-Dibromoethane",
+          "correctCardId": "c1-0",
+          "explanation": "Bromine cộng vào liên kết đôi, mỗi carbon nhận một nguyên tử bromine.",
+          "trapIds": [
+            "c1-1",
+            "c1-2"
+          ]
+        },
+        {
+          "fromSpecies": "1,2-Dibromoethane",
+          "toSpecies": "Ethylene glycol",
+          "correctCardId": "c2-0",
+          "explanation": "Trong dung dịch nước, hai nhóm –OH lần lượt thay thế hai nguyên tử bromine.",
+          "trapIds": [
+            "c2-1",
+            "c2-2"
+          ]
+        },
+        {
+          "fromSpecies": "Ethylene glycol",
+          "toSpecies": "PET",
+          "correctCardId": "c3-0",
+          "explanation": "Ethylene glycol và terephthalic acid đều có hai nhóm chức. Trùng ngưng tạo liên kết ester và giải phóng nước.",
+          "trapIds": [
+            "c3-1",
+            "c3-2"
+          ]
+        },
+        {
+          "fromSpecies": "PET",
+          "toSpecies": "Disodium terephthalate + ethylene glycol",
+          "correctCardId": "c4-0",
+          "explanation": "Kiềm cắt hai liên kết ester của mỗi mắt xích PET, tạo muối dicarboxylate và giải phóng diol.",
+          "trapIds": [
+            "c4-1",
+            "c4-2"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "c1-0",
+          "label": "Cộng bromine trong dung môi trơ",
+          "formula": "\\ce{Br2}",
+          "isTrap": false
+        },
+        {
+          "id": "c1-1",
+          "label": "Cộng hydrogen bromide",
+          "formula": "\\ce{HBr}",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng cộng tạo bromoethane chỉ chứa một nguyên tử bromine."
+        },
+        {
+          "id": "c1-2",
+          "label": "Hydrate hóa, xúc tác acid",
+          "formula": "\\ce{H2O}, \\ce{H+}",
+          "isTrap": true,
+          "trapSideProduct": "Nước cộng vào liên kết đôi tạo ethanol."
+        },
+        {
+          "id": "c2-0",
+          "label": "Kiềm trong nước, đun nóng",
+          "formula": "\\ce{NaOH}, \\ce{H2O}",
+          "isTrap": false
+        },
+        {
+          "id": "c2-1",
+          "label": "Tách hai phân tử HBr bằng base mạnh dư, sau đó thêm nước",
+          "formula": "\\ce{NaNH2}, \\ce{NH3}",
+          "isTrap": true,
+          "trapSideProduct": "Sau khi xử lí bằng nước, thu được acetylene."
+        },
+        {
+          "id": "c2-2",
+          "label": "Tách hai nguyên tử bromine bằng zinc",
+          "formula": "\\ce{Zn}",
+          "isTrap": true,
+          "trapSideProduct": "Zinc khôi phục liên kết đôi, tạo ethylene và zinc bromide."
+        },
+        {
+          "id": "c3-0",
+          "label": "Trùng ngưng với terephthalic acid",
+          "formula": "\\ce{p-HOOC-C6H4-COOH}",
+          "isTrap": false
+        },
+        {
+          "id": "c3-1",
+          "label": "Trùng ngưng với adipic acid",
+          "formula": "\\ce{HOOC-(CH2)4-COOH}",
+          "isTrap": true,
+          "trapSideProduct": "Polyester thu được không có vòng benzene trong mắt xích."
+        },
+        {
+          "id": "c3-2",
+          "label": "Ester hóa hoàn toàn với acetic acid dư",
+          "formula": "\\ce{CH3COOH}, \\ce{H+}",
+          "isTrap": true,
+          "trapSideProduct": "Acid đơn chức tạo ethylene glycol diacetate, không nối dài mạch."
+        },
+        {
+          "id": "c4-0",
+          "label": "Kiềm dư, đun nóng",
+          "formula": "\\ce{NaOH}",
+          "isTrap": false
+        },
+        {
+          "id": "c4-1",
+          "label": "Thủy phân hoàn toàn trong acid nóng",
+          "formula": "\\ce{H2O}, \\ce{H+}",
+          "isTrap": true,
+          "trapSideProduct": "Thu được terephthalic acid và ethylene glycol."
+        },
+        {
+          "id": "c4-2",
+          "label": "Methanol phân hoàn toàn, có xúc tác",
+          "formula": "\\ce{CH3OH}",
+          "isTrap": true,
+          "trapSideProduct": "Thu được dimethyl terephthalate và ethylene glycol."
+        }
+      ]
+    },
+    {
+      "id": "iron-complex-redox",
+      "title": "Theo dấu số oxi hóa của iron",
+      "startSpecies": "\\ce{Fe2O3}",
+      "targetSpecies": "\\ce{Fe(OH)3}",
+      "steps": [
+        {
+          "fromSpecies": "\\ce{Fe2O3}",
+          "toSpecies": "\\ce{Fe}",
+          "correctCardId": "c1-0",
+          "explanation": "CO dư khử hoàn toàn iron(III) oxide ở nhiệt độ cao. Ba mol CO nhận oxygen từ một mol Fe₂O₃.",
+          "trapIds": [
+            "c1-1",
+            "c1-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{Fe}",
+          "toSpecies": "\\ce{FeCl2}",
+          "correctCardId": "c2-0",
+          "explanation": "Iron khử H⁺ thành H₂ và tạo ion Fe²⁺ trong dung dịch hydrochloric acid không có oxygen.",
+          "trapIds": [
+            "c2-1",
+            "c2-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{FeCl2}",
+          "toSpecies": "\\ce{FeCl3}",
+          "correctCardId": "c3-0",
+          "explanation": "Một phân tử chlorine nhận hai electron từ hai ion Fe²⁺, tạo hai ion Fe³⁺ và hai ion chloride.",
+          "trapIds": [
+            "c3-1",
+            "c3-2"
+          ]
+        },
+        {
+          "fromSpecies": "\\ce{FeCl3}",
+          "toSpecies": "\\ce{Fe(OH)3}",
+          "correctCardId": "c4-0",
+          "explanation": "Ammonia trong nước tạo OH⁻, làm kết tủa iron(III) hydroxide màu nâu đỏ. Kết tủa không tan trong ammonia dư.",
+          "trapIds": [
+            "c4-1",
+            "c4-2"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "c1-0",
+          "label": "Khử hoàn toàn bằng khí dư, nung nóng",
+          "formula": "\\ce{CO}",
+          "isTrap": false
+        },
+        {
+          "id": "c1-1",
+          "label": "Hòa tan trong hydrochloric acid",
+          "formula": "\\ce{HCl}",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng acid với oxide tạo FeCl₃ và nước, iron vẫn có số oxi hóa +3."
+        },
+        {
+          "id": "c1-2",
+          "label": "Khử một phần đến oxide hỗn hợp",
+          "formula": "\\ce{CO}",
+          "isTrap": true,
+          "trapSideProduct": "Dừng ở Fe₃O₄ thì iron vẫn có số oxi hóa +2 và +3."
+        },
+        {
+          "id": "c2-0",
+          "label": "Acid loãng, tránh không khí",
+          "formula": "\\ce{HCl}",
+          "isTrap": false
+        },
+        {
+          "id": "c2-1",
+          "label": "Đốt trong chlorine dư",
+          "formula": "\\ce{Cl2}",
+          "isTrap": true,
+          "trapSideProduct": "Chlorine dư oxi hóa iron thành FeCl₃."
+        },
+        {
+          "id": "c2-2",
+          "label": "Nitric acid đặc, nguội",
+          "formula": "\\ce{HNO3}",
+          "isTrap": true,
+          "trapSideProduct": "Iron bị thụ động hóa nên hầu như không tan."
+        },
+        {
+          "id": "c3-0",
+          "label": "Sục chlorine vừa đủ",
+          "formula": "\\ce{Cl2}",
+          "isTrap": false
+        },
+        {
+          "id": "c3-1",
+          "label": "Thêm hydrochloric acid loãng",
+          "formula": "\\ce{HCl}",
+          "isTrap": true,
+          "trapSideProduct": "H⁺ không oxi hóa được Fe²⁺ thành Fe³⁺ trong điều kiện này."
+        },
+        {
+          "id": "c3-2",
+          "label": "Thêm kiềm, tránh không khí",
+          "formula": "\\ce{NaOH}",
+          "isTrap": true,
+          "trapSideProduct": "Fe²⁺ tạo kết tủa Fe(OH)₂ màu trắng xanh."
+        },
+        {
+          "id": "c4-0",
+          "label": "Dung dịch ammonia dư",
+          "formula": "\\ce{NH3 + H2O}",
+          "isTrap": false
+        },
+        {
+          "id": "c4-1",
+          "label": "Thêm bột iron dư",
+          "formula": "\\ce{Fe}",
+          "isTrap": true,
+          "trapSideProduct": "Iron khử Fe³⁺ thành Fe²⁺, tạo FeCl₂."
+        },
+        {
+          "id": "c4-2",
+          "label": "Thêm thiocyanate trong môi trường acid",
+          "formula": "\\ce{KSCN}",
+          "isTrap": true,
+          "trapSideProduct": "Fe³⁺ tạo phức thiocyanate màu đỏ máu trong dung dịch."
+        }
+      ]
+    }
+  ]
+}

@@ -4,67 +4,160 @@
   "bossExams": [
     {
       "id": "bac-ninh-2025-0304",
-      "title": "Đề HSG Tỉnh Bắc Ninh 2025–2026 (Mã 0304 — Tuyển chọn 20 câu)"
+      "title": "Đề HSG Tỉnh Bắc Ninh 2025–2026 (Mã 0304 — Tuyển chọn 20 câu)",
+      "itemCount": 20
     },
     {
       "id": "bac-ninh-2026-mock-44",
-      "title": "Đề thi thử HSG Hóa học 12 tỉnh Bắc Ninh 2026"
+      "title": "Đề thi thử HSG Hóa học 12 tỉnh Bắc Ninh 2026",
+      "itemCount": 44
     },
     {
       "id": "bac-ninh-2026-mock-02",
-      "title": "Đề thi thử HSG Hóa học 12 tỉnh Bắc Ninh — Đề số 2"
+      "title": "Đề thi thử HSG Hóa học 12 tỉnh Bắc Ninh — Đề số 2",
+      "itemCount": 44
+    },
+    {
+      "id": "bac-ninh-2026-mock-03",
+      "title": "Đề thi thử HSG Hóa học 12 liên tỉnh 2026 — Đề số 3",
+      "itemCount": 44
+    },
+    {
+      "id": "bac-ninh-2026-mock-04",
+      "title": "Đề thi thử HSG Hóa học 12 liên tỉnh 2026 — Đề số 4",
+      "itemCount": 44
     }
   ],
   "detectivePacks": [
     {
       "id": "chem12-core",
-      "title": "Thám tử hóa học • Sáu mẫu chưa biết"
+      "title": "Thám tử hóa học • Sáu mẫu chưa biết",
+      "itemCount": 6
     },
     {
       "id": "chem12-advanced",
-      "title": "Thám tử hóa học • Sáu mẫu hữu cơ nâng cao"
+      "title": "Thám tử hóa học • Sáu mẫu hữu cơ nâng cao",
+      "itemCount": 6
+    },
+    {
+      "id": "chem12-olympiad",
+      "title": "Thám tử hóa học • Sáu mẫu hữu cơ Olympic HSG",
+      "itemCount": 6
+    },
+    {
+      "id": "chem12-applied-pharma",
+      "title": "Thám tử hóa học • Dược phẩm & Hữu cơ ứng dụng",
+      "itemCount": 6
+    },
+    {
+      "id": "chem12-spectra-challenge",
+      "title": "Thám tử hóa học • Thử thách phổ IR–MS & Đồng phân",
+      "itemCount": 6
     }
   ],
   "impostorPacks": [
     {
       "id": "chem12-traps",
-      "title": "Tìm lỗi sai • Sáu bẫy HSG Hóa 12"
+      "title": "Tìm lỗi sai • Sáu bẫy HSG Hóa 12",
+      "itemCount": 6
     },
     {
       "id": "chem12-advanced-traps",
-      "title": "Tìm lỗi sai • Sáu bẫy HSG chuyên sâu"
+      "title": "Tìm lỗi sai • Sáu bẫy HSG chuyên sâu",
+      "itemCount": 6
+    },
+    {
+      "id": "chem12-olympiad-traps",
+      "title": "Tìm lỗi sai • Sáu bẫy Olympic HSG",
+      "itemCount": 6
+    },
+    {
+      "id": "chem12-applied-traps",
+      "title": "Tìm lỗi sai • Sáu bẫy thực tiễn & cơ chế HSG",
+      "itemCount": 6
+    },
+    {
+      "id": "chem12-olympiad-traps-2",
+      "title": "Tìm lỗi sai • Sáu bẫy HSG hiện đại: Phức chất, Chuẩn độ & Phổ",
+      "itemCount": 6
     }
   ],
   "dominoPacks": [
     {
       "id": "chem12-chains",
-      "title": "Sáu chuỗi chuyển hóa Hóa 12"
+      "title": "Sáu chuỗi chuyển hóa Hóa 12",
+      "itemCount": 6
     },
     {
       "id": "chem12-hsg-chains",
-      "title": "Bốn chuỗi chuyển hóa HSG Hóa 12"
+      "title": "Bốn chuỗi chuyển hóa HSG Hóa 12",
+      "itemCount": 4
+    },
+    {
+      "id": "chem12-olympiad-chains",
+      "title": "Năm chuỗi chuyển hóa Olympic HSG Hóa 12",
+      "itemCount": 5
+    },
+    {
+      "id": "chem12-applied-chains",
+      "title": "Chuỗi tổng hợp dược phẩm, polymer & phức chất",
+      "itemCount": 5
     }
   ],
   "memoryPacks": [
     {
       "id": "chem12-cards",
-      "title": "Thẻ ghi nhớ Hóa học 12"
+      "title": "Thẻ ghi nhớ Hóa học 12",
+      "itemCount": 3
     },
     {
       "id": "chem12-organic-cards",
-      "title": "Thẻ hữu cơ và polymer Hóa 12"
+      "title": "Thẻ hữu cơ và polymer Hóa 12",
+      "itemCount": 2
+    },
+    {
+      "id": "chem12-olympiad-cards",
+      "title": "Thẻ Olympic HSG Hóa 12",
+      "itemCount": 3
+    },
+    {
+      "id": "chem12-applied-cards",
+      "title": "Phổ IR, Amino acid & Điện hóa ứng dụng",
+      "itemCount": 3
     }
   ],
   "electrochemPacks": [
     {
       "id": "chem12-cells",
-      "title": "Pin điện và điện phân"
+      "title": "Pin điện và điện phân",
+      "itemCount": 12
+    },
+    {
+      "id": "chem12-olympiad-cells",
+      "title": "Pin điện & điện phân nâng cao Olympic",
+      "itemCount": 6
+    },
+    {
+      "id": "chem12-applied-cells",
+      "title": "Pin điện năng cao & Điện phân ứng dụng",
+      "itemCount": 6
     }
   ],
   "equilibriumPacks": [
     {
       "id": "chem12-lechatelier",
-      "title": "Chuyển dịch cân bằng hóa học"
+      "title": "Chuyển dịch cân bằng hóa học",
+      "itemCount": 5
+    },
+    {
+      "id": "chem12-olympiad-lechatelier",
+      "title": "Cân bằng công nghiệp & phức chất đổi màu",
+      "itemCount": 3
+    },
+    {
+      "id": "chem12-applied-lechatelier",
+      "title": "Cân bằng dung dịch, reforming & ester hóa",
+      "itemCount": 3
     }
   ]
 }

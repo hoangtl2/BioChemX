@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import katex from 'katex'
 import 'katex/contrib/mhchem'
 import pack from '../../../../public/data/chem/domino/chem12-chains.json'
+import appliedPack from '../../../../public/data/chem/domino/chem12-applied-chains.json'
 import { parseHash } from '../../../app/router'
 import { contentRepository, progressStore } from '../../../services'
 import { chem } from '../../../subjects/chem'
@@ -113,4 +114,20 @@ it('retries a failed chain pack without reloading the manifest', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Thử lại' }))
   expect(await screen.findByText(chain.title)).toBeTruthy()
   expect(manifest).toHaveBeenCalledTimes(1)
+})
+
+it('audits all five applied pharma, polymer and copper complex chains', () => {
+  expect(appliedPack.chains).toHaveLength(5)
+  for (const item of appliedPack.chains) {
+    expect(item.steps).toHaveLength(4)
+    for (const [i, step] of item.steps.entries()) {
+      expect(step.fromSpecies).toBe(i ? item.steps[i - 1].toSpecies : item.startSpecies)
+      expect(item.cards.find(c => c.id === step.correctCardId)?.isTrap).toBe(false)
+      expect(step.trapIds).toHaveLength(2)
+    }
+    expect(item.steps.at(-1)?.toSpecies).toBe(item.targetSpecies)
+    for (const [, formula] of JSON.stringify(item).matchAll(/ce\{([^}]+)\}/g)) {
+      katex.renderToString('\\ce{' + formula + '}', { throwOnError: true })
+    }
+  }
 })

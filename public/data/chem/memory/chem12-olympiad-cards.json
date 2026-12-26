@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-olympiad-cards",
+  "title": "Thẻ Olympic HSG Hóa 12",
+  "topicTags": [
+    "Phức chất",
+    "Hóa học ứng dụng",
+    "Xúc tác"
+  ],
+  "updatedAt": "2026-12-26",
+  "decks": [
+    {
+      "id": "complexes-3d",
+      "title": "Phức chất & màu ion kim loại chuyển tiếp 3d",
+      "topic": "Phức chất",
+      "timeLimitSec": 90,
+      "pairs": [
+        {
+          "id": "cu-aqua",
+          "left": {
+            "text": "\\ce{[Cu(H2O)6]^2+}"
+          },
+          "right": {
+            "text": "Xanh lam nhạt",
+            "colorHex": "#60A5FA"
+          },
+          "fact": "Trong dung dịch loãng, sáu phân tử nước phối trí với ion copper(II)."
+        },
+        {
+          "id": "cu-ammine",
+          "left": {
+            "text": "\\ce{[Cu(NH3)4(H2O)2]^2+}"
+          },
+          "right": {
+            "text": "Xanh lam đậm",
+            "colorHex": "#1D4ED8"
+          },
+          "fact": "Khi thêm ammonia dư, bốn phân tử ammonia thay thế bốn phối tử nước quanh Cu²⁺."
+        },
+        {
+          "id": "cu-chloro",
+          "left": {
+            "text": "\\ce{[CuCl4]^2-}"
+          },
+          "right": {
+            "text": "Vàng lục",
+            "colorHex": "#84CC16"
+          },
+          "fact": "Nồng độ chloride cao thuận lợi cho sự tạo phức màu vàng. Dung dịch ngả lục khi còn phức aqua màu xanh."
+        },
+        {
+          "id": "co-aqua",
+          "left": {
+            "text": "\\ce{[Co(H2O)6]^2+}"
+          },
+          "right": {
+            "text": "Hồng nhạt",
+            "colorHex": "#F472B6"
+          },
+          "fact": "Pha loãng dung dịch phức chloride của cobalt(II) bằng nước giúp phục hồi màu hồng của phức aqua."
+        },
+        {
+          "id": "co-chloro",
+          "left": {
+            "text": "\\ce{[CoCl4]^2-}"
+          },
+          "right": {
+            "text": "Xanh dương đậm",
+            "colorHex": "#1E40AF"
+          },
+          "fact": "Phức chloride của cobalt(II) có cấu trúc tứ diện, khác với phức aqua bát diện."
+        },
+        {
+          "id": "fe-scn",
+          "left": {
+            "text": "\\ce{[Fe(SCN)(H2O)5]^2+}"
+          },
+          "right": {
+            "text": "Đỏ máu",
+            "colorHex": "#B91C1C"
+          },
+          "fact": "Khi một ion thiocyanate thay một phối tử nước, điện tích phức iron(III) giảm từ +3 xuống +2."
+        },
+        {
+          "id": "fe-aqua-ii",
+          "left": {
+            "text": "\\ce{[Fe(H2O)6]^2+}"
+          },
+          "right": {
+            "text": "Xanh lục nhạt",
+            "colorHex": "#86EFAC"
+          },
+          "fact": "Dung dịch muối iron(II) mới pha có màu lục nhạt. Oxygen trong không khí có thể oxi hóa Fe²⁺ thành Fe³⁺."
+        },
+        {
+          "id": "fe-aqua-iii",
+          "left": {
+            "text": "\\ce{[Fe(H2O)6]^3+}",
+            "subtext": "Dung dịch đã thủy phân một phần"
+          },
+          "right": {
+            "text": "Vàng nâu",
+            "colorHex": "#D97706"
+          },
+          "fact": "Phức aqua tinh khiết của iron(III) có màu tím nhạt. Màu vàng nâu thường gặp trong dung dịch là do thủy phân."
+        }
+      ]
+    },
+    {
+      "id": "applied-chem",
+      "title": "Dược phẩm & hóa chất công nghiệp thực tiễn",
+      "topic": "Hóa học ứng dụng",
+      "timeLimitSec": 60,
+      "pairs": [
+        {
+          "id": "aspirin",
+          "left": {
+            "text": "Aspirin"
+          },
+          "right": {
+            "text": "Acetylsalicylic acid"
+          },
+          "fact": "Aspirin có tác dụng giảm đau, hạ sốt. Phân tử chứa cả nhóm ester và nhóm carboxyl."
+        },
+        {
+          "id": "paracetamol",
+          "left": {
+            "text": "Paracetamol"
+          },
+          "right": {
+            "text": "p-Acetamidophenol"
+          },
+          "fact": "Paracetamol có tác dụng hạ sốt và thường ít gây kích ứng dạ dày hơn aspirin."
+        },
+        {
+          "id": "oil",
+          "left": {
+            "text": "Dầu gió xanh"
+          },
+          "right": {
+            "text": "Methyl salicylate"
+          },
+          "fact": "Một số loại dầu gió chứa methyl salicylate, ester của salicylic acid và methanol."
+        },
+        {
+          "id": "soda",
+          "left": {
+            "text": "Soda công nghiệp"
+          },
+          "right": {
+            "text": "Na₂CO₃"
+          },
+          "fact": "Trong quy trình Solvay, người ta nung sodium hydrogencarbonate để thu sodium carbonate."
+        },
+        {
+          "id": "javel",
+          "left": {
+            "text": "Nước Javel"
+          },
+          "right": {
+            "text": "NaCl + NaClO"
+          },
+          "fact": "Ion hypochlorite có tính oxi hóa, giúp nước Javel tẩy màu và sát khuẩn."
+        },
+        {
+          "id": "cryolite",
+          "left": {
+            "text": "Cryolite"
+          },
+          "right": {
+            "text": "Na₃AlF₆"
+          },
+          "fact": "Hòa tan aluminium oxide trong cryolite nóng chảy giúp hạ nhiệt độ vận hành bể điện phân."
+        },
+        {
+          "id": "pmma",
+          "left": {
+            "text": "Thủy tinh hữu cơ"
+          },
+          "right": {
+            "text": "Poly(methyl methacrylate)"
+          },
+          "fact": "Trùng hợp methyl methacrylate tạo PMMA trong suốt, nhẹ hơn thủy tinh thông thường."
+        },
+        {
+          "id": "kevlar",
+          "left": {
+            "text": "Vật liệu chống đạn Kevlar"
+          },
+          "right": {
+            "text": "Polyamide thơm mạch thẳng"
+          },
+          "fact": "Các vòng thơm nối ở vị trí para giúp mạch cứng. Liên kết hydrogen giữa các mạch góp phần tăng độ bền kéo."
+        }
+      ]
+    },
+    {
+      "id": "hsg-catalysts",
+      "title": "Bẫy điều kiện phản ứng & xúc tác HSG 12",
+      "topic": "Xúc tác",
+      "timeLimitSec": 90,
+      "pairs": [
+        {
+          "id": "haber",
+          "left": {
+            "text": "Quá trình Haber–Bosch"
+          },
+          "right": {
+            "text": "Bột Fe, 400–450 °C, 200 bar"
+          },
+          "fact": "Áp suất cao làm tăng hiệu suất cân bằng tạo ammonia vì số mol khí giảm."
+        },
+        {
+          "id": "contact",
+          "left": {
+            "text": "Oxi hóa SO₂ → SO₃"
+          },
+          "right": {
+            "text": "V₂O₅, 450–500 °C"
+          },
+          "fact": "Phản ứng tỏa nhiệt. Xúc tác giúp hệ nhanh đạt cân bằng ở nhiệt độ vừa phải."
+        },
+        {
+          "id": "ostwald",
+          "left": {
+            "text": "Oxi hóa NH₃ → NO"
+          },
+          "right": {
+            "text": "Lưới Pt–Rh, 850 °C"
+          },
+          "fact": "Trong quy trình Ostwald, ammonia bị oxi hóa thành NO trước khi chuyển tiếp thành NO₂."
+        },
+        {
+          "id": "lindlar",
+          "left": {
+            "text": "Alkyne nội → cis-alkene"
+          },
+          "right": {
+            "text": "H₂, xúc tác Lindlar"
+          },
+          "fact": "Pd trên CaCO₃ được giảm hoạt tính bằng muối chì(II). Hai nguyên tử hydrogen cộng cùng phía vào liên kết ba."
+        },
+        {
+          "id": "fischer",
+          "left": {
+            "text": "Ester hóa Fischer"
+          },
+          "right": {
+            "text": "H₂SO₄ đặc, đun hồi lưu"
+          },
+          "fact": "Acid xúc tác phản ứng giữa carboxylic acid và alcohol. Hồi lưu hạn chế thất thoát chất dễ bay hơi."
+        },
+        {
+          "id": "isomer",
+          "left": {
+            "text": "Glucose ⇌ fructose"
+          },
+          "right": {
+            "text": "Môi trường kiềm (OH⁻)"
+          },
+          "fact": "Trong kiềm, fructose có thể chuyển thành glucose qua dạng enediol nên cũng tham gia phản ứng tráng bạc."
+        },
+        {
+          "id": "soap",
+          "left": {
+            "text": "Thủy phân chất béo tạo xà phòng"
+          },
+          "right": {
+            "text": "NaOH hoặc KOH, đun nóng"
+          },
+          "fact": "Xà phòng hóa triglyceride thu được glycerol và muối của các acid béo."
+        },
+        {
+          "id": "iodoform",
+          "left": {
+            "text": "Phản ứng iodoform tạo kết tủa vàng CHI₃"
+          },
+          "right": {
+            "text": "I₂ trong dung dịch NaOH"
+          },
+          "fact": "Ethanol cũng cho phản ứng iodoform vì bị oxi hóa thành ethanal trong điều kiện phản ứng."
+        }
+      ]
+    }
+  ]
+}

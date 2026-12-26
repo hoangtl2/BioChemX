@@ -1,10 +1,11 @@
+import { CelebrationBurst } from '../../../components/CelebrationBurst'
 import { useEffect, useState } from 'react'
 import { ArrowLeft, FilePenLine } from 'lucide-react'
 import { ChemText, renderChemInline } from '../../../components/ChemText'
 import { ImageLightbox } from '../../../components/ImageLightbox'
 import type { ImpostorCase, ImpostorPack, PackEntry } from '../../../domain/schemas'
 import { calculateImpostorScore, IMPOSTOR_RULES as rules } from '../../../domain/scoring/impostorScoring'
-import { contentRepository, progressStore } from '../../../services'
+import { contentRepository, playSound, progressStore } from '../../../services'
 import type { SubjectConfig, SubjectId } from '../../../subjects/types'
 import './impostor.css'
 
@@ -53,6 +54,7 @@ export default function ImpostorGame({ subject: { id } }: { subject: SubjectConf
     retry={() => start({ ...run, attempt: run.attempt + 1 })}
     next={() => start({ index: (run.index + 1) % pack.cases.length, attempt: run.attempt + 1 })}/>
 
+  const done = pack?.cases.filter(item => best[JSON.stringify([pack.id, item.id])] != null).length
   return <section className="examiner">
     <div className="panel">
       <div className="eyebrow"><FilePenLine/>Bắt Lỗi Lời Giải</div>
@@ -63,8 +65,11 @@ export default function ImpostorGame({ subject: { id } }: { subject: SubjectConf
           setError('')
           select(e.target.value)
         }}>
-          {entries?.map(entry => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
+          {entries?.map(entry => <option key={entry.id} value={entry.id}>{entry.title}{entry.itemCount != null && ` (${entry.itemCount} hồ sơ)`}</option>)}
         </select>}
+        {pack && <span className="inline-block w-fit max-w-full rounded-full border border-(--border-strong) bg-(--soft) px-3 py-1 text-sm font-semibold text-(--text-primary)">
+          Đã xử lí <span className="font-lab-mono">{done}/{pack.cases.length}</span> hồ sơ
+        </span>}
         <label><input type="checkbox" role="switch" checked={untimed}
           onChange={e => setUntimed(e.target.checked)}/>Chế độ ôn thong thả (tắt đồng hồ)</label>
       </div>
@@ -147,12 +152,14 @@ function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) 
   }
 
   function penalize(message: string) {
+    playSound('wrong')
     setStrikes(n => n + 1)
     setNotice(message + (untimed ? ' +1 lượt nhầm' : ' +1 lượt nhầm · −5 giây'))
   }
 
   if (outcome) return <section className="examiner">
-    <div className="panel mark-bar">
+    <div className="panel mark-bar burst-host">
+      {caught === errors.length && score === 100 && <CelebrationBurst/>}
       <div><span>{renderChemInline(item.title)}</span><h1>{outcome}</h1></div>
       <strong className="font-lab-mono">{score} / 100</strong>
     </div>
@@ -181,7 +188,7 @@ function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) 
       <span>Lỗi đã bắt <b>{caught} / {errors.length}</b></span>
       <span>Lượt nhầm <b>{strikes} / {rules.maxStrikes}</b></span>
       {untimed ? <span className="topic">Ôn thong thả</span> :
-        <strong role="timer" className={'font-lab-mono ' + (remaining < 15 ? 'red-ink' : '')}>{remaining} giây</strong>}
+        <strong role="timer" className={'font-lab-mono ' + (remaining <= 15 ? 'red-ink exam-urgent' : '')}>{remaining} giây</strong>}
     </div>
     <div className="panel">
       <h2>Đề bài</h2>
@@ -197,8 +204,10 @@ function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) 
           <button className="step-line" disabled={done} aria-expanded={editing} onClick={() => {
             if (!inTime()) return
             setNotice('')
-            if (step.isImpostor) open(step.id)
-            else {
+            if (step.isImpostor) {
+              if (!editing) playSound('stamp')
+              open(step.id)
+            } else {
               setChecked([...checked, step.id])
               penalize('Bước này hoàn toàn chính xác!')
             }
@@ -210,10 +219,12 @@ function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) 
             <ChemText text={step.correctStatement!}/><ChemText text={step.errorReason!}/>
           </aside> : <small className="green-ink">Đã kiểm tra · Bước đúng</small>)}
           {editing && <div className="fixes">
+            <span className="exam-stamp">Bắt trúng lỗi!</span>
             <b>Chọn cách sửa</b>
             {step.fixOptions?.map((option, index) => <button key={index} onClick={() => {
               if (!inTime()) return
               if (index !== step.correctFixIndex) return penalize('Chưa đúng, thử lại nhé!')
+              playSound('victory')
               setChecked([...checked, step.id])
               setNotice('')
               open('')

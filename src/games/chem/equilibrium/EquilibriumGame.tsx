@@ -1,8 +1,9 @@
+import { CelebrationBurst } from '../../../components/CelebrationBurst'
 import { useEffect, useRef, useState } from 'react'
 import { Heart } from 'lucide-react'
 import { renderChemInline } from '../../../components/ChemText'
-import type { EquilibriumPack, EquilibriumSystem, Perturbation } from '../../../domain/schemas'
-import { contentRepository, progressStore } from '../../../services'
+import type { PackEntry, EquilibriumPack, EquilibriumSystem, Perturbation } from '../../../domain/schemas'
+import { contentRepository, playSound, progressStore } from '../../../services'
 import { ReactorGauge } from './ReactorGauge'
 import './equilibrium.css'
 
@@ -22,6 +23,8 @@ function Reaction({ system }: { system: EquilibriumSystem }) {
 }
 
 export default function EquilibriumGame() {
+  const [packs, setPacks] = useState<PackEntry[]>([])
+  const [selectedId, setSelectedId] = useState('')
   const [pack, setPack] = useState<EquilibriumPack>()
   const [best, setBest] = useState<Record<string, number>>({})
   const [warning, warn] = useState('')
@@ -33,17 +36,20 @@ export default function EquilibriumGame() {
     fail(false)
     let active = true
     contentRepository.getManifest('chem').then(m => {
-      const entry = m.equilibriumPacks?.[0]
-      if (!entry) throw new Error()
-      return contentRepository.getEquilibriumPack('chem', entry.id)
+      if (!active) return
+      const list = m.equilibriumPacks
+      if (!list?.length) throw new Error('Thiếu gói bài')
+      setPacks(list)
+      return contentRepository.getEquilibriumPack('chem', selectedId || list[0].id)
     }).then(data => { if (active) setPack(data) }).catch(() => { if (active) fail(true) })
     return () => { active = false }
-  }, [attempt])
+  }, [attempt, selectedId])
   useEffect(() => {
     progressStore.getSnapshot('chem').then(s => setBest(s.equilibriumBest))
       .catch(() => warn('Không thể đọc kỷ lục.'))
   }, [])
 
+  const done = pack?.systems.filter(item => best[JSON.stringify([pack.id, item.id])] != null).length
   async function save(score: number) {
     if (!pack || !system) return
     const key = JSON.stringify([pack.id, system.id])
@@ -56,6 +62,18 @@ export default function EquilibriumGame() {
 
   return <section className="eq">
     <h1>Cần Gạt Cân Bằng</h1>
+    {packs.length > 1 && <div className="eq-packs" role="group" aria-label="Gói bài cân bằng">
+      {packs.map(entry => <button type="button" key={entry.id}
+        aria-pressed={entry.id === (selectedId || packs[0].id)} onClick={() => {
+          if (entry.id === (selectedId || packs[0].id)) return
+          setSelectedId(entry.id)
+          setPack(undefined)
+          select(undefined)
+        }}>{entry.title}</button>)}
+    </div>}
+    {pack && <span className="inline-block w-fit max-w-full rounded-full border border-(--border-strong) bg-(--soft) px-3 py-1 text-sm font-semibold text-(--text-primary) mb-4">
+      Đã vượt <span className="font-lab-mono">{done}/{pack.systems.length}</span> hệ
+    </span>}
     {warning && <p role="alert">{warning}</p>}
     {system ? <Reactor system={system} slow={slow} save={save} exit={() => select(undefined)}/> :
       pack ? <>
@@ -78,6 +96,21 @@ export default function EquilibriumGame() {
 
 type Props = { system: EquilibriumSystem; slow: boolean; save: (score: number) => void; exit: () => void }
 
+function chamberTint(system: string, shift: Direction | undefined, stimulus = '') {
+  if (system === 'cobalt-complex') {
+    return shift === 'forward' ? 'cobalt' : shift === 'backward' ? 'rose' : 'neutral'
+  }
+  if (system === 'chromate-dichromate') {
+    return shift === 'forward' ? 'dichromate' : shift === 'backward' ? 'chromate' : 'neutral'
+  }
+  if (system === 'n2o4-no2' || system === 'nitrogen-dioxide') {
+    return shift === 'forward' ? 'brown' : shift === 'backward' ? 'pale' : 'neutral'
+  }
+  if (['heat', 'heat-remove', 'compress'].includes(stimulus)) return 'warm'
+  if (['cool', 'cool-compress', 'expand', 'double'].includes(stimulus)) return 'cool'
+  return 'neutral'
+}
+
 function Reactor({ system, slow, save, exit }: Props) {
   const [index, advance] = useState(0)
   const [lives, setLives] = useState<number>(system.lives)
@@ -87,6 +120,9 @@ function Reactor({ system, slow, save, exit }: Props) {
   const total = system.turns.length
   const done = !turn || (!lives && !feedback)
   const score = (remaining: number) => Math.round(100 * (total - system.lives + remaining) / total)
+  // Only reveal the chemical shift once the learner has answered.
+  const shift = system.turns[feedback ? index : index - 1]?.direction
+  const tint = chamberTint(system.id, shift, turn?.id)
   const panel = useRef<HTMLDivElement>(null)
   useEffect(() => { panel.current?.focus() }, [index, feedback])
 
@@ -98,6 +134,8 @@ function Reactor({ system, slow, save, exit }: Props) {
   function answer(choice?: Direction) {
     const correct = choice === turn.direction
     const remaining = lives - Number(!correct)
+    const perfect = index + 1 === total && remaining === system.lives
+    playSound(!correct ? 'wrong' : perfect ? 'victory' : 'correct')
     if (index + 1 === total && remaining) save(score(remaining))
     streak(correct ? combo + 1 : 0)
     if (correct) next()
@@ -107,7 +145,7 @@ function Reactor({ system, slow, save, exit }: Props) {
     }
   }
 
-  return <div className="panel eq-reactor" ref={panel} tabIndex={-1} onKeyDown={e => {
+  return <div className="panel eq-reactor" data-tint={tint} ref={panel} tabIndex={-1} onKeyDown={e => {
     if (feedback && e.key === 'Enter' && !e.repeat && e.target === e.currentTarget) next()
   }}>
     <div className="eq-status">
@@ -117,8 +155,8 @@ function Reactor({ system, slow, save, exit }: Props) {
       <span>Chuỗi đúng · {combo}</span>
     </div>
     <Reaction system={system}/>
-    {done ? <h2 role="status">{lives ? 'Lò ổn định · ' + score(lives) + '/100 điểm' : 'Lò mất ổn định'}</h2> : <>
-      <ReactorGauge lives={lives} stimulus={turn.id}/>
+    {done ? <h2 role="status">{score(lives) === 100 && <CelebrationBurst/>}{lives ? 'Lò ổn định · ' + score(lives) + '/100 điểm' : 'Lò mất ổn định'}</h2> : <>
+      <ReactorGauge lives={lives} stimulus={turn.id} active={!feedback}/>
       <h2 aria-live="polite">{turn.stimulus}</h2>
       {feedback ? <div className="eq-feedback" role="status">
         <strong>{feedback} · {labels[turn.direction]}</strong>

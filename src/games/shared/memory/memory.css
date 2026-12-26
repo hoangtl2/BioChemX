@@ -14,13 +14,13 @@
   border: 1px solid var(--border-strong);
   padding: .6rem .85rem;
 }
-.memory-options, .memory-options button, .memory-stats, .memory-stats > span, .memory-decks button > span {
+.memory-pack-row, .memory-filters, .memory-options, .memory-options button, .memory-stats, .memory-stats > span, .memory-decks button > span {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: .5rem;
 }
-.memory-options button[aria-pressed=true], .memory-decks button:enabled:hover {
+.memory-filters button[aria-pressed=true], .memory-options button[aria-pressed=true], .memory-decks button:enabled:hover {
   background: var(--soft);
   color: var(--accent-primary);
   border-color: currentColor;
@@ -57,11 +57,12 @@
 .memory-turn {
   display: grid;
   transform-style: preserve-3d;
-  transition: transform 240ms cubic-bezier(.22,1,.36,1);
+  transition: transform 240ms cubic-bezier(.35,.05,.2,1);
 }
 .memory-card[aria-pressed=true] .memory-turn { transform: rotateY(180deg) }
 .memory-back, .memory-face {
   grid-area: 1/1;
+  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   border-radius: 11px;
   display: grid;
@@ -124,4 +125,46 @@ section.memory { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
   }
   .memory button:enabled:active { transform: scale(.985); box-shadow: var(--shadow-sm) }
   .memory-card:has(.found) { animation: memory-confirm 240ms ease-out }
+}
+
+.memory-pack-row { justify-content: space-between }
+.memory-filters { min-height: 44px; min-width: 0 }
+.memory-filters button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.memory-filters button:hover { border-color: var(--accent-primary) }
+
+.memory-clock { height: 6px; background: var(--border-subtle); border-radius: 999px; overflow: hidden; color: var(--accent-success) }
+.memory-clock > div { height: 100%; background: currentColor; transform-origin: left }
+.memory-warning { color: color-mix(in srgb, var(--accent-danger) 75%, var(--text-primary)) }
+.memory-combo {
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--accent-amber);
+  padding: 3px 9px;
+  background: color-mix(in srgb, var(--accent-amber) 16%, var(--bg-surface));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .memory-clock > div { transition: transform 240ms ease-out }
+  .memory-combo { animation: memory-pop 260ms ease-out }
+  .memory-face.found { position: relative; overflow: hidden }
+  .memory-face.found::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 33%, #ffffff94, transparent 67%);
+    animation: memory-sheen 420ms 150ms ease-out both;
+  }
+}
+@keyframes memory-pop {
+  from { transform: scale(.75) }
+  65% { transform: scale(1.07) }
+}
+@keyframes memory-sheen {
+  from { transform: translateX(-100%) }
+  to { transform: translateX(100%) }
 }

@@ -1,12 +1,15 @@
+import { CelebrationBurst } from '../../../components/CelebrationBurst'
 import { useEffect, useState } from 'react'
 import { renderChemInline } from '../../../components/ChemText'
-import type { ElectrochemPack } from '../../../domain/schemas'
-import { contentRepository, progressStore } from '../../../services'
+import type { PackEntry, ElectrochemPack } from '../../../domain/schemas'
+import { contentRepository, playSound, progressStore } from '../../../services'
 import { blank, errors, points, volts, type Answer, type Item } from './grading'
 import { CellDiagram } from './CellDiagram'
 import './electrochem.css'
 
 export default function ElectrochemGame() {
+  const [packs, setPacks] = useState<PackEntry[]>([])
+  const [selectedId, setSelectedId] = useState('')
   const [pack, setPack] = useState<ElectrochemPack>()
   const [failed, fail] = useState(false)
   const [attempt, retry] = useState(0)
@@ -14,17 +17,27 @@ export default function ElectrochemGame() {
     fail(false)
     let active = true
     contentRepository.getManifest('chem').then(m => {
-      const entry = m.electrochemPacks?.[0]
-      if (!entry) throw new Error('Thiếu gói')
-      return contentRepository.getElectrochemPack('chem', entry.id)
+      if (!active) return
+      const list = m.electrochemPacks
+      if (!list?.length) throw new Error('Thiếu gói bài')
+      setPacks(list)
+      return contentRepository.getElectrochemPack('chem', selectedId || list[0].id)
     }).then(data => { if (active) setPack(data) }).catch(() => { if (active) fail(true) })
     return () => { active = false }
-  }, [attempt])
+  }, [attempt, selectedId])
   return <section className="ec">
     <h1>Kỹ Sư Pin Điện &amp; Điện Phân</h1>
+    {packs.length > 1 && <div className="ec-packs" role="group" aria-label="Gói bài điện hóa">
+      {packs.map(entry => <button type="button" key={entry.id}
+        aria-pressed={entry.id === (selectedId || packs[0].id)} onClick={() => {
+          if (entry.id === (selectedId || packs[0].id)) return
+          setSelectedId(entry.id)
+          setPack(undefined)
+        }}>{entry.title}</button>)}
+    </div>}
     {failed ? <div role="alert">Không thể tải bài điện hóa.{' '}
       <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
-    </div> : pack ? <Lab pack={pack}/> : 'Đang tải…'}
+    </div> : pack ? <Lab key={pack.id} pack={pack}/> : 'Đang tải…'}
   </section>
 }
 
@@ -44,7 +57,11 @@ function Lab({ pack }: { pack: ElectrochemPack }) {
       await progressStore.touchStudyDay('chem')
     } catch { warn('Không thể lưu đầy đủ tiến độ.') }
   }
+  const done = pack.cases.filter(c => best[key(c)] != null).length
   return <>
+    <span className="inline-block w-fit max-w-full rounded-full border border-(--border-strong) bg-(--soft) px-3 py-1 text-sm font-semibold text-(--text-primary)">
+      Đã hoàn thành <span className="font-lab-mono">{done}/{pack.cases.length}</span> bài
+    </span>
     <details>
       <summary>Bảng thế điện cực chuẩn E° · CTGDPT 2018</summary>
       <table><thead><tr><th>Cặp oxi hóa – khử</th><th>E° (V)</th></tr></thead>
@@ -79,6 +96,7 @@ function Experiment({ active, item, save }: { active: boolean; item: Item; save:
   }
   function check() {
     const wrong = errors(item, answer)
+    playSound(wrong.length ? 'wrong' : 'circuit')
     if (wrong.length) {
       count(mistakes + 1)
       report(wrong)
@@ -116,7 +134,7 @@ function Experiment({ active, item, save }: { active: boolean; item: Item; save:
                 const rank = order.indexOf(x)
                 return <button key={x} aria-pressed={rank >= 0} onClick={() =>
                   change({ [side]: rank < 0 ? [...order,x] : order.filter(y => y !== x) })}>
-                  {rank >= 0 && (rank+1) + '. '}{x.includes('anode tan') ? 'Cu (anode tan)' : renderChemInline(x)}
+                  {rank >= 0 && (rank+1) + '. '}{x.includes('anode tan') ? x.replace(/^\\ce\{(.+)\}$/, '$1') : renderChemInline(x)}
                 </button>
               })}</div>
             </div>
@@ -128,7 +146,7 @@ function Experiment({ active, item, save }: { active: boolean; item: Item; save:
       </fieldset>
       <div aria-live="polite">
         {!!issues.length && <p className="ec-error">{item.mode === 'galvani' ? 'Ngắn mạch!' : 'Sai thứ tự phóng điện!'} Kiểm tra lại {issues.join(', ')}.</p>}
-        {solved && <p className="ec-ok"><strong>Chính xác · {points(mistakes)} điểm</strong><br/>{item.explanation}</p>}
+        {solved && <p className="ec-ok">{points(mistakes) === 100 && <CelebrationBurst/>}<strong>Chính xác · {points(mistakes)} điểm</strong><br/>{item.explanation}</p>}
       </div>
       <button className="ec-check" onClick={() => {
         if (!solved) return check()

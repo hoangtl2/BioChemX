@@ -1,16 +1,59 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, ChartNoAxesColumn, Crosshair, ListChecks, Flame, Swords, Trophy, Zap } from 'lucide-react'
 import { contentRepository, progressStore } from '../services'
-import type { PackEntry, Snapshot } from '../services/types'
+import type { Manifest, PackEntry, Snapshot } from '../services/types'
 import type { GameId, SubjectConfig } from '../subjects/types'
 import { Illustration } from './Illustration'
 
 type Exam = PackEntry & { resume: boolean }
 type QuickGameId = Exclude<GameId, 'boss'>
 
+const units = {
+  detective: 'mẫu chất', impostor: 'hồ sơ', domino: 'chuỗi',
+  memory: 'bộ thẻ', electrochem: 'bài tập', equilibrium: 'hệ cân bằng',
+} satisfies Record<QuickGameId, string>
+
+function conquest(packs: PackEntry[] = [], unit: string, best?: Record<string, number>) {
+  const completed = new Map(packs.map(pack => [pack.id, new Set<string>()]))
+  for (const key of Object.keys(best ?? {})) {
+    let pair: unknown
+    try { pair = JSON.parse(key) } catch { continue }
+    if (!Array.isArray(pair) || pair.length !== 2) continue
+    const [pack, item] = pair
+    if (typeof pack !== 'string' || typeof item !== 'string') continue
+    const baseId = item.split(/[:|#@]/, 1)[0].trim()
+    if (baseId) completed.get(pack)?.add(baseId)
+  }
+
+  let total = 0
+  let done = 0
+  for (const pack of packs) {
+    const count = pack.itemCount
+    const size = completed.get(pack.id)?.size ?? 0
+    done += Math.min(size, count ?? size)
+    total += count ?? 0
+  }
+  const known = packs.length > 0 && packs.every(pack => pack.itemCount !== undefined)
+  const badge = known ? total + ' ' + unit : packs.length + ' gói bài'
+  return { badge, done, total: known ? total : 0, unit }
+}
+
+function ConquestBar({ title, progress }: { title: string, progress: ReturnType<typeof conquest> }) {
+  const { done, total, unit } = progress
+  if (!total) return null
+  const label = (done === total ? 'Hoàn thành 100% · ' : 'Đã qua ') + done + '/' + total + ' ' + unit
+  return <div className="conquest">
+    {label}
+    <div role="progressbar" aria-label={'Tiến độ ' + title} aria-valuetext={label}
+      aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
+      <div style={{ transform: 'scaleX(' + done / total + ')' }}/>
+    </div>
+  </div>
+}
+
 export function HomeHub({ subject }: { subject: SubjectConfig }) {
   const [stats, setStats] = useState<Snapshot>()
-  const [counts, setCounts] = useState<Partial<Record<QuickGameId, number>>>()
+  const [manifest, setManifest] = useState<Manifest>()
   const [exams, setExams] = useState<Exam[]>()
   const [error, setError] = useState('')
   const [attempt, retry] = useState(0)
@@ -26,14 +69,7 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
     }).catch(() => { if (active) setError('Không thể đọc tiến độ.') })
     contentRepository.getManifest(id).then(async m => {
       if (!active) return
-      setCounts({
-        detective: m.detectivePacks.length,
-        impostor: m.impostorPacks.length,
-        domino: m.dominoPacks?.length ?? 0,
-        memory: m.memoryPacks?.length ?? 0,
-        electrochem: m.electrochemPacks?.length ?? 0,
-        equilibrium: m.equilibriumPacks?.length ?? 0,
-      })
+      setManifest(m)
       const list = await Promise.all(m.bossExams.map(async exam => ({
         ...exam, resume: !!(await progressStore.getBossCheckpoint(id, exam.id)),
       })))
@@ -41,6 +77,12 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
     }).catch(() => { if (active) setError('Không thể tải danh sách đề.') })
     return () => { active = false }
   }, [id, attempt])
+
+  const quickGames = games.flatMap(game => {
+    if (game.id === 'boss') return []
+    const progress = conquest(manifest?.[`${game.id}Packs`], units[game.id], stats?.[`${game.id}Best`])
+    return [{ game, progress }]
+  })
 
   return <>
     <div className="bench">
@@ -54,7 +96,7 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
         {exams?.length === 0 && <p className="empty">Chưa có đề thi cho môn này.</p>}
         {exams?.map(e => <a className="exam" key={e.id} href={base + 'boss/' + e.id}>
           {e.resume ? 'Tiếp tục đề' : 'Mở đề'}
-          <span className="exam-title">{e.title}</span>
+          <span className="exam-title">{e.title}{e.itemCount !== undefined && !e.title.includes(e.itemCount + ' câu') && <small> · {e.itemCount} câu</small>}</span>
           <span aria-hidden="true" className={e.resume ? 'badge resume' : 'badge'}>
             {e.resume ? 'Tiếp tục' : 'Mở đề'}
           </span>
@@ -68,8 +110,7 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
           <div><dt><Crosshair aria-hidden="true"/>Boss đã hạ</dt><dd>{stats?.bossesCleared ?? '–'}</dd></div>
           <div><dt><Trophy aria-hidden="true"/>Điểm Boss cao nhất</dt><dd>{stats?.bossBest.toLocaleString('vi-VN') ?? '–'}</dd></div>
           <div><dt><ListChecks aria-hidden="true"/>Tổng bài luyện nhanh đã hoàn thành</dt>
-            <dd>{stats ? [stats.detectiveBest, stats.impostorBest, stats.dominoBest, stats.memoryBest,
-              stats.electrochemBest, stats.equilibriumBest].reduce((n, best) => n + Object.keys(best).length, 0) : '–'}</dd>
+            <dd>{stats && manifest ? quickGames.reduce((sum, { progress }) => sum + progress.done, 0) : '–'}</dd>
           </div>
           <div><dt><Flame aria-hidden="true"/>Chuỗi ngày ôn</dt><dd>{stats?.streak ?? '–'}</dd></div>
         </dl>
@@ -77,12 +118,13 @@ export function HomeHub({ subject }: { subject: SubjectConfig }) {
     </div>
     <h2 className="rack-title"><Zap aria-hidden="true"/>Luyện nhanh</h2>
     <div className="rack">
-      {games.filter(g => g.id !== 'boss').map(game =>
+      {quickGames.map(({ game, progress }) =>
         <a key={game.id} className={'panel quick ' + game.id} href={base + game.id}>
           <div className="vessel"><Illustration game={game.id}/></div>
           <div>
-            {counts && game.id !== 'boss' && <small>{counts[game.id]} gói bài</small>}
+            {manifest && <small>{progress.badge}</small>}
             <h3>{game.title}</h3><p>{game.description}</p>
+            {stats && <ConquestBar title={game.title} progress={progress}/>}
             <span>Vào phòng <ArrowRight aria-hidden="true" size={17}/></span>
           </div>
         </a>)}

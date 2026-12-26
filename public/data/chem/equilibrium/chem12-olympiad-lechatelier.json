@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-olympiad-lechatelier",
+  "title": "Cân bằng công nghiệp & phức chất đổi màu",
+  "topicTags": [
+    "Cân bằng hóa học"
+  ],
+  "updatedAt": "2026-12-26",
+  "systems": [
+    {
+      "id": "methanol",
+      "title": "Tổng hợp methanol",
+      "equation": "\\ce{CO(g) + 2H2(g) <=> CH3OH(g)}",
+      "deltaH": "\\Delta_r H^\\circ = -91\\text{ kJ}",
+      "enthalpyType": "exothermic",
+      "deltaNGas": -2,
+      "timePerTurnSec": 6,
+      "lives": 3,
+      "turns": [
+        {
+          "id": "heat",
+          "stimulus": "Tăng nhiệt độ ở áp suất không đổi.",
+          "direction": "backward",
+          "explanation": "Chiều thuận tỏa nhiệt nên khi đun nóng, cân bằng chuyển theo chiều nghịch để hấp thụ nhiệt."
+        },
+        {
+          "id": "cool",
+          "stimulus": "Giảm nhiệt độ ở áp suất không đổi.",
+          "direction": "forward",
+          "explanation": "Làm lạnh ưu tiên chiều thuận vì chiều này tỏa nhiệt."
+        },
+        {
+          "id": "compress",
+          "stimulus": "Nén đẳng nhiệt để tăng áp suất.",
+          "direction": "forward",
+          "explanation": "Chiều thuận làm số mol khí giảm từ 3 xuống 1 nên được ưu tiên khi nén."
+        },
+        {
+          "id": "expand",
+          "stimulus": "Tăng thể tích bình ở nhiệt độ không đổi.",
+          "direction": "backward",
+          "explanation": "Giãn nở ưu tiên chiều tạo nhiều khí hơn, tức chiều phân hủy methanol."
+        },
+        {
+          "id": "catalyst",
+          "stimulus": "Thêm xúc tác Cu/ZnO ở nhiệt độ không đổi.",
+          "direction": "none",
+          "explanation": "Xúc tác tăng tốc độ cả hai chiều mà không làm thay đổi hằng số cân bằng."
+        },
+        {
+          "id": "add-co",
+          "stimulus": "Bơm thêm CO, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "forward",
+          "explanation": "Áp suất riêng phần của CO tăng làm Qₚ giảm xuống dưới Kₚ. Hệ tạo thêm methanol."
+        },
+        {
+          "id": "inert-v",
+          "stimulus": "Thêm khí trơ ở nhiệt độ và thể tích không đổi.",
+          "direction": "none",
+          "explanation": "Áp suất toàn phần tăng nhưng áp suất riêng phần của từng chất phản ứng và sản phẩm đều không đổi."
+        },
+        {
+          "id": "add-h2",
+          "stimulus": "Bơm thêm H₂, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "forward",
+          "explanation": "Áp suất riêng phần của H₂ tăng gấp đôi sẽ làm Qₚ giảm còn một phần tư vì H₂ có hệ số 2."
+        },
+        {
+          "id": "remove-h2",
+          "stimulus": "Tách bớt cả CO và H₂, giữ nguyên nhiệt độ và thể tích.",
+          "direction": "backward",
+          "explanation": "Cả hai thừa số ở mẫu số của Qₚ đều giảm. Qₚ vượt Kₚ nên hệ tạo thêm CO và H₂."
+        },
+        {
+          "id": "add-methanol",
+          "stimulus": "Thêm hơi CH₃OH ở nhiệt độ và thể tích không đổi, không có ngưng tụ.",
+          "direction": "backward",
+          "explanation": "Thêm sản phẩm làm Qₚ vượt Kₚ nên một phần methanol phân hủy."
+        },
+        {
+          "id": "remove-methanol",
+          "stimulus": "Rút bớt hơi CH₃OH ở nhiệt độ và thể tích không đổi.",
+          "direction": "forward",
+          "explanation": "Tách sản phẩm làm Qₚ giảm xuống dưới Kₚ nên CO và H₂ tiếp tục tạo methanol."
+        },
+        {
+          "id": "inert-p",
+          "stimulus": "Thêm khí trơ ở nhiệt độ và áp suất không đổi.",
+          "direction": "backward",
+          "explanation": "Bình giãn nở làm giảm các áp suất riêng phần. Chiều nghịch được ưu tiên vì tạo nhiều mol khí hơn."
+        }
+      ]
+    },
+    {
+      "id": "water-gas-shift",
+      "title": "Chuyển hóa CO bằng hơi nước",
+      "equation": "\\ce{CO(g) + H2O(g) <=> CO2(g) + H2(g)}",
+      "deltaH": "\\Delta_r H^\\circ = -41\\text{ kJ}",
+      "enthalpyType": "exothermic",
+      "deltaNGas": 0,
+      "timePerTurnSec": 6,
+      "lives": 3,
+      "turns": [
+        {
+          "id": "heat",
+          "stimulus": "Tăng nhiệt độ ở áp suất không đổi.",
+          "direction": "backward",
+          "explanation": "Chiều thuận tỏa nhiệt nên khi đun nóng, cân bằng chuyển theo chiều nghịch để hấp thụ nhiệt."
+        },
+        {
+          "id": "cool",
+          "stimulus": "Giảm nhiệt độ ở áp suất không đổi.",
+          "direction": "forward",
+          "explanation": "Làm lạnh ưu tiên chiều thuận vì chiều này tỏa nhiệt."
+        },
+        {
+          "id": "compress",
+          "stimulus": "Tăng áp suất bằng cách nén đẳng nhiệt, nước vẫn ở thể hơi.",
+          "direction": "none",
+          "explanation": "Hai vế đều có 2 mol khí. Khi nén, tử và mẫu của Qₚ tăng cùng tỉ lệ."
+        },
+        {
+          "id": "expand",
+          "stimulus": "Tăng thể tích bình ở nhiệt độ không đổi.",
+          "direction": "none",
+          "explanation": "Mọi áp suất riêng phần giảm cùng tỉ lệ. Vì Δn khí bằng 0 nên Qₚ không đổi."
+        },
+        {
+          "id": "inert-v",
+          "stimulus": "Thêm khí trơ ở nhiệt độ và thể tích không đổi.",
+          "direction": "none",
+          "explanation": "Áp suất toàn phần tăng nhưng áp suất riêng phần của từng chất phản ứng và sản phẩm đều không đổi."
+        },
+        {
+          "id": "inert-p",
+          "stimulus": "Thêm khí trơ ở nhiệt độ và áp suất không đổi.",
+          "direction": "none",
+          "explanation": "Thể tích tăng nhưng mỗi vế có cùng tổng hệ số khí nên tác động pha loãng triệt tiêu trong Qₚ."
+        },
+        {
+          "id": "add-co",
+          "stimulus": "Thêm CO ở nhiệt độ và thể tích không đổi.",
+          "direction": "forward",
+          "explanation": "CO nằm ở mẫu số của Qₚ. Thêm CO làm Qₚ nhỏ hơn Kₚ nên hệ tạo thêm H₂."
+        },
+        {
+          "id": "add-steam",
+          "stimulus": "Thêm hơi nước ở nhiệt độ và thể tích không đổi, không có ngưng tụ.",
+          "direction": "forward",
+          "explanation": "H₂O ở thể khí nên có mặt trong mẫu số của Qₚ. Thêm hơi nước thúc đẩy chiều thuận."
+        },
+        {
+          "id": "remove-steam",
+          "stimulus": "Tách bớt hơi nước ở nhiệt độ và thể tích không đổi.",
+          "direction": "backward",
+          "explanation": "Áp suất riêng phần của hơi nước giảm làm Qₚ vượt Kₚ nên hệ tái tạo hơi nước."
+        },
+        {
+          "id": "add-co2",
+          "stimulus": "Thêm CO₂ ở nhiệt độ và thể tích không đổi.",
+          "direction": "backward",
+          "explanation": "CO₂ là sản phẩm. Thêm CO₂ làm Qₚ tăng nên hệ tiêu thụ CO₂ và H₂."
+        },
+        {
+          "id": "remove-co2",
+          "stimulus": "Hấp thụ chọn lọc CO₂ ở nhiệt độ và thể tích không đổi.",
+          "direction": "forward",
+          "explanation": "Tách CO₂ làm Qₚ giảm. Hệ tạo thêm CO₂ đồng thời tạo thêm H₂."
+        },
+        {
+          "id": "add-h2",
+          "stimulus": "Thêm H₂ ở nhiệt độ và thể tích không đổi.",
+          "direction": "backward",
+          "explanation": "Tăng áp suất riêng phần của H₂ làm Qₚ vượt Kₚ nên hệ tạo thêm CO và hơi nước."
+        }
+      ]
+    },
+    {
+      "id": "cobalt-complex",
+      "title": "Cân bằng màu của phức chất cobalt(II)",
+      "equation": "\\ce{[Co(H2O)6]^{2+}(aq) + 4Cl^-(aq) <=> [CoCl4]^{2-}(aq) + 6H2O(l)}",
+      "deltaH": "\\Delta_r H^\\circ > 0",
+      "enthalpyType": "endothermic",
+      "deltaNGas": 0,
+      "timePerTurnSec": 6,
+      "lives": 3,
+      "turns": [
+        {
+          "id": "heat",
+          "stimulus": "Đun nóng dung dịch, tránh bay hơi.",
+          "direction": "forward",
+          "explanation": "Chiều thuận thu nhiệt nên khi đun nóng, tỉ lệ phức [CoCl₄]²⁻ màu xanh lam tăng."
+        },
+        {
+          "id": "cool",
+          "stimulus": "Làm lạnh dung dịch.",
+          "direction": "backward",
+          "explanation": "Chiều nghịch tỏa nhiệt nên khi làm lạnh, tỉ lệ phức [Co(H₂O)₆]²⁺ màu hồng tăng."
+        },
+        {
+          "id": "hcl",
+          "stimulus": "Nhỏ vài giọt dung dịch HCl đặc, giữ nhiệt độ không đổi.",
+          "direction": "forward",
+          "explanation": "Nồng độ Cl⁻ tăng, thúc đẩy tạo phức chloride màu xanh lam."
+        },
+        {
+          "id": "nacl",
+          "stimulus": "Hòa tan thêm NaCl rắn ở nhiệt độ không đổi.",
+          "direction": "forward",
+          "explanation": "NaCl cung cấp Cl⁻ nên cân bằng chuyển theo chiều tạo phức màu xanh lam."
+        },
+        {
+          "id": "silver",
+          "stimulus": "Thêm AgNO₃ để kết tủa một phần Cl⁻.",
+          "direction": "backward",
+          "explanation": "Ag⁺ + Cl⁻ → AgCl↓ làm giảm lượng Cl⁻ tự do. Phức xanh lam phân li, tạo thêm phức màu hồng."
+        },
+        {
+          "id": "dilute",
+          "stimulus": "Pha loãng dung dịch bằng nhiều nước.",
+          "direction": "backward",
+          "explanation": "Nồng độ Cl⁻ giảm mạnh. Vì nồng độ này có số mũ 4 ở mẫu số của thương số phản ứng, cân bằng chuyển về phía phức màu hồng."
+        },
+        {
+          "id": "ethanol",
+          "stimulus": "Thêm ethanol làm giảm hoạt độ nước, coi hoạt độ các ion ban đầu không đổi.",
+          "direction": "forward",
+          "explanation": "Nước là sản phẩm. Khi chỉ hoạt độ nước giảm, thương số phản ứng giảm nên hệ tạo thêm phức xanh lam."
+        },
+        {
+          "id": "air",
+          "stimulus": "Tăng nhẹ áp suất không khí trên mặt dung dịch ở nhiệt độ không đổi.",
+          "direction": "none",
+          "explanation": "Không có chất khí tham gia cân bằng. Ảnh hưởng của thay đổi nhỏ về áp suất lên pha lỏng là không đáng kể."
+        },
+        {
+          "id": "kno3",
+          "stimulus": "Thêm ít KNO₃ rắn, bỏ qua thay đổi thể tích và hệ số hoạt độ.",
+          "direction": "none",
+          "explanation": "Trong mô hình này, K⁺ và NO₃⁻ là ion ngoài cân bằng, không làm đổi thương số phản ứng."
+        },
+        {
+          "id": "cobalt",
+          "stimulus": "Thêm ít Co(NO₃)₂ rắn, coi Co²⁺ mới hòa tan ở dạng phức aqua.",
+          "direction": "forward",
+          "explanation": "Thêm phức [Co(H₂O)₆]²⁺ làm giảm thương số phản ứng nên một phần phức aqua chuyển thành phức chloride."
+        },
+        {
+          "id": "remove-blue",
+          "stimulus": "Tách chọn lọc một phần [CoCl₄]²⁻, giữ nguyên thể tích và nhiệt độ.",
+          "direction": "forward",
+          "explanation": "Tách phức xanh lam làm giảm lượng sản phẩm. Hệ chuyển theo chiều thuận để tạo thêm phức này."
+        },
+        {
+          "id": "remove-pink",
+          "stimulus": "Tách chọn lọc một phần [Co(H₂O)₆]²⁺, giữ nguyên thể tích và nhiệt độ.",
+          "direction": "backward",
+          "explanation": "Khi mất bớt phức hồng, thương số phản ứng tăng. Phức xanh lam chuyển một phần thành phức hồng và giải phóng Cl⁻."
+        }
+      ]
+    }
+  ]
+}

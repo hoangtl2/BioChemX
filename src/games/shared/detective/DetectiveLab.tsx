@@ -1,10 +1,11 @@
+import { CelebrationBurst } from '../../../components/CelebrationBurst'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Activity, ArrowLeft, ArrowRight, ChartNoAxesColumn, Check, FlaskRound, Lightbulb, Microscope, TestTubes } from 'lucide-react'
 import { ChemText, renderChemInline } from '../../../components/ChemText'
 import { ScienceDialog } from '../../../components/ScienceDialog'
 import type { DetectivePack, PackEntry } from '../../../domain/schemas'
 import { calculateDetectiveRank, deductDetectivePoints, DETECTIVE_COSTS as costs } from '../../../domain/scoring/detectiveScoring'
-import { contentRepository, progressStore } from '../../../services'
+import { contentRepository, playSound, progressStore } from '../../../services'
 import type { SubjectConfig } from '../../../subjects/types'
 import { Infrared, MassSpectrum, Tube } from './Instruments'
 import './detective.css'
@@ -30,7 +31,7 @@ export default function DetectiveLab({ subject }: { subject: SubjectConfig }) {
       <Shelf key={id} subject={subject} id={id}>
         <h1>Thám Tử Phòng Lab</h1>
         <select aria-label="Bộ lọ bí mật" value={id} onChange={e => select(e.target.value)}>
-          {entries.map(entry => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
+          {entries.map(entry => <option key={entry.id} value={entry.id}>{entry.title}{entry.itemCount != null && ` (${entry.itemCount} mẫu)`}</option>)}
         </select>
       </Shelf>}
   </div>
@@ -57,8 +58,12 @@ function Shelf({subject, id, children}: {subject: SubjectConfig; id: string; chi
   }, [subject.id,index])
   if (pack && index !== undefined) return <Investigation key={index} pack={pack} index={index}
     back={() => open(undefined)} next={() => open((index+1)%pack.cases.length)}/>
+  const done = pack?.cases.filter(item => best[JSON.stringify([pack.id, item.id])] != null).length
   return <section className="dl-stack">
     {children}
+    {pack && <span className="inline-block w-fit max-w-full rounded-full border border-(--border-strong) bg-(--soft) px-3 py-1 text-sm font-semibold text-(--text-primary)">
+      Đã giải <span className="font-lab-mono">{done}/{pack.cases.length}</span> mẫu
+    </span>}
     {failed ? <div role="alert">Không thể tải bộ lọ.{' '}
       <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
     </div> : !pack ? 'Đang tải bộ lọ…' : <>
@@ -105,6 +110,7 @@ function Investigation({pack,index,back,next}: Session) {
   function buy(key: string, cost: number, label: ReactNode, name?: string) {
     const used = bought.includes(key)
     return <button key={key} aria-label={name ? name + (used ? " · Đã mở" : budget < cost ? " · Không đủ điểm vốn" : " · " + cost + " điểm") : undefined} disabled={used || budget < cost} onClick={() => {
+      playSound('flip')
       setPurchases({...purchases, [key]: cost})
       setBudget(deductDetectivePoints(budget,cost))
     }}>
@@ -116,6 +122,7 @@ function Investigation({pack,index,back,next}: Session) {
 
   function guess(id: string) {
     if (id !== sample.correctChoiceId) {
+      playSound('wrong')
       eliminate([...removed,id])
       const remaining = deductDetectivePoints(budget,costs.wrongGuess)
       setBudget(remaining)
@@ -123,6 +130,7 @@ function Investigation({pack,index,back,next}: Session) {
       return
     }
     choose(false)
+    playSound('victory')
     win(true)
     Promise.all([
       progressStore.recordDetectiveBest(pack.subject,pack.id,sample.id,budget),
@@ -139,7 +147,8 @@ function Investigation({pack,index,back,next}: Session) {
       {balance}
       {!finished && <button className="primary" onClick={() => choose(true)}>Chốt danh tính chất</button>}
     </div>
-    {finished ? <section className="panel dl-stack" aria-live="polite">
+    {finished ? <section className="panel dl-stack burst-host" aria-live="polite">
+      {won && budget === 100 && <CelebrationBurst/>}
       <h2>{won ? 'Chính xác!' : 'Đã hết vốn · Cùng xem lời giải'}</h2>
       <strong className="dl-mass font-lab-mono">{budget} điểm · Hạng {calculateDetectiveRank(budget)}</strong>
       <h2>{renderChemInline(sample.name)}</h2>

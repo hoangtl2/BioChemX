@@ -1,0 +1,705 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-applied-chains",
+  "title": "Chuỗi tổng hợp dược phẩm, polymer & phức chất",
+  "topicTags": [
+    "Ester",
+    "Polymer",
+    "Amino acid",
+    "Phức chất"
+  ],
+  "updatedAt": "2026-12-26",
+  "chains": [
+    {
+      "id": "toluene-methyl-benzoate",
+      "title": "Từ toluene đến sodium benzoate qua methyl benzoate",
+      "startSpecies": "Toluene",
+      "targetSpecies": "$\\ce{C6H5COONa}$",
+      "steps": [
+        {
+          "fromSpecies": "Toluene",
+          "toSpecies": "$\\ce{C6H5COOK}$",
+          "correctCardId": "toluene-methyl-benzoate-1-0",
+          "trapIds": [
+            "toluene-methyl-benzoate-1-1",
+            "toluene-methyl-benzoate-1-2"
+          ],
+          "explanation": "Permanganate oxi hóa nhóm methyl ở mạch nhánh thành nhóm carboxylate. Trong môi trường kiềm, sản phẩm là potassium benzoate."
+        },
+        {
+          "fromSpecies": "$\\ce{C6H5COOK}$",
+          "toSpecies": "$\\ce{C6H5COOH}$",
+          "correctCardId": "toluene-methyl-benzoate-2-0",
+          "trapIds": [
+            "toluene-methyl-benzoate-2-1",
+            "toluene-methyl-benzoate-2-2"
+          ],
+          "explanation": "Ion benzoate nhận proton tạo benzoic acid ít tan trong nước lạnh."
+        },
+        {
+          "fromSpecies": "$\\ce{C6H5COOH}$",
+          "toSpecies": "$\\ce{C6H5COOCH3}$",
+          "correctCardId": "toluene-methyl-benzoate-3-0",
+          "trapIds": [
+            "toluene-methyl-benzoate-3-1",
+            "toluene-methyl-benzoate-3-2"
+          ],
+          "explanation": "Methanol cung cấp nhóm methoxy của methyl benzoate. Dùng dư methanol làm tăng hiệu suất ester hóa."
+        },
+        {
+          "fromSpecies": "$\\ce{C6H5COOCH3}$",
+          "toSpecies": "$\\ce{C6H5COONa}$",
+          "correctCardId": "toluene-methyl-benzoate-4-0",
+          "trapIds": [
+            "toluene-methyl-benzoate-4-1",
+            "toluene-methyl-benzoate-4-2"
+          ],
+          "explanation": "Xà phòng hóa methyl benzoate tạo sodium benzoate và methanol."
+        }
+      ],
+      "cards": [
+        {
+          "id": "toluene-methyl-benzoate-1-0",
+          "label": "Đun nóng trong nước",
+          "formula": "$\\ce{KMnO4}$",
+          "isTrap": false
+        },
+        {
+          "id": "toluene-methyl-benzoate-1-1",
+          "label": "Chiếu sáng, tỉ lệ mol 1 : 1",
+          "formula": "$\\ce{Cl2}$",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng thế ở mạch nhánh tạo benzyl chloride, chưa tạo nhóm carboxylate.",
+          "explanation": "Phản ứng thế ở mạch nhánh tạo benzyl chloride, chưa tạo nhóm carboxylate."
+        },
+        {
+          "id": "toluene-methyl-benzoate-1-2",
+          "label": "Tránh ánh sáng",
+          "formula": "$\\ce{Cl2}$, $\\ce{FeCl3}$",
+          "isTrap": true,
+          "trapSideProduct": "Xúc tác FeCl₃ ưu tiên phản ứng thế trên vòng, chủ yếu tạo ortho- và para-chlorotoluene.",
+          "explanation": "Xúc tác FeCl₃ ưu tiên phản ứng thế trên vòng, chủ yếu tạo ortho- và para-chlorotoluene."
+        },
+        {
+          "id": "toluene-methyl-benzoate-2-0",
+          "label": "Acid hóa dung dịch",
+          "formula": "$\\ce{HCl}$",
+          "isTrap": false
+        },
+        {
+          "id": "toluene-methyl-benzoate-2-1",
+          "label": "Đun trong dung dịch kiềm",
+          "formula": "$\\ce{KOH}$",
+          "isTrap": true,
+          "trapSideProduct": "Trong môi trường kiềm, potassium benzoate vẫn ở dạng muối.",
+          "explanation": "Trong môi trường kiềm, potassium benzoate vẫn ở dạng muối."
+        },
+        {
+          "id": "toluene-methyl-benzoate-2-2",
+          "label": "Nung hỗn hợp khan",
+          "formula": "$\\ce{KOH}$, $\\ce{CaO}$",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng tách nhóm carboxylate tạo benzene, làm mất một nguyên tử carbon.",
+          "explanation": "Phản ứng tách nhóm carboxylate tạo benzene, làm mất một nguyên tử carbon."
+        },
+        {
+          "id": "toluene-methyl-benzoate-3-0",
+          "label": "Dùng dư alcohol, xúc tác acid đặc, đun nóng",
+          "formula": "$\\ce{CH3OH}$, $\\ce{H2SO4}$",
+          "isTrap": false
+        },
+        {
+          "id": "toluene-methyl-benzoate-3-1",
+          "label": "Đun nóng với xúc tác acid đặc",
+          "formula": "$\\ce{C2H5OH}$, $\\ce{H2SO4}$",
+          "isTrap": true,
+          "trapSideProduct": "Ethanol tạo ethyl benzoate, hơn ester cần thu một nhóm CH₂.",
+          "explanation": "Ethanol tạo ethyl benzoate, hơn ester cần thu một nhóm CH₂."
+        },
+        {
+          "id": "toluene-methyl-benzoate-3-2",
+          "label": "Dùng một đương lượng",
+          "formula": "$\\ce{CH3ONa}$",
+          "isTrap": true,
+          "trapSideProduct": "Sodium methoxide nhận proton của acid tạo methanol và sodium benzoate, bỏ qua bước tạo ester.",
+          "explanation": "Sodium methoxide nhận proton của acid tạo methanol và sodium benzoate, bỏ qua bước tạo ester."
+        },
+        {
+          "id": "toluene-methyl-benzoate-4-0",
+          "label": "Đun nóng trong dung dịch",
+          "formula": "$\\ce{NaOH}$",
+          "isTrap": false
+        },
+        {
+          "id": "toluene-methyl-benzoate-4-1",
+          "label": "Đun nóng trong dung dịch",
+          "formula": "$\\ce{KOH}$",
+          "isTrap": true,
+          "trapSideProduct": "Ester vẫn bị thủy phân nhưng muối thu được là potassium benzoate.",
+          "explanation": "Ester vẫn bị thủy phân nhưng muối thu được là potassium benzoate."
+        },
+        {
+          "id": "toluene-methyl-benzoate-4-2",
+          "label": "Đun với acid loãng",
+          "formula": "$\\ce{H2O}$, $\\ce{HCl}$",
+          "isTrap": true,
+          "trapSideProduct": "Thủy phân trong môi trường acid cho benzoic acid và methanol, không có nguồn Na⁺.",
+          "explanation": "Thủy phân trong môi trường acid cho benzoic acid và methanol, không có nguồn Na⁺."
+        }
+      ]
+    },
+    {
+      "id": "acetylene-vinyl-acetate",
+      "title": "Điều chế và thủy phân vinyl acetate",
+      "startSpecies": "$\\ce{C2H2}$",
+      "targetSpecies": "$\\ce{CH3COONa + CH3CHO}$",
+      "steps": [
+        {
+          "fromSpecies": "$\\ce{C2H2}$",
+          "toSpecies": "$\\ce{CH3CHO}$",
+          "correctCardId": "acetylene-vinyl-acetate-1-0",
+          "trapIds": [
+            "acetylene-vinyl-acetate-1-1",
+            "acetylene-vinyl-acetate-1-2"
+          ],
+          "explanation": "Cộng nước vào acetylene tạo vinyl alcohol kém bền, chất này chuyển thành ethanal."
+        },
+        {
+          "fromSpecies": "$\\ce{CH3CHO}$",
+          "toSpecies": "$\\ce{CH3COOH}$",
+          "correctCardId": "acetylene-vinyl-acetate-2-0",
+          "trapIds": [
+            "acetylene-vinyl-acetate-2-1",
+            "acetylene-vinyl-acetate-2-2"
+          ],
+          "explanation": "Nhóm –CHO bị oxi hóa thành –COOH, giữ nguyên hai nguyên tử carbon."
+        },
+        {
+          "fromSpecies": "$\\ce{CH3COOH}$",
+          "toSpecies": "$\\ce{CH3COOCH=CH2}$",
+          "correctCardId": "acetylene-vinyl-acetate-3-0",
+          "trapIds": [
+            "acetylene-vinyl-acetate-3-1",
+            "acetylene-vinyl-acetate-3-2"
+          ],
+          "explanation": "Acetic acid cộng vào liên kết ba của acetylene, giữ lại một liên kết đôi trong nhóm vinyl."
+        },
+        {
+          "fromSpecies": "$\\ce{CH3COOCH=CH2}$",
+          "toSpecies": "$\\ce{CH3COONa + CH3CHO}$",
+          "correctCardId": "acetylene-vinyl-acetate-4-0",
+          "trapIds": [
+            "acetylene-vinyl-acetate-4-1",
+            "acetylene-vinyl-acetate-4-2"
+          ],
+          "explanation": "Thủy phân tạo sodium acetate và vinyl alcohol. Vinyl alcohol chuyển ngay thành ethanal."
+        }
+      ],
+      "cards": [
+        {
+          "id": "acetylene-vinyl-acetate-1-0",
+          "label": "Đun nóng với xúc tác",
+          "formula": "$\\ce{H2O}$, $\\ce{HgSO4}$, $\\ce{H2SO4}$",
+          "isTrap": false
+        },
+        {
+          "id": "acetylene-vinyl-acetate-1-1",
+          "label": "Xúc tác Lindlar",
+          "formula": "$\\ce{H2}$",
+          "isTrap": true,
+          "trapSideProduct": "Hydrogen hóa một phần tạo ethylene, chưa đưa oxygen vào phân tử.",
+          "explanation": "Hydrogen hóa một phần tạo ethylene, chưa đưa oxygen vào phân tử."
+        },
+        {
+          "id": "acetylene-vinyl-acetate-1-2",
+          "label": "Cộng một mol HCl cho mỗi mol alkyne",
+          "formula": "$\\ce{HCl}$, $\\ce{HgCl2}$",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng cộng tạo vinyl chloride, không tạo nhóm aldehyde.",
+          "explanation": "Phản ứng cộng tạo vinyl chloride, không tạo nhóm aldehyde."
+        },
+        {
+          "id": "acetylene-vinyl-acetate-2-0",
+          "label": "Oxi hóa có xúc tác",
+          "formula": "$\\ce{O2}$",
+          "isTrap": false
+        },
+        {
+          "id": "acetylene-vinyl-acetate-2-1",
+          "label": "Đun nóng",
+          "formula": "$\\ce{H2}$, $\\ce{Ni}$",
+          "isTrap": true,
+          "trapSideProduct": "Hydrogen khử nhóm carbonyl thành nhóm –CH₂OH, tạo ethanol.",
+          "explanation": "Hydrogen khử nhóm carbonyl thành nhóm –CH₂OH, tạo ethanol."
+        },
+        {
+          "id": "acetylene-vinyl-acetate-2-2",
+          "label": "Đun nhẹ, không acid hóa",
+          "formula": "$\\ce{AgNO3}$, $\\ce{NH3}$",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng tráng bạc tạo ammonium acetate trong môi trường ammonia, chưa thu được acid tự do.",
+          "explanation": "Phản ứng tráng bạc tạo ammonium acetate trong môi trường ammonia, chưa thu được acid tự do."
+        },
+        {
+          "id": "acetylene-vinyl-acetate-3-0",
+          "label": "Đun nóng với xúc tác zinc acetate",
+          "formula": "$\\ce{C2H2}$, $\\ce{Zn(CH3COO)2}$",
+          "isTrap": false
+        },
+        {
+          "id": "acetylene-vinyl-acetate-3-1",
+          "label": "Cộng có xúc tác acid",
+          "formula": "$\\ce{C2H4}$",
+          "isTrap": true,
+          "trapSideProduct": "Cộng acetic acid vào ethylene tạo ethyl acetate vì liên kết đôi đã bị tiêu thụ.",
+          "explanation": "Cộng acetic acid vào ethylene tạo ethyl acetate vì liên kết đôi đã bị tiêu thụ."
+        },
+        {
+          "id": "acetylene-vinyl-acetate-3-2",
+          "label": "Đun nóng với xúc tác acid đặc",
+          "formula": "$\\ce{C2H5OH}$, $\\ce{H2SO4}$",
+          "isTrap": true,
+          "trapSideProduct": "Ester hóa với ethanol tạo ethyl acetate có nhóm ethyl no.",
+          "explanation": "Ester hóa với ethanol tạo ethyl acetate có nhóm ethyl no."
+        },
+        {
+          "id": "acetylene-vinyl-acetate-4-0",
+          "label": "Đun với lượng vừa đủ",
+          "formula": "$\\ce{NaOH}$",
+          "isTrap": false
+        },
+        {
+          "id": "acetylene-vinyl-acetate-4-1",
+          "label": "Đun với lượng vừa đủ",
+          "formula": "$\\ce{KOH}$",
+          "isTrap": true,
+          "trapSideProduct": "Vẫn thu được ethanal nhưng muối là potassium acetate.",
+          "explanation": "Vẫn thu được ethanal nhưng muối là potassium acetate."
+        },
+        {
+          "id": "acetylene-vinyl-acetate-4-2",
+          "label": "Hydrogen hóa liên kết đôi",
+          "formula": "$\\ce{H2}$, $\\ce{Ni}$",
+          "isTrap": true,
+          "trapSideProduct": "Nhóm vinyl chuyển thành nhóm ethyl, tạo ethyl acetate mà không cắt liên kết ester.",
+          "explanation": "Nhóm vinyl chuyển thành nhóm ethyl, tạo ethyl acetate mà không cắt liên kết ester."
+        }
+      ]
+    },
+    {
+      "id": "ethanol-polystyrene",
+      "title": "Từ ethanol đến nhựa polystyrene",
+      "startSpecies": "$\\ce{C2H5OH}$",
+      "targetSpecies": "Polystyrene",
+      "steps": [
+        {
+          "fromSpecies": "$\\ce{C2H5OH}$",
+          "toSpecies": "$\\ce{C2H4}$",
+          "correctCardId": "ethanol-polystyrene-1-0",
+          "trapIds": [
+            "ethanol-polystyrene-1-1",
+            "ethanol-polystyrene-1-2"
+          ],
+          "explanation": "Ở 170 °C, ethanol ưu tiên tách nước trong phân tử tạo ethylene."
+        },
+        {
+          "fromSpecies": "$\\ce{C2H4}$",
+          "toSpecies": "$\\ce{C6H5C2H5}$",
+          "correctCardId": "ethanol-polystyrene-2-0",
+          "trapIds": [
+            "ethanol-polystyrene-2-1",
+            "ethanol-polystyrene-2-2"
+          ],
+          "explanation": "Benzene phản ứng với ethylene tạo ethylbenzene. Dùng dư benzene hạn chế thế tiếp trên vòng."
+        },
+        {
+          "fromSpecies": "$\\ce{C6H5C2H5}$",
+          "toSpecies": "$\\ce{C6H5CH=CH2}$",
+          "correctCardId": "ethanol-polystyrene-3-0",
+          "trapIds": [
+            "ethanol-polystyrene-3-1",
+            "ethanol-polystyrene-3-2"
+          ],
+          "explanation": "Mạch ethyl mất hai nguyên tử hydrogen tạo nhóm vinyl liên hợp với vòng benzene. Sản phẩm là styrene."
+        },
+        {
+          "fromSpecies": "$\\ce{C6H5CH=CH2}$",
+          "toSpecies": "Polystyrene",
+          "correctCardId": "ethanol-polystyrene-4-0",
+          "trapIds": [
+            "ethanol-polystyrene-4-1",
+            "ethanol-polystyrene-4-2"
+          ],
+          "explanation": "Liên kết π của nhóm vinyl bị phá vỡ khi các phân tử styrene nối thành mạch có mắt xích –CH₂–CH(C₆H₅)–."
+        }
+      ],
+      "cards": [
+        {
+          "id": "ethanol-polystyrene-1-0",
+          "label": "Acid đặc, 170 °C",
+          "formula": "$\\ce{H2SO4}$",
+          "isTrap": false
+        },
+        {
+          "id": "ethanol-polystyrene-1-1",
+          "label": "Acid đặc, 140 °C, dư ethanol",
+          "formula": "$\\ce{H2SO4}$",
+          "isTrap": true,
+          "trapSideProduct": "Hai phân tử ethanol tách một phân tử nước, chủ yếu tạo diethyl ether.",
+          "explanation": "Hai phân tử ethanol tách một phân tử nước, chủ yếu tạo diethyl ether."
+        },
+        {
+          "id": "ethanol-polystyrene-1-2",
+          "label": "Đun nóng",
+          "formula": "$\\ce{CuO}$",
+          "isTrap": true,
+          "trapSideProduct": "CuO oxi hóa ethanol thành ethanal, đồng thời bị khử thành Cu.",
+          "explanation": "CuO oxi hóa ethanol thành ethanal, đồng thời bị khử thành Cu."
+        },
+        {
+          "id": "ethanol-polystyrene-2-0",
+          "label": "Xúc tác zeolite acid, dư benzene",
+          "formula": "$\\ce{C6H6}$",
+          "isTrap": false
+        },
+        {
+          "id": "ethanol-polystyrene-2-1",
+          "label": "Đun nóng dưới áp suất",
+          "formula": "$\\ce{H2O}$, $\\ce{H3PO4}$",
+          "isTrap": true,
+          "trapSideProduct": "Cộng nước vào ethylene tái tạo ethanol, chưa hình thành liên kết với vòng benzene.",
+          "explanation": "Cộng nước vào ethylene tái tạo ethanol, chưa hình thành liên kết với vòng benzene."
+        },
+        {
+          "id": "ethanol-polystyrene-2-2",
+          "label": "Cộng vào liên kết đôi",
+          "formula": "$\\ce{HCl}$",
+          "isTrap": true,
+          "trapSideProduct": "Sản phẩm là chloroethane. Muốn alkyl hóa benzene còn cần benzene và xúc tác thích hợp.",
+          "explanation": "Sản phẩm là chloroethane. Muốn alkyl hóa benzene còn cần benzene và xúc tác thích hợp."
+        },
+        {
+          "id": "ethanol-polystyrene-3-0",
+          "label": "Tách hydrogen ở nhiệt độ cao, có hơi nước",
+          "formula": "$\\ce{Fe2O3}$",
+          "isTrap": false
+        },
+        {
+          "id": "ethanol-polystyrene-3-1",
+          "label": "Đun nóng trong nước",
+          "formula": "$\\ce{KMnO4}$",
+          "isTrap": true,
+          "trapSideProduct": "Mạch nhánh bị oxi hóa thành nhóm carboxylate, tạo potassium benzoate và mất một carbon ở mạch nhánh.",
+          "explanation": "Mạch nhánh bị oxi hóa thành nhóm carboxylate, tạo potassium benzoate và mất một carbon ở mạch nhánh."
+        },
+        {
+          "id": "ethanol-polystyrene-3-2",
+          "label": "Chiếu sáng, thế một lần",
+          "formula": "$\\ce{Cl2}$",
+          "isTrap": true,
+          "trapSideProduct": "Phản ứng thế ưu tiên ở carbon sát vòng, chủ yếu tạo 1-chloro-1-phenylethane.",
+          "explanation": "Phản ứng thế ưu tiên ở carbon sát vòng, chủ yếu tạo 1-chloro-1-phenylethane."
+        },
+        {
+          "id": "ethanol-polystyrene-4-0",
+          "label": "Đun nóng với chất khơi mào gốc tự do",
+          "formula": "$\\ce{C6H5CH=CH2}$",
+          "isTrap": false
+        },
+        {
+          "id": "ethanol-polystyrene-4-1",
+          "label": "Hydrogen hóa chọn lọc mạch nhánh",
+          "formula": "$\\ce{H2}$, $\\ce{Pd}$",
+          "isTrap": true,
+          "trapSideProduct": "Liên kết đôi nhận hydrogen tạo lại ethylbenzene, mất khả năng trùng hợp qua nhóm vinyl.",
+          "explanation": "Liên kết đôi nhận hydrogen tạo lại ethylbenzene, mất khả năng trùng hợp qua nhóm vinyl."
+        },
+        {
+          "id": "ethanol-polystyrene-4-2",
+          "label": "Đồng trùng hợp với buta-1,3-diene",
+          "formula": "$\\ce{C4H6}$",
+          "isTrap": true,
+          "trapSideProduct": "Mạch chứa cả hai loại mắt xích, tạo cao su buna-S.",
+          "explanation": "Mạch chứa cả hai loại mắt xích, tạo cao su buna-S."
+        }
+      ]
+    },
+    {
+      "id": "ethanol-glycine-ester",
+      "title": "Từ ethanol đến muối hydrochloride của ethyl glycinate",
+      "startSpecies": "$\\ce{C2H5OH}$",
+      "targetSpecies": "$\\ce{ClH3NCH2COOC2H5}$",
+      "steps": [
+        {
+          "fromSpecies": "$\\ce{C2H5OH}$",
+          "toSpecies": "$\\ce{CH3COOH}$",
+          "correctCardId": "ethanol-glycine-ester-1-0",
+          "trapIds": [
+            "ethanol-glycine-ester-1-1",
+            "ethanol-glycine-ester-1-2"
+          ],
+          "explanation": "Vi khuẩn acetic oxi hóa ethanol thành acetic acid và nước."
+        },
+        {
+          "fromSpecies": "$\\ce{CH3COOH}$",
+          "toSpecies": "$\\ce{ClCH2COOH}$",
+          "correctCardId": "ethanol-glycine-ester-2-0",
+          "trapIds": [
+            "ethanol-glycine-ester-2-1",
+            "ethanol-glycine-ester-2-2"
+          ],
+          "explanation": "Phản ứng thế một H trên carbon cạnh nhóm –COOH tạo 2-chloroacetic acid."
+        },
+        {
+          "fromSpecies": "$\\ce{ClCH2COOH}$",
+          "toSpecies": "$\\ce{H2NCH2COOH}$",
+          "correctCardId": "ethanol-glycine-ester-3-0",
+          "trapIds": [
+            "ethanol-glycine-ester-3-1",
+            "ethanol-glycine-ester-3-2"
+          ],
+          "explanation": "Ammonia thế Cl ở carbon số 2. Dùng dư ammonia giúp hạn chế phản ứng alkyl hóa tiếp, thu được glycine."
+        },
+        {
+          "fromSpecies": "$\\ce{H2NCH2COOH}$",
+          "toSpecies": "$\\ce{ClH3NCH2COOC2H5}$",
+          "correctCardId": "ethanol-glycine-ester-4-0",
+          "trapIds": [
+            "ethanol-glycine-ester-4-1",
+            "ethanol-glycine-ester-4-2"
+          ],
+          "explanation": "Nhóm –COOH tạo ester với ethanol. HCl proton hóa nhóm amino nên sản phẩm là muối hydrochloride của ethyl glycinate."
+        }
+      ],
+      "cards": [
+        {
+          "id": "ethanol-glycine-ester-1-0",
+          "label": "Lên men giấm có cung cấp không khí",
+          "formula": "$\\ce{O2}$",
+          "isTrap": false
+        },
+        {
+          "id": "ethanol-glycine-ester-1-1",
+          "label": "Đun nóng, tách ngay sản phẩm dễ bay hơi",
+          "formula": "$\\ce{CuO}$",
+          "isTrap": true,
+          "trapSideProduct": "Oxi hóa nhẹ rồi tách sản phẩm chỉ thu được ethanal.",
+          "explanation": "Oxi hóa nhẹ rồi tách sản phẩm chỉ thu được ethanal."
+        },
+        {
+          "id": "ethanol-glycine-ester-1-2",
+          "label": "Cho hơi ethanol qua đồng nóng",
+          "formula": "$\\ce{Cu}$",
+          "isTrap": true,
+          "trapSideProduct": "Tách hydrogen khỏi ethanol tạo ethanal và H₂, chưa tạo nhóm carboxyl.",
+          "explanation": "Tách hydrogen khỏi ethanol tạo ethanal và H₂, chưa tạo nhóm carboxyl."
+        },
+        {
+          "id": "ethanol-glycine-ester-2-0",
+          "label": "Phosphorus đỏ, thế một lần rồi thủy phân",
+          "formula": "$\\ce{Cl2}$, $\\ce{P}$",
+          "isTrap": false
+        },
+        {
+          "id": "ethanol-glycine-ester-2-1",
+          "label": "Đun trong điều kiện khan",
+          "formula": "$\\ce{SOCl2}$",
+          "isTrap": true,
+          "trapSideProduct": "Nhóm –OH của –COOH bị thay bằng Cl, tạo acetyl chloride. Nhóm methyl vẫn nguyên vẹn.",
+          "explanation": "Nhóm –OH của –COOH bị thay bằng Cl, tạo acetyl chloride. Nhóm methyl vẫn nguyên vẹn."
+        },
+        {
+          "id": "ethanol-glycine-ester-2-2",
+          "label": "Sục khí vào dung dịch",
+          "formula": "$\\ce{HCl}$",
+          "isTrap": true,
+          "trapSideProduct": "HCl không thế được H của nhóm methyl trong điều kiện này. Acetic acid vẫn còn trong dung dịch.",
+          "explanation": "HCl không thế được H của nhóm methyl trong điều kiện này. Acetic acid vẫn còn trong dung dịch."
+        },
+        {
+          "id": "ethanol-glycine-ester-3-0",
+          "label": "Dùng dư, đun nóng rồi tách amino acid",
+          "formula": "$\\ce{NH3}$",
+          "isTrap": false
+        },
+        {
+          "id": "ethanol-glycine-ester-3-1",
+          "label": "Đun với kiềm dư",
+          "formula": "$\\ce{NaOH}$",
+          "isTrap": true,
+          "trapSideProduct": "OH⁻ thế Cl và trung hòa nhóm –COOH, tạo sodium glycolate.",
+          "explanation": "OH⁻ thế Cl và trung hòa nhóm –COOH, tạo sodium glycolate."
+        },
+        {
+          "id": "ethanol-glycine-ester-3-2",
+          "label": "Dùng dư rồi tách amino acid",
+          "formula": "$\\ce{CH3NH2}$",
+          "isTrap": true,
+          "trapSideProduct": "Methylamine đưa nhóm –NHCH₃ vào phân tử, tạo N-methylglycine.",
+          "explanation": "Methylamine đưa nhóm –NHCH₃ vào phân tử, tạo N-methylglycine."
+        },
+        {
+          "id": "ethanol-glycine-ester-4-0",
+          "label": "Dùng ethanol khan và khí HCl, đun hồi lưu",
+          "formula": "$\\ce{C2H5OH}$, $\\ce{HCl}$",
+          "isTrap": false
+        },
+        {
+          "id": "ethanol-glycine-ester-4-1",
+          "label": "Dùng methanol khan và khí HCl",
+          "formula": "$\\ce{CH3OH}$, $\\ce{HCl}$",
+          "isTrap": true,
+          "trapSideProduct": "Methanol tạo muối hydrochloride của methyl glycinate, thiếu một carbon so với sản phẩm đích.",
+          "explanation": "Methanol tạo muối hydrochloride của methyl glycinate, thiếu một carbon so với sản phẩm đích."
+        },
+        {
+          "id": "ethanol-glycine-ester-4-2",
+          "label": "Dùng dung dịch acid loãng",
+          "formula": "$\\ce{HCl}$",
+          "isTrap": true,
+          "trapSideProduct": "Glycine tạo muối hydrochloride nhưng nhóm –COOH chưa ester hóa vì không có ethanol.",
+          "explanation": "Glycine tạo muối hydrochloride nhưng nhóm –COOH chưa ester hóa vì không có ethanol."
+        }
+      ]
+    },
+    {
+      "id": "copper-complex-cycle",
+      "title": "Chuyển hóa đồng qua phức chất màu xanh lam đậm",
+      "startSpecies": "$\\ce{Cu}$",
+      "targetSpecies": "$\\ce{CuSO4}$",
+      "steps": [
+        {
+          "fromSpecies": "$\\ce{Cu}$",
+          "toSpecies": "$\\ce{Cu(NO3)2}$",
+          "correctCardId": "copper-complex-cycle-1-0",
+          "trapIds": [
+            "copper-complex-cycle-1-1",
+            "copper-complex-cycle-1-2"
+          ],
+          "explanation": "Nitrate trong môi trường acid oxi hóa Cu thành Cu²⁺, đồng thời bị khử chủ yếu thành NO."
+        },
+        {
+          "fromSpecies": "$\\ce{Cu(NO3)2}$",
+          "toSpecies": "$\\ce{Cu(OH)2}$",
+          "correctCardId": "copper-complex-cycle-2-0",
+          "trapIds": [
+            "copper-complex-cycle-2-1",
+            "copper-complex-cycle-2-2"
+          ],
+          "explanation": "Mỗi ion Cu²⁺ kết hợp với hai ion OH⁻ tạo kết tủa Cu(OH)₂ màu xanh lam."
+        },
+        {
+          "fromSpecies": "$\\ce{Cu(OH)2}$",
+          "toSpecies": "$\\ce{[Cu(NH3)4](OH)2}$",
+          "correctCardId": "copper-complex-cycle-3-0",
+          "trapIds": [
+            "copper-complex-cycle-3-1",
+            "copper-complex-cycle-3-2"
+          ],
+          "explanation": "NH₃ là phối tử tạo phức tan với Cu²⁺. Màu xanh lam đậm xuất hiện khi kết tủa tan. Công thức ở đây lược bỏ phối tử nước."
+        },
+        {
+          "fromSpecies": "$\\ce{[Cu(NH3)4](OH)2}$",
+          "toSpecies": "$\\ce{CuSO4}$",
+          "correctCardId": "copper-complex-cycle-4-0",
+          "trapIds": [
+            "copper-complex-cycle-4-1",
+            "copper-complex-cycle-4-2"
+          ],
+          "explanation": "H⁺ proton hóa NH₃ thành NH₄⁺ và trung hòa OH⁻. Dung dịch chứa CuSO₄ và (NH₄)₂SO₄, chưa phải CuSO₄ tinh khiết."
+        }
+      ],
+      "cards": [
+        {
+          "id": "copper-complex-cycle-1-0",
+          "label": "Acid loãng",
+          "formula": "$\\ce{HNO3}$",
+          "isTrap": false
+        },
+        {
+          "id": "copper-complex-cycle-1-1",
+          "label": "Acid loãng, không có oxygen",
+          "formula": "$\\ce{HCl}$",
+          "isTrap": true,
+          "trapSideProduct": "Cu không khử được H⁺ thành H₂ trong điều kiện này nên kim loại còn nguyên.",
+          "explanation": "Cu không khử được H⁺ thành H₂ trong điều kiện này nên kim loại còn nguyên."
+        },
+        {
+          "id": "copper-complex-cycle-1-2",
+          "label": "Acid đặc, nóng",
+          "formula": "$\\ce{H2SO4}$",
+          "isTrap": true,
+          "trapSideProduct": "Cu bị oxi hóa nhưng tạo copper(II) sulfate và khí SO₂, không tạo muối nitrate.",
+          "explanation": "Cu bị oxi hóa nhưng tạo copper(II) sulfate và khí SO₂, không tạo muối nitrate."
+        },
+        {
+          "id": "copper-complex-cycle-2-0",
+          "label": "Thêm vừa đủ ở nhiệt độ thường",
+          "formula": "$\\ce{NaOH}$",
+          "isTrap": false
+        },
+        {
+          "id": "copper-complex-cycle-2-1",
+          "label": "Thêm vừa đủ rồi đun sôi",
+          "formula": "$\\ce{NaOH}$",
+          "isTrap": true,
+          "trapSideProduct": "Kết tủa Cu(OH)₂ bị nhiệt phân thành CuO màu đen.",
+          "explanation": "Kết tủa Cu(OH)₂ bị nhiệt phân thành CuO màu đen."
+        },
+        {
+          "id": "copper-complex-cycle-2-2",
+          "label": "Thêm đến dư",
+          "formula": "$\\ce{NH3}$",
+          "isTrap": true,
+          "trapSideProduct": "Kết tủa ban đầu tan trong ammonia dư tạo phức chất màu xanh lam đậm, vượt quá bước cần dừng.",
+          "explanation": "Kết tủa ban đầu tan trong ammonia dư tạo phức chất màu xanh lam đậm, vượt quá bước cần dừng."
+        },
+        {
+          "id": "copper-complex-cycle-3-0",
+          "label": "Thêm dung dịch ammonia dư",
+          "formula": "$\\ce{NH3}$",
+          "isTrap": false
+        },
+        {
+          "id": "copper-complex-cycle-3-1",
+          "label": "Dùng dư và đun đuổi ammonia",
+          "formula": "$\\ce{NH4NO3}$",
+          "isTrap": true,
+          "trapSideProduct": "NH₄⁺ trung hòa OH⁻. Khi NH₃ thoát ra, dung dịch còn lại chứa copper(II) nitrate.",
+          "explanation": "NH₄⁺ trung hòa OH⁻. Khi NH₃ thoát ra, dung dịch còn lại chứa copper(II) nitrate."
+        },
+        {
+          "id": "copper-complex-cycle-3-2",
+          "label": "Thêm acid loãng vừa đủ",
+          "formula": "$\\ce{HNO3}$",
+          "isTrap": true,
+          "trapSideProduct": "Kết tủa tan do phản ứng trung hòa tạo copper(II) nitrate, không có phối tử NH₃.",
+          "explanation": "Kết tủa tan do phản ứng trung hòa tạo copper(II) nitrate, không có phối tử NH₃."
+        },
+        {
+          "id": "copper-complex-cycle-4-0",
+          "label": "Acid loãng vừa đủ để phá phức và trung hòa kiềm",
+          "formula": "$\\ce{H2SO4}$",
+          "isTrap": false
+        },
+        {
+          "id": "copper-complex-cycle-4-1",
+          "label": "Thêm acid loãng vừa đủ",
+          "formula": "$\\ce{HCl}$",
+          "isTrap": true,
+          "trapSideProduct": "Phức bị phá nhưng dung dịch chứa CuCl₂ và NH₄Cl, thiếu ion sulfate.",
+          "explanation": "Phức bị phá nhưng dung dịch chứa CuCl₂ và NH₄Cl, thiếu ion sulfate."
+        },
+        {
+          "id": "copper-complex-cycle-4-2",
+          "label": "Thêm vào dung dịch còn dư ammonia",
+          "formula": "$\\ce{Na2SO4}$",
+          "isTrap": true,
+          "trapSideProduct": "Sulfate không proton hóa NH₃ nên phức màu xanh lam đậm vẫn tồn tại.",
+          "explanation": "Sulfate không proton hóa NH₃ nên phức màu xanh lam đậm vẫn tồn tại."
+        }
+      ]
+    }
+  ]
+}

@@ -211,3 +211,6 @@ main:has(.arena) { padding-block: 16px }
     box-shadow: var(--shadow-md);
   }
 }
+
+.boss-summary { position: relative; overflow-wrap: anywhere }
+.boss-summary > svg.celebration-burst { bottom: auto; height: min(100%, 240px) }

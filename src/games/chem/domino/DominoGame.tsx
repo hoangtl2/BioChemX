@@ -1,8 +1,9 @@
+import { CelebrationBurst } from '../../../components/CelebrationBurst'
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, FlaskConical, Heart, Timer, Trophy } from 'lucide-react'
 import { ChemText, renderChemInline } from '../../../components/ChemText'
 import type { DominoCard, DominoChain, DominoPack, PackEntry } from '../../../domain/schemas'
-import { contentRepository, progressStore } from '../../../services'
+import { contentRepository, playSound, progressStore } from '../../../services'
 import type { SubjectConfig, SubjectId } from '../../../subjects/types'
 import './domino.css'
 
@@ -26,7 +27,7 @@ export default function DominoGame({ subject }: { subject: SubjectConfig }) {
     </div> : !packs ? 'Đang tải…' : !id ? 'Chưa có gói phản ứng.' :
       <Shelf key={id} subject={subject.id} id={id}>
         <select aria-label="Gói phản ứng" value={id} onChange={e => select(e.target.value)}>
-          {packs.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
+          {packs.map(p => <option key={p.id} value={p.id}>{p.title}{p.itemCount != null && ` (${p.itemCount} chuỗi)`}</option>)}
         </select>
       </Shelf>}
   </section>
@@ -54,8 +55,12 @@ function Shelf({ subject, id, children }: { subject: SubjectId; id: string; chil
     await progressStore.recordGameBest(subject, 'domino', id, chain.id, score)
     await progressStore.touchStudyDay(subject)
   }}/>
+  const done = pack?.chains.filter(item => best[JSON.stringify([pack.id, item.id])] != null).length
   return <>
     <div className="dm-row">{children}
+      {pack && <span className="inline-block w-fit max-w-full rounded-full border border-(--border-strong) bg-(--soft) px-3 py-1 text-sm font-semibold text-(--text-primary)">
+        Đã vượt <span className="font-lab-mono">{done}/{pack.chains.length}</span> chuỗi
+      </span>}
       <button aria-pressed={!speed} onClick={() => toggle(false)}><Heart/>Vượt ngục (3 tim)</button>
       <button aria-pressed={speed} onClick={() => toggle(true)}><Timer/>Speedrun bấm giờ</button>
     </div>
@@ -122,9 +127,13 @@ function Run({ chain, speed, back, save }: {
     return () => window.removeEventListener('keydown', onKey)
   })
 
+  const score = points(seconds)
+  const medal = score >= 90 ? 'Vàng' : score >= 70 ? 'Bạc' : 'Đồng'
+
   function choose(card: DominoCard) {
     const miss = card.id !== step.correctCardId
     const next = miss ? Math.max(0, index-1) : index+1
+    playSound(miss ? 'boom' : next === chain.steps.length ? 'victory' : 'correct')
     mark(miss)
     explain(miss ? card.trapSideProduct ?? step.explanation : step.explanation)
     if (miss) count(errors+1)
@@ -146,7 +155,7 @@ function Run({ chain, speed, back, save }: {
     <div className="dm-line">
       <ChemText text={chain.startSpecies}/>
       {chain.steps.map((s,i) => <div key={i} aria-current={i === index ? 'step' : undefined}>
-        <div className="dm-link">{i < index ? <ChemText text={chain.cards.find(c => c.id === s.correctCardId)!.formula}/> : '?'}
+        <div className="dm-link" data-linked={i < index}>{i < index ? <ChemText text={chain.cards.find(c => c.id === s.correctCardId)!.formula}/> : '?'}
           <ArrowRight/></div>
         <ChemText text={s.toSpecies}/>
       </div>)}
@@ -163,9 +172,12 @@ function Run({ chain, speed, back, save }: {
         <strong>{renderChemInline(c.formula)}</strong>{c.label}
         {idx < 9 && <small className="dm-key">Phím {idx + 1}</small>}
       </button>)}</div>
-    </> : <div className="dm-result">
-      {lost ? <h2>Đã hết tim</h2> : <><Trophy/><h2>Hoàn thành chuỗi!</h2>
-        <p>{points(seconds)} điểm · {seconds} giây · {errors} lần sai</p></>}
+    </> : <div className="dm-result burst-host">
+      {lost ? <h2>Đã hết tim</h2> : <>
+        {score === 100 && <CelebrationBurst/>}
+        {speed ? <span className="dm-medal"><Trophy aria-hidden="true"/>Huy chương {medal}</span> : <Trophy/>}
+        <h2>Hoàn thành chuỗi!</h2>
+        <p>{score} điểm · {seconds} giây · {errors} lần sai</p></>}
       {saveFailed && <p role="alert">Không thể lưu tiến độ.</p>}
       <button onClick={back}>Về danh sách chuỗi</button>
     </div>}

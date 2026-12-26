@@ -1,7 +1,7 @@
 import type { SubjectId } from '../../subjects/types'
 
 // Pack IDs double as filenames within each game's directory.
-export interface PackEntry { id: string; title: string }
+export interface PackEntry { id: string; title: string; itemCount?: number }
 export interface SubjectManifest {
   schemaVersion: 1
   subject: SubjectId
@@ -239,7 +239,7 @@ export interface GalvaniCase extends CellCase {
 export interface ElectrolysisCase extends CellCase {
   mode: 'electrolysis'
   electrolyte: string
-  electrodeType: 'inert' | 'active_cu'
+  electrodeType: 'inert' | 'active_cu' | 'active_ag'
   cathodeCandidates: string[]
   cathodeOrder: string[]
   anodeCandidates: string[]

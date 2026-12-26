@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-spectra-challenge",
+  "title": "Thám tử hóa học • Thử thách phổ IR–MS & Đồng phân",
+  "topicTags": [
+    "Phổ IR",
+    "Nhận biết chất hữu cơ"
+  ],
+  "updatedAt": "2026-12-26",
+  "description": "Dùng mẫu mới cho từng phép thử. Quan sát ngay ở nhiệt độ thường với nước bromine, HCl loãng và Cu(OH)₂ mới kết tủa đã rửa sạch. Dùng dư mẫu khi thử với Cu(OH)₂. Đun nhẹ với thuốc thử Tollens. Đun nóng với NaOH dư đến khi phản ứng hoàn toàn.",
+  "reagentCatalog": [
+    {
+      "id": "tollens",
+      "label": "Thuốc thử Tollens",
+      "formula": "\\ce{[Ag(NH3)2]OH}"
+    },
+    {
+      "id": "br2",
+      "label": "Nước bromine",
+      "formula": "\\ce{Br2}"
+    },
+    {
+      "id": "cuoh2",
+      "label": "Copper(II) hydroxide",
+      "formula": "\\ce{Cu(OH)2}"
+    },
+    {
+      "id": "naoh",
+      "label": "Kiềm nóng",
+      "formula": "\\ce{NaOH}"
+    },
+    {
+      "id": "hcl",
+      "label": "Acid loãng",
+      "formula": "\\ce{HCl}"
+    },
+    {
+      "id": "quytim",
+      "label": "Quỳ tím",
+      "formula": "Chỉ thị acid–base"
+    }
+  ],
+  "cases": [
+    {
+      "id": "det-25",
+      "codeName": "Hai ester cùng khối lượng",
+      "name": "Methyl benzoate",
+      "formula": "\\ce{C6H5COOCH3}",
+      "category": "Ester thơm",
+      "irPeaks": [
+        {
+          "wavenumber": 1724,
+          "bond": "C=O của ester liên hợp với vòng benzene",
+          "intensity": "mạnh"
+        },
+        {
+          "wavenumber": 1276,
+          "bond": "C–O của ester thơm",
+          "intensity": "mạnh"
+        },
+        {
+          "wavenumber": 1602,
+          "bond": "C=C của vòng benzene",
+          "intensity": "trung bình"
+        }
+      ],
+      "msData": {
+        "molarMass": 136,
+        "fragments": [
+          {
+            "mz": 105,
+            "intensity": 100,
+            "note": "Ion benzoyl [C₆H₅CO]⁺"
+          },
+          {
+            "mz": 77,
+            "intensity": 72,
+            "note": "Ion phenyl [C₆H₅]⁺"
+          },
+          {
+            "mz": 51,
+            "intensity": 30,
+            "note": "Ion [C₄H₃]⁺"
+          }
+        ]
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Không thấy nước bromine mất màu ngay.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa xanh vẫn còn, không thấy biến đổi rõ.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "naoh": {
+          "phenomenon": "Lớp ester tan dần khi đun nóng. Mỗi mol mẫu tiêu thụ 1 mol $\\ce{NaOH}$.",
+          "visualEffect": "dissolve",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy biến đổi rõ khi thêm $\\ce{HCl}$ loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím không đổi màu.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        }
+      },
+      "extraHint": "Nhóm carbonyl gắn trực tiếp với vòng benzene.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Phenyl acetate",
+          "formula": "\\ce{CH3COOC6H5}"
+        },
+        {
+          "id": "b",
+          "label": "Phenylacetic acid",
+          "formula": "\\ce{C6H5CH2COOH}"
+        },
+        {
+          "id": "c",
+          "label": "Methyl benzoate",
+          "formula": "\\ce{C6H5COOCH3}"
+        },
+        {
+          "id": "d",
+          "label": "Benzyl formate",
+          "formula": "\\ce{HCOOCH2C6H5}"
+        },
+        {
+          "id": "e",
+          "label": "4-Methylbenzoic acid",
+          "formula": "\\ce{p-CH3-C6H4-COOH}"
+        },
+        {
+          "id": "f",
+          "label": "Ethyl benzoate",
+          "formula": "\\ce{C6H5COOC2H5}"
+        }
+      ],
+      "correctChoiceId": "c",
+      "optimalPathNote": "Dải C=O của ester và ion benzoyl ở $m/z=105$ gợi ý một benzoate. Phần bị tách có khối lượng $136-105=31$ u, ứng với nhóm methoxy."
+    },
+    {
+      "id": "det-26",
+      "codeName": "Gương bạc và quỳ đỏ",
+      "name": "Formic acid",
+      "formula": "\\ce{HCOOH}",
+      "category": "Acid carboxylic",
+      "irPeaks": [
+        {
+          "wavenumber": 3100,
+          "bond": "O–H của nhóm carboxyl",
+          "intensity": "rộng"
+        },
+        {
+          "wavenumber": 1720,
+          "bond": "C=O của nhóm carboxyl",
+          "intensity": "mạnh"
+        },
+        {
+          "wavenumber": 1185,
+          "bond": "C–O của nhóm carboxyl",
+          "intensity": "mạnh"
+        }
+      ],
+      "msData": {
+        "molarMass": 46,
+        "fragments": [
+          {
+            "mz": 29,
+            "intensity": 100,
+            "note": "Ion [HCO]⁺"
+          },
+          {
+            "mz": 17,
+            "intensity": 22,
+            "note": "Ion [OH]⁺"
+          }
+        ]
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Xuất hiện lớp bạc sáng trên thành ống nghiệm.",
+          "visualEffect": "mirror",
+          "colorHex": "#E2E8F0"
+        },
+        "br2": {
+          "phenomenon": "Nước bromine nhạt màu, có bọt khí $\\ce{CO2}$ do mẫu bị oxi hóa nhẹ.",
+          "visualEffect": "gas",
+          "colorHex": "#F59E0B"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa tan, tạo dung dịch màu xanh lam.",
+          "visualEffect": "dissolve",
+          "colorHex": "#2563EB"
+        },
+        "naoh": {
+          "phenomenon": "Dung dịch vẫn trong suốt sau khi trung hòa. Mỗi mol mẫu tiêu thụ 1 mol $\\ce{NaOH}$.",
+          "visualEffect": "dissolve",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy biến đổi rõ khi thêm $\\ce{HCl}$ loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím chuyển đỏ.",
+          "visualEffect": "color_change",
+          "colorHex": "#DC2626"
+        }
+      },
+      "extraHint": "Nguyên tử carbon của nhóm carboxyl liên kết trực tiếp với hydrogen.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Ethanol",
+          "formula": "\\ce{CH3CH2OH}"
+        },
+        {
+          "id": "b",
+          "label": "Dimethyl ether",
+          "formula": "\\ce{CH3OCH3}"
+        },
+        {
+          "id": "c",
+          "label": "Acetic acid",
+          "formula": "\\ce{CH3COOH}"
+        },
+        {
+          "id": "d",
+          "label": "Ethanal",
+          "formula": "\\ce{CH3CHO}"
+        },
+        {
+          "id": "e",
+          "label": "Methyl formate",
+          "formula": "\\ce{HCOOCH3}"
+        },
+        {
+          "id": "f",
+          "label": "Formic acid",
+          "formula": "\\ce{HCOOH}"
+        }
+      ],
+      "correctChoiceId": "f",
+      "optimalPathNote": "Quỳ tím hóa đỏ và dải O–H rộng gợi ý acid carboxylic. Trong hai acid đã cho, chỉ $\\ce{HCOOH}$ có phân tử khối 46 và cho phản ứng tráng bạc."
+    },
+    {
+      "id": "det-27",
+      "codeName": "Hai ion cùng một đỉnh",
+      "name": "Propanal",
+      "formula": "\\ce{CH3CH2CHO}",
+      "category": "Aldehyde no",
+      "irPeaks": [
+        {
+          "wavenumber": 2725,
+          "bond": "C–H của nhóm –CHO",
+          "intensity": "trung bình"
+        },
+        {
+          "wavenumber": 1732,
+          "bond": "C=O của aldehyde no",
+          "intensity": "mạnh"
+        },
+        {
+          "wavenumber": 2940,
+          "bond": "C–H no",
+          "intensity": "trung bình"
+        }
+      ],
+      "msData": {
+        "molarMass": 58,
+        "fragments": [
+          {
+            "mz": 29,
+            "intensity": 100,
+            "note": "Ion [HCO]⁺ hoặc [C₂H₅]⁺"
+          },
+          {
+            "mz": 15,
+            "intensity": 20,
+            "note": "Ion [CH₃]⁺"
+          }
+        ]
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Xuất hiện lớp bạc sáng trên thành ống nghiệm.",
+          "visualEffect": "mirror",
+          "colorHex": "#E2E8F0"
+        },
+        "br2": {
+          "phenomenon": "Nước bromine mất màu do aldehyde bị oxi hóa.",
+          "visualEffect": "color_change",
+          "colorHex": "#F8FAFC"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa xanh vẫn còn, không thấy biến đổi rõ.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "naoh": {
+          "phenomenon": "Không thấy biến đổi rõ khi đun nóng với $\\ce{NaOH}$.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy biến đổi rõ khi thêm $\\ce{HCl}$ loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím không đổi màu.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        }
+      },
+      "extraHint": "Một nguyên tử hydrogen gắn trực tiếp với carbon của nhóm carbonyl.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Acetone",
+          "formula": "\\ce{CH3COCH3}"
+        },
+        {
+          "id": "b",
+          "label": "Propanal",
+          "formula": "\\ce{CH3CH2CHO}"
+        },
+        {
+          "id": "c",
+          "label": "Allyl alcohol",
+          "formula": "\\ce{CH2=CH-CH2OH}"
+        },
+        {
+          "id": "d",
+          "label": "Propan-1-ol",
+          "formula": "\\ce{CH3CH2CH2OH}"
+        },
+        {
+          "id": "e",
+          "label": "Ethanal",
+          "formula": "\\ce{CH3CHO}"
+        },
+        {
+          "id": "f",
+          "label": "Ethanol",
+          "formula": "\\ce{CH3CH2OH}"
+        }
+      ],
+      "correctChoiceId": "b",
+      "optimalPathNote": "Với phân tử khối 58, dải C=O loại allyl alcohol. Dải C–H ở $2725\\,\\mathrm{cm}^{-1}$ và phản ứng tráng bạc phân biệt propanal với acetone."
+    },
+    {
+      "id": "det-28",
+      "codeName": "Nước bromine mất màu",
+      "name": "Allyl alcohol",
+      "formula": "\\ce{CH2=CH-CH2OH}",
+      "category": "Alcohol không no",
+      "irPeaks": [
+        {
+          "wavenumber": 3340,
+          "bond": "O–H của alcohol",
+          "intensity": "rộng"
+        },
+        {
+          "wavenumber": 1645,
+          "bond": "C=C ở đầu mạch",
+          "intensity": "trung bình"
+        },
+        {
+          "wavenumber": 1030,
+          "bond": "C–O của alcohol bậc một",
+          "intensity": "mạnh"
+        }
+      ],
+      "msData": {
+        "molarMass": 58,
+        "fragments": [
+          {
+            "mz": 31,
+            "intensity": 76,
+            "note": "Ion [CH₂=OH]⁺"
+          },
+          {
+            "mz": 41,
+            "intensity": 40,
+            "note": "Ion allyl [C₃H₅]⁺"
+          }
+        ]
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Nước bromine mất màu do phản ứng cộng vào liên kết đôi.",
+          "visualEffect": "color_change",
+          "colorHex": "#F8FAFC"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa xanh vẫn còn, không thấy biến đổi rõ.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "naoh": {
+          "phenomenon": "Không thấy biến đổi rõ khi đun nóng với $\\ce{NaOH}$.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy biến đổi rõ khi thêm $\\ce{HCl}$ loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím không đổi màu.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        }
+      },
+      "extraHint": "Nhóm hydroxy gắn với carbon no ngay cạnh liên kết đôi.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Propanal",
+          "formula": "\\ce{CH3CH2CHO}"
+        },
+        {
+          "id": "b",
+          "label": "Acetone",
+          "formula": "\\ce{CH3COCH3}"
+        },
+        {
+          "id": "c",
+          "label": "Propan-1-ol",
+          "formula": "\\ce{CH3CH2CH2OH}"
+        },
+        {
+          "id": "d",
+          "label": "Ethylene glycol",
+          "formula": "\\ce{HOCH2CH2OH}"
+        },
+        {
+          "id": "e",
+          "label": "Allyl alcohol",
+          "formula": "\\ce{CH2=CH-CH2OH}"
+        },
+        {
+          "id": "f",
+          "label": "Acrylic acid",
+          "formula": "\\ce{CH2=CHCOOH}"
+        }
+      ],
+      "correctChoiceId": "e",
+      "optimalPathNote": "Dải O–H rộng và dải C–O cho thấy mẫu là alcohol. Phản ứng cộng bromine và dải C=C ở đầu mạch loại propan-1-ol và ethylene glycol."
+    },
+    {
+      "id": "det-29",
+      "codeName": "Sáu phép thử im lặng",
+      "name": "Benzyl alcohol",
+      "formula": "\\ce{C6H5CH2OH}",
+      "category": "Alcohol thơm",
+      "irPeaks": [
+        {
+          "wavenumber": 3330,
+          "bond": "O–H của alcohol thơm",
+          "intensity": "rộng"
+        },
+        {
+          "wavenumber": 1020,
+          "bond": "C–O của alcohol bậc một",
+          "intensity": "mạnh"
+        },
+        {
+          "wavenumber": 1496,
+          "bond": "C=C của vòng benzene",
+          "intensity": "trung bình"
+        }
+      ],
+      "msData": {
+        "molarMass": 108,
+        "fragments": [
+          {
+            "mz": 79,
+            "intensity": 100,
+            "note": "Ion [C₆H₇]⁺"
+          },
+          {
+            "mz": 91,
+            "intensity": 24,
+            "note": "Ion tropylium [C₇H₇]⁺"
+          },
+          {
+            "mz": 51,
+            "intensity": 28,
+            "note": "Ion [C₄H₃]⁺"
+          }
+        ]
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Không thấy nước bromine mất màu ngay.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa xanh vẫn còn, không thấy biến đổi rõ.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "naoh": {
+          "phenomenon": "Không thấy biến đổi rõ khi đun nóng với $\\ce{NaOH}$.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy biến đổi rõ khi thêm $\\ce{HCl}$ loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím không đổi màu.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        }
+      },
+      "extraHint": "Có một nhóm methylene nằm giữa vòng benzene và nhóm hydroxy.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Benzyl alcohol",
+          "formula": "\\ce{C6H5CH2OH}"
+        },
+        {
+          "id": "b",
+          "label": "o-Cresol",
+          "formula": "\\ce{o-CH3-C6H4-OH}"
+        },
+        {
+          "id": "c",
+          "label": "Anisole",
+          "formula": "\\ce{C6H5OCH3}"
+        },
+        {
+          "id": "d",
+          "label": "p-Cresol",
+          "formula": "\\ce{p-CH3-C6H4-OH}"
+        },
+        {
+          "id": "e",
+          "label": "Phenol",
+          "formula": "\\ce{C6H5OH}"
+        },
+        {
+          "id": "f",
+          "label": "Benzaldehyde",
+          "formula": "\\ce{C6H5CHO}"
+        }
+      ],
+      "correctChoiceId": "a",
+      "optimalPathNote": "Trong các đồng phân $\\ce{C7H8O}$, dải O–H loại anisole. Hai cresol có nhóm –OH phenol nên phản ứng với $\\ce{NaOH}$. Dải C–O của alcohol bậc một xác nhận benzyl alcohol."
+    },
+    {
+      "id": "det-30",
+      "codeName": "Tinh thể ít tan",
+      "name": "Benzoic acid",
+      "formula": "\\ce{C6H5COOH}",
+      "category": "Acid carboxylic thơm",
+      "irPeaks": [
+        {
+          "wavenumber": 2980,
+          "bond": "O–H của nhóm carboxyl",
+          "intensity": "rộng"
+        },
+        {
+          "wavenumber": 1688,
+          "bond": "C=O của acid thơm liên hợp với vòng benzene",
+          "intensity": "mạnh"
+        },
+        {
+          "wavenumber": 1292,
+          "bond": "C–O của nhóm carboxyl",
+          "intensity": "mạnh"
+        }
+      ],
+      "msData": {
+        "molarMass": 122,
+        "fragments": [
+          {
+            "mz": 105,
+            "intensity": 100,
+            "note": "Ion benzoyl [C₆H₅CO]⁺"
+          },
+          {
+            "mz": 77,
+            "intensity": 78,
+            "note": "Ion phenyl [C₆H₅]⁺"
+          },
+          {
+            "mz": 51,
+            "intensity": 36,
+            "note": "Ion [C₄H₃]⁺"
+          }
+        ]
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Không thấy nước bromine mất màu ngay.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "cuoh2": {
+          "phenomenon": "Mẫu ít tan trong nước lạnh nên chưa thấy kết tủa xanh tan rõ khi quan sát ngay.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "naoh": {
+          "phenomenon": "Tinh thể tan hết khi tạo muối. Mỗi mol mẫu tiêu thụ 1 mol $\\ce{NaOH}$.",
+          "visualEffect": "dissolve",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy biến đổi rõ khi thêm $\\ce{HCl}$ loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím chuyển đỏ.",
+          "visualEffect": "color_change",
+          "colorHex": "#DC2626"
+        }
+      },
+      "extraHint": "Phân tử chỉ có một nhóm thế trên vòng benzene.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Salicylic acid",
+          "formula": "\\ce{o-HO-C6H4-COOH}"
+        },
+        {
+          "id": "b",
+          "label": "Methyl benzoate",
+          "formula": "\\ce{C6H5COOCH3}"
+        },
+        {
+          "id": "c",
+          "label": "Phenylacetic acid",
+          "formula": "\\ce{C6H5CH2COOH}"
+        },
+        {
+          "id": "d",
+          "label": "Benzoic acid",
+          "formula": "\\ce{C6H5COOH}"
+        },
+        {
+          "id": "e",
+          "label": "Benzyl alcohol",
+          "formula": "\\ce{C6H5CH2OH}"
+        },
+        {
+          "id": "f",
+          "label": "Benzaldehyde",
+          "formula": "\\ce{C6H5CHO}"
+        }
+      ],
+      "correctChoiceId": "d",
+      "optimalPathNote": "Quỳ tím hóa đỏ và dải O–H rộng gợi ý nhóm carboxyl. Ion benzoyl ở $m/z=105$ nhẹ hơn phân tử 17 u, phù hợp với sự tách nhóm –OH khỏi $\\ce{C6H5COOH}$."
+    }
+  ]
+}

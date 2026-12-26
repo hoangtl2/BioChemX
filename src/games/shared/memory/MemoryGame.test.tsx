@@ -3,6 +3,8 @@ import { afterEach, expect, it, vi } from 'vitest'
 import manifest from '../../../../public/data/chem/manifest.json'
 import pack from '../../../../public/data/chem/memory/chem12-cards.json'
 import organicPack from '../../../../public/data/chem/memory/chem12-organic-cards.json'
+import olympiadPack from '../../../../public/data/chem/memory/chem12-olympiad-cards.json'
+import appliedPack from '../../../../public/data/chem/memory/chem12-applied-cards.json'
 import type { MemoryPack, SubjectManifest } from '../../../domain/schemas'
 import { contentRepository, progressStore } from '../../../services'
 import { chem } from '../../../subjects/chem'
@@ -17,7 +19,7 @@ afterEach(() => {
 async function start(large = false) {
   vi.spyOn(contentRepository, 'getManifest').mockResolvedValue(manifest as SubjectManifest)
   vi.spyOn(contentRepository, 'getMemoryPack').mockImplementation(async (_sub, id) =>
-    (id === organicPack.id ? organicPack : pack) as MemoryPack)
+    [pack, organicPack, olympiadPack, appliedPack].find(candidate => candidate.id === id) as MemoryPack)
   render(<MemoryGame subject={chem}/>)
   const deck = await screen.findByText(pack.decks[0].title)
   if (large) fireEvent.click(screen.getByText(/4 × 4/))
@@ -27,10 +29,12 @@ async function start(large = false) {
   return screen.getAllByRole('button', { name: /^Thẻ / })
 }
 
-it('ships five complete decks across both packs with distinct answers', () => {
+it('ships eleven complete decks across four packs with distinct answers', () => {
   expect(pack.decks).toHaveLength(3)
   expect(organicPack.decks).toHaveLength(2)
-  for (const deck of [...pack.decks, ...organicPack.decks]) {
+  expect(olympiadPack.decks).toHaveLength(3)
+  expect(appliedPack.decks).toHaveLength(3)
+  for (const deck of [...pack.decks, ...organicPack.decks, ...olympiadPack.decks, ...appliedPack.decks]) {
     expect(deck.pairs).toHaveLength(8)
     for (const side of ['left', 'right'] as const)
       expect(new Set(deck.pairs.map(pair => pair[side].text)).size).toBe(8)

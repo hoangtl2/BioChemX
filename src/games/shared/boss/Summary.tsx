@@ -1,3 +1,4 @@
+import { CelebrationBurst } from '../../../components/CelebrationBurst'
 import { useState, useRef, useEffect } from 'react'
 import { ChemText } from '../../../components/ChemText'
 import type { BossExam, BossQuestion } from '../../../domain/schemas'
@@ -33,7 +34,8 @@ export function Summary({
   )
   return (
     <>
-      <section className="panel stack">
+      <section className="panel stack boss-summary">
+        {cleared === run.queues.length && (score.rank === 'S' || score.rank === 'A') && <CelebrationBurst />}
         <h1 tabIndex={-1} ref={heading}>
           {run.seconds ? 'Tổng kết' : 'Hết giờ'} · Hạng {score.rank}
         </h1>

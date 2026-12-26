@@ -1,8 +1,9 @@
+import { CelebrationBurst } from '../../../components/CelebrationBurst'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Check, Timer, Trophy, Zap } from 'lucide-react'
 import { ChemText } from '../../../components/ChemText'
 import type { MemoryDeck, MemoryPack, MemoryPair } from '../../../domain/schemas'
-import { contentRepository, progressStore } from '../../../services'
+import { contentRepository, playSound, progressStore } from '../../../services'
 import type { SubjectConfig } from '../../../subjects/types'
 import './memory.css'
 
@@ -33,6 +34,7 @@ export default function MemoryGame({ subject }: { subject: SubjectConfig }) {
   const [attempt, retry] = useState(0)
   const [best, setBest] = useState<Record<string, number>>({})
   const [count, setCount] = useState<6 | 8>(6)
+  const [filterId, setFilterId] = useState<string>()
   const [selection, select] = useState<Selection>()
   useEffect(() => {
     setFailed(false)
@@ -49,6 +51,11 @@ export default function MemoryGame({ subject }: { subject: SubjectConfig }) {
     return () => { active = false }
   }, [subject.id, selection])
 
+  const allDecks = packs?.flatMap(pack => pack.decks.map(deck => ({
+    pack, deck, key: JSON.stringify([pack.id, deck.id]),
+  }))) ?? []
+  const done = allDecks.filter(({ key }) => best[key] != null).length
+  const visibleDecks = filterId ? allDecks.filter(({ pack }) => pack.id === filterId) : allDecks
   return <section className="memory">
     <h1>Phản Xạ Chớp Nhoáng</h1>
     {selection ? <Round {...selection} count={count} back={() => select(undefined)}/> :
@@ -62,16 +69,25 @@ export default function MemoryGame({ subject }: { subject: SubjectConfig }) {
             4 × {n / 2} · {n === 6 ? 60 : 90} giây
           </button>)}
         </div>
+        <div className="memory-pack-row">
+          {packs.length > 1 && <div className="memory-filters" role="group" aria-label="Lọc theo gói thẻ">
+            <button type="button" aria-pressed={!filterId} onClick={() => setFilterId(undefined)}>Tất cả</button>
+            {packs.map(pack => <button type="button" key={pack.id} aria-pressed={filterId === pack.id}
+              onClick={() => setFilterId(pack.id)}>{pack.title}</button>)}
+          </div>}
+          <span className="inline-block w-fit max-w-full rounded-full border border-(--border-strong) bg-(--soft) px-3 py-1 text-sm font-semibold text-(--text-primary)">
+            Đã hoàn thành <span className="font-lab-mono">{done}/{allDecks.length}</span> bộ
+          </span>
+        </div>
         <div className="memory-decks">
-          {packs.map(pack => pack.decks.map(deck => {
-            const key = JSON.stringify([pack.id, deck.id])
-            return <button key={key} disabled={deck.pairs.length < count} onClick={() => select({ pack, deck })}>
+          {visibleDecks.map(({ pack, deck, key }) =>
+            <button key={key} disabled={deck.pairs.length < count} onClick={() => select({ pack, deck })}>
               <small>{deck.topic}</small>
               <strong>{deck.title}</strong>
               <span><Trophy size={18}/> Kỷ lục {best[key] === undefined ? '—' : best[key] + '/100'}</span>
               {deck.pairs.length < count && <small>Chỉ chơi được 4 × 3</small>}
             </button>
-          }))}
+          )}
         </div>
       </>}
   </section>
@@ -133,15 +149,18 @@ function Round({ pack, deck, count, back }: Selection & { count: number; back: (
     const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000))
     setSeconds(remaining)
     if (!remaining) return
+    playSound('flip')
     if (!open.length) return setOpen([index])
     setMoves(m => m + 1)
     const { pair } = cards[index]
     if (pair === cards[open[0]].pair) {
+      playSound(matched.length + 1 === count ? 'victory' : combo ? 'combo' : 'correct')
       setMatched([...matched, pair])
       setCombo(c => c + 1)
       setToast(pair)
       setOpen([])
     } else {
+      playSound('wrong')
       setCombo(0)
       setOpen([...open, index])
     }
@@ -153,10 +172,16 @@ function Round({ pack, deck, count, back }: Selection & { count: number; back: (
       <strong>{deck.title}</strong>
     </div>
     <div className="memory-stats">
-      <span><Timer size={18}/>{seconds} giây</span>
-      <span>{moves} lượt</span><span>Chuỗi {combo}</span><span>{matched.length}/{count} cặp</span>
+      <span className={seconds <= 15 ? 'memory-warning' : undefined}><Timer size={18}/>{seconds} giây</span>
+      <span>{moves} lượt</span>
+      {combo >= 2 ? <span key={combo} className="memory-combo">Combo ×{combo}</span> : <span>Chuỗi {combo}</span>}
+      <span>{matched.length}/{count} cặp</span>
     </div>
-    {done ? <div className="memory-result" role="status">
+    {!done && <div aria-hidden="true" className={seconds <= 15 ? 'memory-clock memory-warning' : 'memory-clock'}>
+      <div style={{ transform: `scaleX(${seconds / limit})` }}/>
+    </div>}
+    {done ? <div className="memory-result burst-host" role="status">
+      {won && score === 100 && <CelebrationBurst/>}
       <Trophy/><h2>{won ? 'Đã ghép đủ cặp!' : 'Hết giờ!'}</h2>
       <strong>{score}/100 điểm</strong>
       {saveFailed && <p>Không thể lưu đầy đủ tiến độ.</p>}
