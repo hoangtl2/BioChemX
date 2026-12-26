@@ -111,17 +111,31 @@ git switch main && git merge --ff-only overnight/2026-12-26 && git push origin m
 
 # BioChemX Pack Expansion Run (`overnight/2026-12-26-pack-expansion`)
 
-- **Started:** 2026-12-26 07:00 (+07) from `origin/main` (`9cdfac2`, post PR #3)
-- **Coordinator:** Antigravity (Gemini) | **Worker:** Codex CLI (`gpt-6.3-astra`, `model_reasoning_effort="low"`)
+- **Started:** 2026-12-26 07:00 (+07) | **Completed:** 2026-12-26 07:42 (+07)
+- **Branch:** `overnight/2026-12-26-pack-expansion` (branched cleanly from `origin/main` at `9cdfac2`, post PR #3)
+- **Coordinator:** Antigravity (Gemini) | **Worker:** Codex CLI (`gpt-6.3-astra`, `model_reasoning_effort="low"`) — **0 quota errors throughout the entire run**
 
 ## Expansion Status
-- [x] M1: Real item counts on `HomeHub` + multi-pack pill selectors in `ElectrochemGame` & `EquilibriumGame` — **COMPLETE** (`59/59` tests)
-- [x] M2: HSG 12 provincial research + 6 new Olympiad/creative packs (`detective`, `impostor`, `domino`, `memory`, `electrochem`, `equilibrium`) — **COMPLETE** (`61/61` tests, 100% dual-ai + Python + KaTeX audited)
-- [x] M3: Expanded unit tests & Chromium QA (`/tmp/biochemx-qa`) — **COMPLETE** (`0` JS/404/overflow issues; visual eye-check fixed long Cobalt complex formula clipping via 2-col Equilibrium cards & `nowrap` exam count)
-- [ ] M4: Bounded 3-round enhancement loop (Round 2/3 complete — pack progress pills & Memory filter verified in Chromium)
+- [x] M1: Real item counts on `HomeHub` + multi-pack pill selectors in `ElectrochemGame` & `EquilibriumGame` — **COMPLETE** (`43bce20`, `59/59` tests)
+- [x] M2: HSG 12 provincial research + 6 new Olympiad/creative packs (`detective`, `impostor`, `domino`, `memory`, `electrochem`, `equilibrium`) — **COMPLETE** (`ca8f11a`, `e6a8cc1`, `37eee2f`, `61/61` tests, 100% `dual-ai` + Python + KaTeX audited)
+- [x] M3: Expanded unit tests & Chromium QA (`/tmp/biochemx-qa`) — **COMPLETE** (`6b4e119`, `0` JS/404/overflow issues; visual eye-check fixed long Cobalt complex formula clipping via 2-col Equilibrium cards & `nowrap` exam count)
+- [x] M4: Bounded 3-round enhancement loop (3/3 rounds: applied pharma/traps packs + pack completion badges & Memory filter + final comprehensive audit & cleanup) — **COMPLETE**
+
+## Final Verified Expansion Inventory (100% `dual-ai` + Python + KaTeX Audited)
+| Trò chơi / Hạng mục | Trước mở rộng (`main`) | Sau mở rộng (`pack-expansion`) | Nguồn & Kiểm toán |
+|---|---:|---:|---|
+| Đánh Boss Theo Phase (`#/chem/boss`) | 3 đề / 108 câu | **3 đề / 108 câu** (1 đề trích 0304 + 2 đề thử đủ **44 câu / 20đ**) | `real-exam-ref` + `original-bn-style` · `dual-ai` |
+| Thám Tử Phòng Lab (`#/chem/detective`) | 2 gói / 12 mẫu | **4 gói / 24 mẫu chất hữu cơ** | `original-bn-style` + `original-hsg-creative` · `dual-ai` |
+| Tìm Kẻ Mạo Danh (`#/chem/impostor`) | 2 gói / 12 hồ sơ | **4 gói / 24 hồ sơ bẫy HSG** | `original-bn-style` + `original-hsg-creative` · `dual-ai` |
+| Domino Chuỗi Phản Ứng (`#/chem/domino`) | 2 gói / 10 chuỗi | **3 gói / 15 chuỗi chuyển hóa** | `original-bn-style` + `original-hsg-creative` · `dual-ai` |
+| Phản Xạ Chớp Nhoáng (`#/chem/memory`) | 2 gói / 5 bộ (40 cặp) | **3 gói / 8 bộ thẻ (64 cặp)** + bộ lọc gói | `original-bn-style` + `original-hsg-creative` · `dual-ai` |
+| Kỹ Sư Pin Điện & Điện Phân (`#/chem/electrochem`) | 1 gói / 12 bài | **2 gói / 18 bài tập** (9 Pin + 9 Điện phân) + bộ chọn gói | `original-bn-style` + `original-hsg-creative` · `dual-ai` |
+| Cần Gạt Cân Bằng (`#/chem/equilibrium`) | 1 gói / 5 hệ (60 lượt) | **2 gói / 8 hệ cân bằng (96 lượt)** + bộ chọn gói | `original-bn-style` + `original-hsg-creative` · `dual-ai` |
+| Sơ đồ SVG vector (`public/data/chem/images/`) | 15 SVG | **15 SVG hợp lệ** (tất cả `< 15 KB`, 0 màu tím) | XML valid + visual verified |
+| Kiểm thử & Biểu thức | 56 tests · 686 exprs | **61/61 tests** (11 files) · **913 biểu thức KaTeX/mhchem (0 lỗi)** | `validate:data`, `typecheck`, `test`, `build`, `dist/CNAME` xanh 100% |
 
 ## Expansion Commit Log
-- **M1 (Real Counts & Multi-Pack Selectors):** Added validated optional `itemCount` to `PackEntry` / `manifest.json` / `scripts/validate-data.mjs`, updated `HomeHub.tsx` to display real counts (`12 mẫu chất`, `12 hồ sơ`, `10 chuỗi`, `5 bộ thẻ`, `12 bài tập`, `5 hệ cân bằng`, `· 44 câu`) without extra JSON fetches, added accessible pill-bar multi-pack selectors in `ElectrochemGame` & `EquilibriumGame`, and added 3 unit tests (`59/59` passing).
+- `43bce20` **M1 (Real Counts & Multi-Pack Selectors):** Added validated optional `itemCount` to `PackEntry` / `manifest.json` / `scripts/validate-data.mjs`, updated `HomeHub.tsx` to display real counts without extra JSON fetches, added accessible pill-bar multi-pack selectors in `ElectrochemGame` & `EquilibriumGame`, and added 3 unit tests (`59/59` passing).
 - `ca8f11a` **M2.1 Olympiad Detective & Impostor Packs (`original-hsg-creative` | `dual-ai`):**
   - `detective/chem12-olympiad.json` (+6 cases `det-13`..`det-18`: Salicylic acid, Methyl methacrylate, Glutamic acid, Lysine, Acetophenone, Phenyl acetate -> **18 total samples**).
   - `impostor/chem12-olympiad-traps.json` (+6 trap cases `imp-13`..`imp-18`: Aspirin 1:3 NaOH, propane-1,2-diol vs 1,3-diol, CuSO₄+NaCl electrolysis timing, inert Ar constant P vs V, AcOH titration indicator pH 8.7, Cr & Fe³⁺ electron configs -> **18 total traps**).
@@ -138,12 +152,27 @@ git switch main && git merge --ff-only overnight/2026-12-26 && git push origin m
 - `803b899` **M4 Round 1 — Applied Pharma & Industrial Creative Packs (`original-hsg-creative` | `dual-ai`):**
   - `detective/chem12-applied-pharma.json` (+6 samples `det-19`..`det-24`: Aspirin, Methyl salicylate, Acrylic acid, Vinyl acetate, Diethylamine, Lactic acid -> **24 total Detective samples**).
   - `impostor/chem12-applied-traps.json` (+6 real-world HSG mechanism/math traps `imp-19`..`imp-24`: Iodoform ethanol/acetone, Vinyl acetate hydrolysis to ethanal, 4 `C₄H₈O₂` ester isomers, Hess's law `−891 kJ`, `CuSO₄·5H₂O` crystallization `62.5 g`, Alkaline `H₂–O₂` fuel cell -> **24 total Impostor traps**).
-- *(this commit)* **M4 Round 2 — Per-Pack Progress Pills & Memory Pack Filter + Chromium QA:**
+- `16acf57` **M4 Round 2 — Per-Pack Progress Pills & Memory Pack Filter + Chromium QA:**
   - Added compact `tabular-nums` completion badges (`Đã giải X/6 mẫu`, `Đã xử lí X/6 hồ sơ`, `Đã vượt X/5 chuỗi`, `Đã hoàn thành X/8 bộ`, `Đã hoàn thành X/12 bài`, `Đã vượt X/5 hệ`) across all 6 quick games + item counts inside `<select>` options.
   - Added accessible pack filter pills (`Tất cả` + per-pack filters) to `MemoryGame.tsx` for its 8 decks.
   - Verified live in Playwright Chromium at `1440px` & `390px` (`0` JS errors, `0` 404s, `0px` horizontal overflow, filter pills verified live). Cleaned `/tmp/biochemx-qa`.
+- *(this commit)* **M4 Round 3 — Final Comprehensive Audit, `/tmp` Cleanup & PR Readiness:**
+  - Re-ran full Python + XML + KaTeX/mhchem audit across 100% of `public/data/chem/`: all pack counts/IDs/manifest totals verified, **15 standalone SVGs** valid (`< 15 KB`, 0 violet), **913 KaTeX/mhchem expressions** with **0 errors**.
+  - Verified `npm run validate:data`, `npm run typecheck`, **61/61 Vitest tests (11 files)**, and production `npm run build` (`dist/CNAME` = `biochemx.me`) all 100% green.
+  - Cleaned all `/tmp` QA & Codex temporary files.
 
 ### Expansion `human-review-flags`
 1. **`det-13` (Salicylic acid + `Br₂` water):** Decolorizes bromine water and forms white precipitate (bromination / decarboxylative 2,4,6-tribromophenol under excess bromine water).
-2. **`memory/chem12-olympiad-cards.json` `fe-aqua-iii`:** Clarifies pure `[Fe(H₂O)₆]³⁺` is pale violet while typical yellow-brown aqueous Fe(III) color comes from partial hydrolysis.
-3. **`equilibrium/chem12-olympiad-lechatelier.json` `cobalt-complex` (`ethanol` turn):** Explicitly states constant initial ion activities so decreasing water activity shifts cleanly toward blue `[CoCl₄]²⁻`.
+2. **`det-19` (Aspirin + `FeCl₃`):** Pure aspirin gives no immediate purple-violet color with cold `FeCl₃` because the phenolic `-OH` is acetylated; purple-violet only appears after hydrolysis to salicylic acid.
+3. **`memory/chem12-olympiad-cards.json` `fe-aqua-iii`:** Clarifies pure `[Fe(H₂O)₆]³⁺` is pale violet while typical yellow-brown aqueous Fe(III) color comes from partial hydrolysis.
+4. **`equilibrium/chem12-olympiad-lechatelier.json` `cobalt-complex` (`ethanol` turn):** Explicitly states constant initial ion activities so decreasing water activity shifts cleanly toward blue `[CoCl₄]²⁻`.
+5. **`impostor/chem12-applied-traps.json` `imp-23` (`CuSO₄·5H₂O` crystallization):** Uses `75,5 g CuSO₄` + `200 g H₂O` cooled to `S = 20 g / 100 g H₂O` (`75,5 − 0,64x = 0,20(200 − 0,36x)` → exact `x = 62,5 g`, leaving `35,5 g CuSO₄ / 177,5 g H₂O = 0,20`). Confirm rounding/atomic mass conventions (`Cu = 64`).
+
+## How to Merge `overnight/2026-12-26-pack-expansion` to `main`
+- **Qua GitHub PR (khuyên dùng):** Mở `https://github.com/hoangtl2/BioChemX/pull/new/overnight/2026-12-26-pack-expansion` → tạo Pull Request vào `main` → bấm **Merge pull request**. GitHub Actions sẽ tự động build và cập nhật lên `https://biochemx.me` trong ~1 phút.
+- **Hoặc qua dòng lệnh:**
+```bash
+cd /home/hoangtl2/.gemini/antigravity/scratch/biochemx
+git switch main && git pull origin main
+git merge --ff-only overnight/2026-12-26-pack-expansion && git push origin main
+```
