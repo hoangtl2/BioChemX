@@ -245,3 +245,16 @@ git merge --ff-only overnight/2026-12-26-pack-expansion && git push origin main
   - Added regression test in `src/games/chem/equilibrium/EquilibriumGame.test.tsx` auditing all 36 shifts of `chem12-applied-lechatelier.json`, verifying smart `pH / Nồng độ` gauge label and `data-tint="dichromate"` chamber glow -> **67/67 tests passing across 11 files**.
   - Re-ran full 100% Python + XML + KaTeX/mhchem audit (`0` errors, `18` valid SVGs `< 15 KB`, `validate:data`, `typecheck`, `test`, `build` green), cleaned `/tmp`.
   - **Cycle 3 Totals:** Boss **4 exams / 152q** · Detective **4 packs / 24** · Impostor **4 packs / 24** · Domino **4 packs / 20** · Memory **4 packs / 11 decks (88 pairs)** · Electrochem **3 packs / 24** · Equilibrium **3 packs / 11 systems (132 turns)** · **18 SVGs**.
+- **Cycle 4 · Round 1 — Full 44-Question Provincial Mock Exam 04 + 3 Python-Computed SVGs (`original-hsg-creative` | `dual-ai`):**
+  - Created 3 mathematically computed, Chromium eye-inspected scientific SVGs (`< 15 KB`, `#FFFFFF` canvas, 0 violet, 0 label overlap):
+    - `public/data/chem/images/acetophenone-ir-ms.svg` (`13.8 KB`, IR 4000→500 cm⁻¹ with no O–H + conjugated `1685 cm⁻¹` C=O + EI-MS `M⁺=120`, base `m/z=105`, `m/z=77`).
+    - `public/data/chem/images/maxwell-boltzmann-catalyst.svg` (`9.4 KB`, normalized 3D Maxwell–Boltzmann kinetic energy curves at `300 K` & `400 K` with `Ea` catalyst vs uncatalyzed shaded tails).
+    - `public/data/chem/images/na2co3-hcl-titration-curve.svg` (`6.2 KB`, exact charge-balance 2-step titration of `25,0 mL` `0,10 M` `Na₂CO₃` with `0,10 M` `HCl`: EP1 `25 mL, pH≈8,34` in Phenolphthalein & EP2 `50 mL, pH≈3,91` in Methyl orange).
+  - Created `public/data/chem/boss-exams/bac-ninh-2026-mock-04.json` (**44 questions / 20.0 pts**, 4 Bosses × 11q: Arrhenius catalyst ratio, diprotic carbonate titration, Nernst & Ag concentration cell, sacrificial Zn, Solvay kiln CO₂, iodine value, `¹³C`-labeled acetophenone MS, glycine buffer titration, pentapeptide sequencing, Buna-N, PET recycling) — **100% independently solved & Python-audited (44/44 Qs, 32/32 T/F)**.
+  - Total Boss bank: **5 exams / 196 verified questions** (1 official 20q sample + **4 full 44q / 20.0pt exams**); total SVGs: **21**.
+  - Updated `src/domain/scoring/__tests__/examAudit.test.ts` to audit all 4 full 20-point mock exams end-to-end (`67/67` tests green).
+  - **`human-review-flags` (Mock 04):**
+    1. `p1-q2` (`maxwell-boltzmann-catalyst.svg`): uses `ΔEa = 4000 J/mol` read directly from the diagram (`14 − 10 kJ/mol`) to compute the Arrhenius speedup ratio `exp(4000/8.314 × (1/300 − 1/400)) ≈ 1,49`.
+    2. `p1-q9` & `p1-q10` (Nernst & concentration cell): Olympiad-grade electrochemistry using explicit `29,6 mV` / `59,2 mV` per decade formulas given in the prompt so students don't need to memorize constants.
+    3. `p2-q6` (`¹³C`-labeled acetophenone MS): high-differentiation isotopic fragmentation check (`C₆H₅⁺ = 77` unchanged; `C₆H₅¹³CO⁺ = 106`, `CH₃¹³CO⁺ = 44`).
+    4. `p3-q2` (copper electrorefining Ag anode mud): `100/21 = 4,7619%` rounded to `4,76%` (`numericTolerance: 0`).

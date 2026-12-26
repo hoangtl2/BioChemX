@@ -1,0 +1,1005 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "bac-ninh-2026-mock-04",
+  "title": "Đề thi thử HSG Hóa học 12 liên tỉnh 2026 — Đề số 4",
+  "topicTags": [
+    "Nhiệt hóa học",
+    "Động học và chuẩn độ",
+    "Cân bằng hóa học",
+    "Điện hóa",
+    "Phức chất",
+    "Hóa học hữu cơ",
+    "Peptide",
+    "Polymer"
+  ],
+  "updatedAt": "2026-12-26",
+  "subtitle": "Cấu trúc chuẩn 44 câu thang 20 điểm • Thời gian 90 phút",
+  "durationMinutes": 90,
+  "examMeta": {
+    "referenceTitle": "Nguyên tử khối và quy ước của đề thi thử liên tỉnh",
+    "atomicMasses": "H = 1; C = 12; N = 14; O = 16; Na = 23; Mg = 24; Al = 27; S = 32; Cl = 35,5; K = 39; Ca = 40; Fe = 56; Cu = 64; Zn = 65; Ag = 108; Ba = 137; I = 127; Cr = 52; Co = 59; Br = 80",
+    "notes": [
+      "s: rắn; l: lỏng; g: khí; aq: dung dịch nước.",
+      "Kết quả các phép tính trung gian không được làm tròn.",
+      "Thí sinh không được sử dụng bảng tuần hoàn các nguyên tố hóa học."
+    ]
+  },
+  "scoring": {
+    "part1": 0.3,
+    "part2": 1,
+    "part2Curve": [
+      0.1,
+      0.25,
+      0.5,
+      1
+    ],
+    "part3": 0.5
+  },
+  "bosses": [
+    {
+      "id": "boss-1",
+      "name": "I. Năng lượng và cân bằng",
+      "theme": "energy",
+      "subtitle": "Phân bố động năng, chuẩn độ hai nấc và cân bằng khí",
+      "questionIds": [
+        "p1-q1",
+        "p1-q2",
+        "p1-q3",
+        "p1-q4",
+        "p1-q5",
+        "p1-q6",
+        "p1-q7",
+        "p1-q8",
+        "p2-q1",
+        "p2-q2",
+        "p3-q1"
+      ]
+    },
+    {
+      "id": "boss-2",
+      "name": "II. Điện hóa và phức chất",
+      "theme": "electrochem",
+      "subtitle": "Thế điện cực, bảo vệ kim loại và xử lí nước",
+      "questionIds": [
+        "p1-q9",
+        "p1-q10",
+        "p1-q11",
+        "p1-q12",
+        "p1-q13",
+        "p1-q14",
+        "p1-q15",
+        "p1-q16",
+        "p2-q3",
+        "p2-q4",
+        "p3-q2"
+      ]
+    },
+    {
+      "id": "boss-3",
+      "name": "III. Ester, lipid và carbohydrate",
+      "theme": "organic",
+      "subtitle": "Chỉ số iodine, đường khử và phổ của ketone thơm",
+      "questionIds": [
+        "p1-q17",
+        "p1-q18",
+        "p1-q19",
+        "p1-q20",
+        "p1-q21",
+        "p1-q22",
+        "p1-q23",
+        "p2-q5",
+        "p2-q6",
+        "p3-q3",
+        "p3-q4"
+      ]
+    },
+    {
+      "id": "boss-4",
+      "name": "IV. Hợp chất chứa nitrogen và polymer",
+      "theme": "polymer",
+      "subtitle": "Điện di, giải trình tự peptide và tái chế polymer",
+      "questionIds": [
+        "p1-q24",
+        "p1-q25",
+        "p1-q26",
+        "p1-q27",
+        "p1-q28",
+        "p1-q29",
+        "p1-q30",
+        "p2-q7",
+        "p2-q8",
+        "p3-q5",
+        "p3-q6"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "p1-q1",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 1",
+      "type": "mcq",
+      "prompt": "Với $v=k[A]^m[B]^n$, khi tăng gấp đôi cả hai nồng độ, tốc độ đầu tăng 8 lần. Khi tăng [A] lên 3 lần và giảm [B] còn một nửa, tốc độ đầu bằng 4,5 lần ban đầu. Pha loãng đồng đều đến thể tích gấp 5 lần ban đầu ở cùng nhiệt độ làm tốc độ trên một đơn vị thể tích giảm bao nhiêu lần?",
+      "trapHint": "Tốc độ theo thể tích khác số mol chuyển hóa mỗi giây.",
+      "firstStepHint": "Viết hệ số tăng theo tổng hai số mũ.",
+      "explanation": "Từ $2^{m+n}=8$ suy ra m + n = 3. Điều kiện thứ hai phù hợp với m = 2, n = 1 vì 9/2 = 4,5. Mỗi nồng độ còn 1/5 nên tốc độ còn 1/125.",
+      "options": [
+        "15",
+        "25",
+        "125",
+        "625"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "p1-q2",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 2",
+      "type": "mcq",
+      "prompt": "Dùng hai ngưỡng trên hình và mô hình Arrhenius với cùng hệ số tiền hàm mũ. Tỉ số giữa hệ số tăng tốc do xúc tác ở 300 K và hệ số tương ứng ở 400 K gần giá trị nào nhất? Cho R = 8,314 J mol⁻¹ K⁻¹.",
+      "images": [
+        "images/maxwell-boltzmann-catalyst.svg"
+      ],
+      "trapHint": "Đổi chênh lệch năng lượng sang J/mol.",
+      "firstStepHint": "Lấy logarithm tự nhiên của tỉ số hai hằng số tốc độ ở cùng nhiệt độ.",
+      "explanation": "Chênh lệch là (14 − 10) × 1000 = 4000 J/mol. Hệ số tăng là $e^{4000/(RT)}$. Tỉ số cần tìm bằng $e^{4000(1/300-1/400)/8{,}314}$ ≈ 1,49.",
+      "options": [
+        "1,49",
+        "0,67",
+        "3,33",
+        "4,97"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "p1-q3",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 3",
+      "type": "mcq",
+      "prompt": "Chuẩn độ 25,0 mL Na₂CO₃ 0,10 M bằng HCl 0,10 M như hình, giữ toàn bộ CO₂ trong dung dịch. Với pKₐ₁ = 6,35 và pKₐ₂ = 10,33, tại thể tích nào pH xấp xỉ 6,35? Bỏ qua ảnh hưởng của hoạt độ.",
+      "images": [
+        "images/na2co3-hcl-titration-curve.svg"
+      ],
+      "trapHint": "Nấc phân li thứ nhất của acid ứng với đoạn sau điểm tương đương thứ nhất.",
+      "firstStepHint": "Tìm thời điểm một nửa lượng hydrogencarbonate vừa tạo bị proton hóa.",
+      "explanation": "Sau 25,0 mL có 2,50 mmol HCO₃⁻ theo tỉ lượng. Cần thêm 1,25 mmol HCl để hai dạng HCO₃⁻ và CO₂ hòa tan kể cả H₂CO₃ có lượng bằng nhau. Khi đó pH ≈ pKₐ₁ và V = 25 + 1,25/0,10 = 37,50 mL.",
+      "options": [
+        "12,50 mL",
+        "25,00 mL",
+        "31,25 mL",
+        "37,50 mL"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "p1-q4",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 4",
+      "type": "mcq",
+      "prompt": "Một phần Na₂CO₃ trong mẫu đã hấp thụ CO₂ và nước thành NaHCO₃. Chuẩn độ toàn bộ bằng HCl 0,100 M hết 16,0 mL đến điểm tương đương thứ nhất và tổng cộng 48,0 mL đến điểm thứ hai. Bao nhiêu phần trăm lượng Na₂CO₃ ban đầu đã chuyển hóa?",
+      "trapHint": "Mỗi mol Na₂CO₃ chuyển hóa sinh hai mol NaHCO₃.",
+      "firstStepHint": "Bảo toàn sodium đến điểm tương đương cuối.",
+      "explanation": "Ban đầu có 4,80/2 = 2,40 mmol Na₂CO₃. Còn 1,60 mmol theo nấc đầu. Phần chuyển hóa là (2,40 − 1,60)/2,40 = 1/3 ≈ 33,3%.",
+      "options": [
+        "25,0%",
+        "33,3%",
+        "50,0%",
+        "66,7%"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "p1-q5",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 5",
+      "type": "mcq",
+      "prompt": "Đốt cháy hoàn toàn 1 mol ethanol lỏng thu CO₂ khí và nước lỏng có ΔH = −1367 kJ. Nếu 40% lượng nước tạo ra ở thể hơi, phần còn lại ở thể lỏng tại cùng nhiệt độ, nhiệt tỏa ra khi đốt 9,2 g ethanol ở áp suất không đổi là bao nhiêu? Cho nhiệt hóa hơi của nước là 44 kJ/mol.",
+      "trapHint": "Nước ở thể hơi giữ lại một phần năng lượng.",
+      "firstStepHint": "Cân bằng hydrogen để tìm số mol nước.",
+      "explanation": "Có 9,2/46 = 0,2 mol ethanol sinh 0,6 mol nước. Hóa hơi 0,6 × 0,4 = 0,24 mol cần 10,56 kJ. Nhiệt tỏa ra là 273,4 − 10,56 = 262,84 kJ.",
+      "options": [
+        "262,84 kJ",
+        "273,40 kJ",
+        "247,00 kJ",
+        "283,96 kJ"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "p1-q6",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 6",
+      "type": "mcq",
+      "prompt": "Trong bình 1,00 L, cân bằng $\\ce{N2O4(g) <=> 2NO2(g)}$ có 0,40 mol N₂O₄ và 0,20 mol NO₂. Nén đẳng nhiệt xuống 0,50 L. Số mol NO₂ ở cân bằng mới gần nhất với giá trị nào?",
+      "trapHint": "N₂O₄ cũng thay đổi khi cân bằng dịch chuyển.",
+      "firstStepHint": "Bảo toàn số mol nguyên tử N.",
+      "explanation": "Có $K_c=0{,}20^2/0{,}40=0{,}10$. Với x mol NO₂, còn (1 − x)/2 mol N₂O₄. Do đó $4x^2/(1-x)=0{,}10$, nghiệm dương $x=(\\sqrt{161}-1)/80$ ≈ 0,146 mol.",
+      "options": [
+        "0,100",
+        "0,141",
+        "0,146",
+        "0,283"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "p1-q7",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 7",
+      "type": "mcq",
+      "prompt": "Ở nhiệt độ cố định, $\\ce{CaCO3(s) <=> CaO(s) + CO2(g)}$ có áp suất CO₂ cân bằng 0,80 bar khi hai chất rắn cùng tồn tại. Bình kín ban đầu chỉ có 0,030 mol CaCO₃, thể tích khí 4,00 L, RT = 80 L bar/mol. Áp suất cuối và chất rắn còn lại là gì?",
+      "trapHint": "Chất rắn có thể hết trước khi đạt áp suất phân li.",
+      "firstStepHint": "Tính lượng khí cần để đạt 0,80 bar.",
+      "explanation": "Cần 0,80 × 4/80 = 0,040 mol CO₂, vượt lượng tối đa 0,030 mol. CaCO₃ phân hủy hết, còn CaO và áp suất đạt 0,030 × 80/4 = 0,60 bar.",
+      "options": [
+        "0,80 bar và cả hai chất",
+        "0,60 bar và CaO",
+        "0,60 bar và CaCO₃",
+        "0,80 bar và CaO"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "p1-q8",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 8",
+      "type": "mcq",
+      "prompt": "Một chất phân hủy bậc nhất có chu kì bán hủy 12 phút ở nhiệt độ thấp và 3 phút ở nhiệt độ cao. Sau 18 phút qua hai chế độ, lượng chất còn 1/8 ban đầu. Bỏ qua thời gian chuyển nhiệt độ. Chất ở nhiệt độ cao bao lâu?",
+      "trapHint": "Không lấy trung bình cộng hai chu kì.",
+      "firstStepHint": "Cộng số chu kì đã trải qua ở từng chế độ.",
+      "explanation": "Vì 1/8 = (1/2)³ nên tổng số chu kì là 3. Gọi t là số phút ở nhiệt độ cao, có (18 − t)/12 + t/3 = 3. Suy ra 3t = 18 và t = 6.",
+      "options": [
+        "3 phút",
+        "9 phút",
+        "12 phút",
+        "6 phút"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "p2-q1",
+      "part": 2,
+      "numberLabel": "Phần II • Câu 1",
+      "type": "true_false",
+      "prompt": "Xét hai phân bố Maxwell–Boltzmann chuẩn hóa trên toàn miền năng lượng như hình. Phản ứng thuận tỏa 24 kJ/mol. Dùng mô hình một đỉnh năng lượng cho từng đường phản ứng.",
+      "images": [
+        "images/maxwell-boltzmann-catalyst.svg"
+      ],
+      "trapHint": "Phân biệt thay đổi phân bố và thay đổi ngưỡng.",
+      "firstStepHint": "Đặt mức năng lượng chất đầu bằng 0.",
+      "explanation": "(a) Đúng. Ngưỡng hạ từ 14 xuống 10 nên có thêm khoảng [10, 14). (b) Sai. Tăng nhiệt độ giữ nguyên ngưỡng 14 của đường gốc. (c) Sai. Mỗi phân bố chuẩn hóa có diện tích 1. (d) Đúng. Sản phẩm ở mức −24 nên rào nghịch là 10 − (−24) = 34 kJ/mol.",
+      "statements": [
+        {
+          "label": "a",
+          "text": "Ở 300 K, phần diện tích từ 10 đến dưới 14 kJ/mol biểu thị phần phân tử mới đạt ngưỡng khi thêm xúc tác.",
+          "isTrue": true
+        },
+        {
+          "label": "b",
+          "text": "Ở 400 K, năng lượng hoạt hóa khi không có xúc tác giảm còn 10 kJ/mol.",
+          "isTrue": false
+        },
+        {
+          "label": "c",
+          "text": "Đường ở 400 K có tổng diện tích nhỏ hơn vì đỉnh thấp hơn.",
+          "isTrue": false
+        },
+        {
+          "label": "d",
+          "text": "Năng lượng hoạt hóa chiều nghịch có xúc tác là 34 kJ/mol.",
+          "isTrue": true
+        }
+      ]
+    },
+    {
+      "id": "p2-q2",
+      "part": 2,
+      "numberLabel": "Phần II • Câu 2",
+      "type": "true_false",
+      "prompt": "Theo dõi đường chuẩn độ 25,0 mL Na₂CO₃ 0,10 M bằng HCl 0,10 M trong hình. Coi thể tích cộng được và CO₂ chưa thoát ra.",
+      "images": [
+        "images/na2co3-hcl-titration-curve.svg"
+      ],
+      "trapHint": "Thể tích dung dịch gồm cả mẫu và thuốc thử.",
+      "firstStepHint": "Tính số mmol carbon ban đầu rồi đọc hai giá trị pH.",
+      "explanation": "(a) Sai. 8,34 nằm giữa 8,2 và 10,0. (b) Đúng. 3,91 nằm giữa 3,1 và 4,4. (c) Đúng. Có 2,50 mmol carbon trong 75,0 mL nên C = 1/30 M. (d) Sai. Kết quả bằng 49/50 = 98% giá trị thật, thấp hơn 2%.",
+      "statements": [
+        {
+          "label": "a",
+          "text": "Ở 25 mL, pH nằm ngoài khoảng chuyển màu của phenolphthalein.",
+          "isTrue": false
+        },
+        {
+          "label": "b",
+          "text": "Ở 50 mL, methyl da cam đang trong khoảng chuyển màu.",
+          "isTrue": true
+        },
+        {
+          "label": "c",
+          "text": "Tại điểm tương đương thứ hai, nồng độ phân tích của carbon vô cơ là 1/30 M.",
+          "isTrue": true
+        },
+        {
+          "label": "d",
+          "text": "Nếu đọc nhầm 49,0 mL là điểm tương đương thứ hai thì nồng độ Na₂CO₃ tính được cao hơn 2%.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "id": "p3-q1",
+      "part": 3,
+      "numberLabel": "Phần III • Câu 1",
+      "type": "short_answer",
+      "prompt": "Trộn 50,0 mL HCl 1,00 M với 50,0 mL NaOH 0,800 M trong nhiệt lượng kế cách nhiệt. Hai dung dịch và dụng cụ cùng nhiệt độ đầu. Nhiệt trung hòa là 57,0 kJ/mol nước, bỏ qua nhiệt pha loãng. Dung dịch sau trộn có khối lượng 100 g, nhiệt dung riêng 4,18 J g⁻¹ K⁻¹. Nhiệt độ tăng 5,00 K. Tính nhiệt dung của riêng dụng cụ.",
+      "trapHint": "Chỉ lượng base hết quyết định nhiệt tỏa ra.",
+      "firstStepHint": "Tính nhiệt lượng mà cả hệ hấp thụ.",
+      "explanation": "Có 50 mmol H⁺ và 40 mmol OH⁻ nên tạo 0,040 mol nước, tỏa 2280 J. Cả hệ có nhiệt dung 2280/5 = 456 J/K. Trừ phần dung dịch được 456 − 418 = 38 J/K.",
+      "acceptedAnswers": [
+        "38"
+      ],
+      "shortAnswerMode": "numeric",
+      "numericTolerance": 0,
+      "unit": "J/K",
+      "formatHint": "Nhập giá trị số theo đơn vị đã cho."
+    },
+    {
+      "id": "p1-q9",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 9",
+      "type": "mcq",
+      "prompt": "Pin Zn–Cu ở 25 °C tuân theo $E=1{,}10-0{,}0296\\log([\\mathrm{Zn}^{2+}]/[\\mathrm{Cu}^{2+}])$ (V). Pha loãng riêng ngăn zinc 100 lần và ngăn copper 10 lần trước khi nối mạch. Suất điện động thay đổi thế nào?",
+      "trapHint": "Hai nồng độ nằm ở hai phía của phân số.",
+      "firstStepHint": "Tính thương số phản ứng mới chia cho thương số cũ.",
+      "explanation": "Thương số được nhân với (1/100)/(1/10) = 0,1. Do log(0,1) = −1 nên ΔE = 0,0296 V = 29,6 mV.",
+      "options": [
+        "Giảm 88,8 mV",
+        "Tăng 29,6 mV",
+        "Giảm 29,6 mV",
+        "Tăng 88,8 mV"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "p1-q10",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 10",
+      "type": "mcq",
+      "prompt": "Hai điện cực Ag nhúng trong AgNO₃ 0,001 M và 0,100 M tạo pin nồng độ có cầu muối KNO₃. Ở 25 °C, thế khử tăng 59,2 mV khi [Ag⁺] tăng 10 lần. Bỏ qua thế nối lỏng. Khi pin bắt đầu phóng điện, mô tả nào đúng?",
+      "trapHint": "Thế chuẩn bằng nhau vẫn có thể tạo dòng điện.",
+      "firstStepHint": "So sánh thế khử hai bên theo số bậc thập phân.",
+      "explanation": "Tỉ số 0,100/0,001 = 100 ứng với hai bậc nên E = 2 × 59,2 = 118,4 mV. Bên đậm đặc có thế cao hơn, Ag⁺ nhận electron tạo Ag.",
+      "options": [
+        "Ag tan bên đậm đặc, E = 118,4 mV",
+        "Ag bám bên loãng, E = 59,2 mV",
+        "Ag tan bên loãng, E = 59,2 mV",
+        "Ag bám bên đậm đặc, E = 118,4 mV"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "p1-q11",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 11",
+      "type": "mcq",
+      "prompt": "Mắc nối tiếp hai bình điện phân AgNO₃ và CuSO₄ dư. Khi thu 10,8 g Ag với hiệu suất dòng 100%, cathode bình sau chỉ tăng 2,88 g do Cu bám. Hiệu suất dòng tạo Cu là bao nhiêu?",
+      "trapHint": "Cùng điện lượng nhưng số electron trên mỗi ion khác nhau.",
+      "firstStepHint": "Quy đổi khối lượng Ag thành mol electron.",
+      "explanation": "Ag nhận 10,8/108 = 0,10 mol electron. Theo lí thuyết thu 0,10 × 64/2 = 3,20 g Cu. Hiệu suất là 2,88/3,20 = 90%.",
+      "options": [
+        "90%",
+        "45%",
+        "80%",
+        "95%"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "p1-q12",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 12",
+      "type": "mcq",
+      "prompt": "Một vỏ thép cần dòng bảo vệ trung bình 0,193 A trong 1000 giờ. Anode Zn tạo Zn²⁺, chỉ 80% khối lượng Zn lắp đặt cung cấp dòng hữu ích. Với F = 96500 C/mol, cần tối thiểu bao nhiêu gam Zn?",
+      "trapHint": "Phải bù phần Zn không sử dụng hữu ích.",
+      "firstStepHint": "Đổi giờ ra giây trước khi tính điện lượng.",
+      "explanation": "Cần 0,193 × 1000 × 3600/96500 = 7,2 mol electron. Khối lượng Zn hữu ích là 7,2 × 65/2 = 234 g. Cần lắp 234/0,8 = 292,5 g.",
+      "options": [
+        "187,2",
+        "234,0",
+        "292,5",
+        "585,0"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "p1-q13",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 13",
+      "type": "mcq",
+      "prompt": "Một muối có thành phần CrCl₃·6H₂O. Hòa tan lạnh rồi cho AgNO₃ dư ngay, 0,010 mol muối tạo 1,435 g AgCl trước khi xảy ra trao đổi phối tử. Nếu Cr(III) có số phối trí 6 và các phối tử đều một càng, công thức nào phù hợp?",
+      "trapHint": "Chỉ chloride ngoài cầu tạo kết tủa ngay.",
+      "firstStepHint": "Tính số ion chloride tự do trên một đơn vị công thức.",
+      "explanation": "Có 1,435/143,5 = 0,010 mol AgCl nên chỉ một chloride ngoài cầu. Hai chloride trong cầu chiếm hai vị trí, còn bốn phối tử nước và hai phân tử nước kết tinh.",
+      "options": [
+        "$\\ce{[Cr(H2O)6]Cl3}$",
+        "$\\ce{[CrCl(H2O)5]Cl2*H2O}$",
+        "$\\ce{[CrCl3(H2O)3]*3H2O}$",
+        "$\\ce{[CrCl2(H2O)4]Cl*2H2O}$"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "p1-q14",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 14",
+      "type": "mcq",
+      "prompt": "Trong phức $\\ce{[Co(en)2Cl2]+}$, en là ethane-1,2-diamine trung hòa, mỗi phối tử en liên kết qua cả hai nguyên tử N. Bộ ba số oxi hóa của Co, số phối trí và số đồng phân hình học bát diện lần lượt là gì?",
+      "trapHint": "Không tách cặp đối quang khi đếm đồng phân hình học.",
+      "firstStepHint": "Tính điện tích tâm rồi đếm nguyên tử cho electron.",
+      "explanation": "Có x − 2 = 1 nên x = +3. Số phối trí là 2 × 2 + 2 = 6. Hai chloride kề nhau hoặc đối nhau cho hai dạng cis và trans.",
+      "options": [
+        "+III, 4, 2",
+        "+III, 6, 2",
+        "+II, 6, 3",
+        "+III, 6, 3"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "p1-q15",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 15",
+      "type": "mcq",
+      "prompt": "Mỗi lít nước có 3 mmol Ca²⁺, 2 mmol Mg²⁺, 6 mmol HCO₃⁻ và 4 mmol Cl⁻. Đun sôi, coi toàn bộ HCO₃⁻ bị loại theo tỉ lệ 2 mol trên 1 mol ion gây cứng, rồi lọc và bù nước cất về thể tích đầu. Độ cứng còn lại quy về CaCO₃ là bao nhiêu?",
+      "trapHint": "Một mmol ion hóa trị II tương đương một mmol CaCO₃.",
+      "firstStepHint": "So sánh tổng ion gây cứng với một nửa lượng HCO₃⁻.",
+      "explanation": "Ban đầu có 3 + 2 = 5 mmol/L ion gây cứng. Loại 6/2 = 3 mmol/L, còn 2 mmol/L tương đương 2 × 100 = 200 mg/L CaCO₃.",
+      "options": [
+        "100 mg/L",
+        "300 mg/L",
+        "200 mg/L",
+        "500 mg/L"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "p1-q16",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 16",
+      "type": "mcq",
+      "prompt": "Trong một mẻ Solvay, 80% sodium từ 5,85 tấn NaCl tinh khiết đi vào NaHCO₃ tách được. Nung hoàn toàn lượng này và thu hồi 90% CO₂ sinh ra ở riêng công đoạn nung NaHCO₃. Khối lượng CO₂ thu hồi là bao nhiêu?",
+      "trapHint": "Không cộng khí từ lò nung đá vôi.",
+      "firstStepHint": "Tính số kmol NaHCO₃ theo sodium.",
+      "explanation": "Có 5850/58,5 × 0,8 = 80 kmol NaHCO₃. Theo $\\ce{2NaHCO3 -> Na2CO3 + CO2 + H2O}$ thu hồi 80/2 × 0,9 × 44 = 1584 kg.",
+      "options": [
+        "1,584 tấn",
+        "3,168 tấn",
+        "1,760 tấn",
+        "1,980 tấn"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "p2-q3",
+      "part": 2,
+      "numberLabel": "Phần II • Câu 3",
+      "type": "true_false",
+      "prompt": "Trong hai ống riêng, xét cân bằng $\\ce{Fe^3+ + SCN- <=> [FeSCN]^2+}$ (đỏ) và $\\ce{[Cu(H2O)6]^2+ + 4NH3 <=> [Cu(NH3)4(H2O)2]^2+ + 4H2O}$ (phức ammine xanh đậm). Bỏ qua phản ứng phụ, coi hoạt độ nước không đổi.",
+      "trapHint": "Nước trong cầu nội cũng là phối tử.",
+      "firstStepHint": "Viết thương số phản ứng theo hệ số từng chất tan.",
+      "explanation": "(a) Đúng. Tăng [SCN⁻] làm Q giảm, cân bằng dịch phải. (b) Sai. Q mới bằng K × (1/2)/(1/2)² = 2K. (c) Sai. Có 4 N và 2 O cho cặp electron nên số phối trí là 6. (d) Đúng. Tỉ số bằng K[NH₃]⁴ nên tăng 2⁴ = 16 lần.",
+      "statements": [
+        {
+          "label": "a",
+          "text": "Thêm ít KSCN rắn, thể tích không đổi, làm tăng nồng độ phức đỏ.",
+          "isTrue": true
+        },
+        {
+          "label": "b",
+          "text": "Pha loãng đồng đều ống sắt gấp đôi làm thương số phản ứng ngay sau pha bằng một nửa hằng số cân bằng.",
+          "isTrue": false
+        },
+        {
+          "label": "c",
+          "text": "Trong phức xanh đậm, Cu có số phối trí 4.",
+          "isTrue": false
+        },
+        {
+          "label": "d",
+          "text": "Nếu [NH₃] tự do tăng gấp đôi ở cân bằng mới cùng nhiệt độ thì tỉ số nồng độ phức ammine trên phức aqua tăng 16 lần.",
+          "isTrue": true
+        }
+      ]
+    },
+    {
+      "id": "p2-q4",
+      "part": 2,
+      "numberLabel": "Phần II • Câu 4",
+      "type": "true_false",
+      "prompt": "Điện phân 200 mL CuSO₄ 0,50 M với điện cực trơ, dòng 9,65 A trong 1500 s. Chỉ tạo Cu và O₂ ở các điện cực, hiệu suất 100%, thể tích dung dịch không đổi, F = 96500 C/mol.",
+      "trapHint": "Khí thoát ra cũng làm giảm khối lượng dung dịch.",
+      "firstStepHint": "Tính số mol electron rồi chia theo từng bán phản ứng.",
+      "explanation": "(a) Đúng. Có 9,65 × 1500/96500 = 0,150 mol electron. (b) Sai. Còn (0,100 − 0,075)/0,200 = 0,125 M. (c) Đúng. Khối lượng O₂ là 0,150 × 32/4 = 1,20 g. (d) Sai. Dung dịch mất 0,075 × 64 + 1,20 = 6,00 g.",
+      "statements": [
+        {
+          "label": "a",
+          "text": "Điện lượng ứng với 0,150 mol electron.",
+          "isTrue": true
+        },
+        {
+          "label": "b",
+          "text": "Sau điện phân, [Cu²⁺] bằng 0,250 M nếu bỏ qua tạo phức.",
+          "isTrue": false
+        },
+        {
+          "label": "c",
+          "text": "Anode giải phóng 1,20 g O₂.",
+          "isTrue": true
+        },
+        {
+          "label": "d",
+          "text": "Khối lượng dung dịch giảm 4,80 g nếu không bay hơi nước.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "id": "p3-q2",
+      "part": 3,
+      "numberLabel": "Phần III • Câu 2",
+      "type": "short_answer",
+      "prompt": "Tinh luyện copper bằng điện phân CuSO₄ với anode chỉ chứa Cu và Ag. Anode giảm 33,60 g, toàn bộ Ag trong phần anode mất đi rơi xuống thành bùn, chỉ Cu tan thành Cu²⁺. Cathode thu 30,72 g Cu với hiệu suất dòng 96%, phần dòng còn lại tạo H₂. Tính phần trăm khối lượng Ag trong phần anode đã mất, làm tròn đến hàng phần trăm.",
+      "trapHint": "Khối lượng Cu tan khác khối lượng Cu bám.",
+      "firstStepHint": "Quy đổi lượng Cu bám về hiệu suất 100%.",
+      "explanation": "Hai điện cực trao đổi cùng điện lượng, mỗi mol Cu ứng với 2 mol electron. Cu tan là 30,72/0,96 = 32,00 g. Ag chiếm (33,60 − 32,00) × 100/33,60 = 100/21 ≈ 4,76%.",
+      "acceptedAnswers": [
+        "4.76"
+      ],
+      "shortAnswerMode": "numeric",
+      "numericTolerance": 0,
+      "unit": "%",
+      "formatHint": "Nhập giá trị số theo đơn vị đã cho."
+    },
+    {
+      "id": "p1-q17",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 17",
+      "type": "mcq",
+      "prompt": "Xà phòng hóa hoàn toàn 11,98 g hỗn hợp methyl acetate và phenyl acetate cần vừa đủ 0,170 mol NaOH. Số mol phenyl acetate là bao nhiêu?",
+      "trapHint": "Phenol sinh ra tiếp tục phản ứng với kiềm.",
+      "firstStepHint": "Gọi x là số mol phenyl acetate, biểu diễn số mol ester còn lại.",
+      "explanation": "Hai ester có M lần lượt 74 và 136. Có 74(0,170 − 2x) + 136x = 11,98 nên 12x = 0,60 và x = 0,050 mol.",
+      "options": [
+        "0,010",
+        "0,020",
+        "0,050",
+        "0,070"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "p1-q18",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 18",
+      "type": "mcq",
+      "prompt": "Một triglyceride tinh khiết có M = 884 g/mol. Hydrogen hóa hoàn toàn các liên kết C=C của 8,84 g chất này cần 0,030 mol H₂. Chỉ số iodine (gam I₂ cộng vào 100 g chất béo) gần nhất với giá trị nào?",
+      "trapHint": "Một liên kết đôi cộng một phân tử I₂.",
+      "firstStepHint": "Dùng ngay tỉ lệ mol I₂ và H₂.",
+      "explanation": "Có 0,030 mol C=C nên mẫu cộng 0,030 × 254 = 7,62 g I₂. Quy về 100 g được 762/8,84 ≈ 86,2.",
+      "options": [
+        "43,1",
+        "86,2",
+        "28,7",
+        "172,4"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "p1-q19",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 19",
+      "type": "mcq",
+      "prompt": "Một triglyceride mạch hở có hai gốc oleoyl và một gốc palmitoyl. Xà phòng hóa 0,020 mol bằng KOH vừa đủ, sau đó làm khô riêng phần muối. Khối lượng muối thu được là bao nhiêu?",
+      "trapHint": "Mỗi gốc acid tạo một muối potassium.",
+      "firstStepHint": "Thay H trong nhóm carboxyl bằng K.",
+      "explanation": "Potassium oleate có M = 282 − 1 + 39 = 320, potassium palmitate có M = 256 − 1 + 39 = 294. Thu 0,020 × (2 × 320 + 294) = 18,68 g.",
+      "options": [
+        "17,16 g",
+        "19,80 g",
+        "18,24 g",
+        "18,68 g"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "p1-q20",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 20",
+      "type": "mcq",
+      "prompt": "Hai phần bằng nhau của dung dịch chỉ chứa glucose và maltose cho lần lượt 0,060 mol Ag khi tráng bạc trực tiếp và 0,100 mol Ag khi thủy phân hoàn toàn rồi tráng bạc. Phản ứng định lượng. Phần mol maltose trong tổng hai chất ban đầu là bao nhiêu?",
+      "trapHint": "Maltose đã có một đầu khử trước thủy phân.",
+      "firstStepHint": "Chia lượng Ag cho 2 để đếm đầu khử.",
+      "explanation": "Gọi x, y là số mol glucose, maltose mỗi phần. Có x + y = 0,030 và x + 2y = 0,050. Suy ra y = 0,020 và y/(x + y) = 2/3.",
+      "options": [
+        "2/3",
+        "1/3",
+        "2/5",
+        "1/2"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "p1-q21",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 21",
+      "type": "mcq",
+      "prompt": "Thủy phân hoàn toàn 17,1 g saccharose. Chia đều sản phẩm thành hai phần. Phần đầu phản ứng với nước bromine trung tính, phần sau với thuốc thử Tollens dư. Theo mô hình phổ thông, cặp số mol Br₂ tiêu thụ và Ag tạo ra là gì?",
+      "trapHint": "Fructose chuyển hóa trong môi trường kiềm của thuốc thử Tollens.",
+      "firstStepHint": "Tính lượng từng monosaccharide trong một nửa hỗn hợp.",
+      "explanation": "Có 17,1/342 = 0,050 mol saccharose nên mỗi phần chứa 0,025 mol mỗi đường. Chỉ glucose tiêu thụ 0,025 mol Br₂. Cả hai đường cho 2 × 0,050 = 0,100 mol Ag.",
+      "options": [
+        "0,050 và 0,100",
+        "0,025 và 0,050",
+        "0,025 và 0,100",
+        "0 và 0,100"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "p1-q22",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 22",
+      "type": "mcq",
+      "prompt": "Acetyl hóa cellulose, mỗi nhóm OH phản ứng làm khối lượng tăng 42 u trên một mắt xích. Từ 16,2 g cellulose khô thu 26,7 g dẫn xuất khô, không mất mạch. Trung bình còn bao nhiêu nhóm OH tự do trên mỗi mắt xích, bỏ qua đầu mạch?",
+      "trapHint": "Đề hỏi số nhóm còn lại.",
+      "firstStepHint": "Tính độ tăng khối lượng trên một mol mắt xích.",
+      "explanation": "Có 16,2/162 = 0,100 mol mắt xích. Mỗi mol tăng (26,7 − 16,2)/0,1 = 105 g nên có 105/42 = 2,5 nhóm bị thế. Còn 3 − 2,5 = 0,5 nhóm.",
+      "options": [
+        "2,50",
+        "1,50",
+        "1,00",
+        "0,50"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "p1-q23",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 23",
+      "type": "mcq",
+      "prompt": "Một chất thơm chỉ chứa C, H, O cho hai phổ như hình. Biết chất có đúng một nguyên tử O và không phản ứng với thuốc thử Tollens. Cấu tạo nào đồng thời giải thích dải 1685 cm⁻¹ và đỉnh nền do mất gốc methyl từ ion phân tử?",
+      "images": [
+        "images/acetophenone-ir-ms.svg"
+      ],
+      "trapHint": "Hai aldehyde cũng có thể cho ion phân tử ở 120.",
+      "firstStepHint": "Tìm nhóm carbonyl liên hợp trực tiếp với vòng và gắn với methyl.",
+      "explanation": "Dải 1685 cm⁻¹ phù hợp với C=O liên hợp. Hai aldehyde cho phản ứng tráng bạc, alcohol thiếu C=O. Acetophenone có M = 8 × 12 + 8 + 16 = 120, mất CH₃ còn C₆H₅CO⁺ ở 120 − 15 = 105.",
+      "options": [
+        "C₆H₅CH₂CHO",
+        "C₆H₅COCH₃",
+        "C₆H₅CH₂CH₂OH",
+        "4-CH₃C₆H₄CHO"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "p2-q5",
+      "part": 2,
+      "numberLabel": "Phần II • Câu 5",
+      "type": "true_false",
+      "prompt": "Một mẫu khô gồm 8,10 g tinh bột và 4,86 g cellulose. Dùng hệ enzyme chỉ thủy phân hoàn toàn tinh bột thành glucose, lọc bỏ cellulose rồi tráng bạc toàn bộ dịch lọc. Bỏ qua đầu mạch và coi các phản ứng định lượng.",
+      "trapHint": "Mỗi mắt xích nhận thêm nước khi thủy phân hoàn toàn.",
+      "firstStepHint": "Tách riêng số mol mắt xích của hai polymer.",
+      "explanation": "(a) Sai. Tinh bột có liên kết α-1,4, cellulose có β-1,4. (b) Đúng. Còn 4,86/162 = 0,030 mol mắt xích. (c) Sai. Thu 8,10 × 180/162 = 9,00 g glucose. (d) Đúng. Thu thêm 0,030 × 2 × 108 = 6,48 g Ag.",
+      "statements": [
+        {
+          "label": "a",
+          "text": "Cả hai polymer đều có liên kết β-1,4-glycoside làm liên kết chính.",
+          "isTrue": false
+        },
+        {
+          "label": "b",
+          "text": "Phần rắn còn lại chứa 0,030 mol mắt xích anhydroglucose.",
+          "isTrue": true
+        },
+        {
+          "label": "c",
+          "text": "Khối lượng glucose thu được là 8,10 g.",
+          "isTrue": false
+        },
+        {
+          "label": "d",
+          "text": "Nếu thủy phân riêng phần rắn hoàn toàn thành glucose thì có thể thu thêm 6,48 g Ag khi tráng bạc.",
+          "isTrue": true
+        }
+      ]
+    },
+    {
+      "id": "p2-q6",
+      "part": 2,
+      "numberLabel": "Phần II • Câu 6",
+      "type": "true_false",
+      "prompt": "Phổ của acetophenone trong hình được dùng để dự đoán phổ của mẫu chỉ thay carbon carbonyl bằng đồng vị ¹³C. Xét các ion đơn điện tích, bỏ qua đồng vị nặng khác và giả sử cách phân mảnh không đổi.",
+      "images": [
+        "images/acetophenone-ir-ms.svg"
+      ],
+      "trapHint": "Chỉ mảnh giữ carbon được đánh dấu mới tăng khối lượng.",
+      "firstStepHint": "Khoanh nguyên tử C của nhóm C=O trong mỗi mảnh.",
+      "explanation": "(a) Đúng. Cặp dải đặc trưng cho dao động uốn C–H ngoài mặt phẳng của vòng một nhóm thế. (b) Sai. Dải 1265 không đủ để gán OH, nguyên tử O duy nhất thuộc C=O. (c) Sai. C₆H₅⁺ chỉ chứa carbon vòng nên vẫn ở 6 × 12 + 5 = 77. (d) Đúng. Mỗi ion giữ một ¹³C nên tăng 13 − 12 = 1 đơn vị.",
+      "statements": [
+        {
+          "label": "a",
+          "text": "Ở mẫu gốc, cặp dải 760 và 690 cm⁻¹ phù hợp với vòng benzene một nhóm thế.",
+          "isTrue": true
+        },
+        {
+          "label": "b",
+          "text": "Dải 1265 cm⁻¹ chứng minh có nhóm OH dù không thấy dải O–H rộng.",
+          "isTrue": false
+        },
+        {
+          "label": "c",
+          "text": "Ion C₆H₅⁺ chuyển từ m/z = 77 sang 78.",
+          "isTrue": false
+        },
+        {
+          "label": "d",
+          "text": "Hai ion C₆H₅CO⁺ và CH₃CO⁺ lần lượt chuyển từ 105 và 43 sang 106 và 44.",
+          "isTrue": true
+        }
+      ]
+    },
+    {
+      "id": "p3-q3",
+      "part": 3,
+      "numberLabel": "Phần III • Câu 3",
+      "type": "short_answer",
+      "prompt": "Một mẫu chỉ gồm triolein (M = 884) và tristearin (M = 890). Xà phòng hóa hoàn toàn mẫu cần 0,300 mol NaOH. Một mẫu khác cùng khối lượng và thành phần cộng vừa đủ 45,72 g I₂ vào các liên kết C=C. Tính khối lượng một mẫu.",
+      "trapHint": "Triolein có ba liên kết C=C, tristearin không có.",
+      "firstStepHint": "Dùng lượng kiềm tìm tổng số mol triglyceride.",
+      "explanation": "Tổng là 0,300/3 = 0,100 mol. Triolein chiếm 45,72/(254 × 3) = 0,060 mol nên còn 0,040 mol tristearin. Khối lượng là 0,060 × 884 + 0,040 × 890 = 88,64 g.",
+      "acceptedAnswers": [
+        "88.64"
+      ],
+      "shortAnswerMode": "numeric",
+      "numericTolerance": 0,
+      "unit": "g",
+      "formatHint": "Nhập giá trị số theo đơn vị đã cho."
+    },
+    {
+      "id": "p3-q4",
+      "part": 3,
+      "numberLabel": "Phần III • Câu 4",
+      "type": "short_answer",
+      "prompt": "Hai phần giống nhau của hỗn hợp chỉ gồm maltose và saccharose được khảo sát. Phần một tráng bạc trực tiếp thu 4,32 g Ag. Phần hai được thủy phân hoàn toàn rồi lên men toàn bộ monosaccharide thành ethanol và CO₂ với hiệu suất 80% so với lí thuyết, thu 7,04 g CO₂. Tính khối lượng saccharose trong một phần.",
+      "trapHint": "Cả hai disaccharide đều cho hai phân tử đường sáu carbon.",
+      "firstStepHint": "Tìm lượng maltose từ thí nghiệm đầu.",
+      "explanation": "Maltose có 4,32/216 = 0,020 mol. Mỗi mol disaccharide cho tối đa 4 mol CO₂ nên tổng lượng hai đường là 7,04/(44 × 4 × 0,8) = 0,050 mol. Saccharose có khối lượng (0,050 − 0,020) × 342 = 10,26 g.",
+      "acceptedAnswers": [
+        "10.26"
+      ],
+      "shortAnswerMode": "numeric",
+      "numericTolerance": 0,
+      "unit": "g",
+      "formatHint": "Nhập giá trị số theo đơn vị đã cho."
+    },
+    {
+      "id": "p1-q24",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 24",
+      "type": "mcq",
+      "prompt": "Ở cùng nhiệt độ, pKₐ của các acid liên hợp của aniline và ethylamine lần lượt là 4,6 và 10,7. Hằng số cân bằng của phản ứng chuyển proton từ ion anilinium sang ethylamine gần nhất với giá trị nào?",
+      "trapHint": "Acid có pKₐ nhỏ hơn cho proton dễ hơn.",
+      "firstStepHint": "Chia hằng số phân li của acid ban đầu cho hằng số của acid tạo thành.",
+      "explanation": "Phản ứng gồm anilinium phân li và ethylamine nhận proton. Do đó $K=10^{-4{,}6}/10^{-10{,}7}=10^{6{,}1}$.",
+      "options": [
+        "$10^{-6{,}1}$",
+        "$10^{15{,}3}$",
+        "$10^{6{,}1}$",
+        "$10^{-15{,}3}$"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "p1-q25",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 25",
+      "type": "mcq",
+      "prompt": "Hỗn hợp aniline và ethylamine được chia thành hai phần bằng nhau. Phần một tác dụng với HNO₂ dư ở 0–5 °C cho 0,030 mol N₂ từ amine, muối diazonium thơm chưa phân hủy. Phần hai tác dụng với nước bromine dư cho 6,60 g 2,4,6-tribromoaniline duy nhất ở dạng kết tủa. Các phản ứng định lượng. Phần mol aniline là bao nhiêu?",
+      "trapHint": "Phân biệt phản ứng của hai amine bậc một ở nhiệt độ thấp.",
+      "firstStepHint": "Tính lượng aniline từ kết tủa có M = 330 g/mol.",
+      "explanation": "Mỗi phần chứa 0,030 mol ethylamine theo lượng N₂ và 6,60/330 = 0,020 mol aniline. Phần mol là 0,020/(0,030 + 0,020) = 40%.",
+      "options": [
+        "40%",
+        "60%",
+        "25%",
+        "20%"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "p1-q26",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 26",
+      "type": "mcq",
+      "prompt": "Điện di hỗn hợp glutamic acid, glycine và lysine với điểm đẳng điện lần lượt là 3,22, 5,97 và 9,74. Muốn glycine và glutamic acid cùng đi về anode còn lysine đi về cathode, nên chọn pH nào?",
+      "trapHint": "Đúng tại điểm đẳng điện, điện tích trung bình bằng 0.",
+      "firstStepHint": "Đặt pH lớn hơn cả hai điểm đẳng điện thấp nhất.",
+      "explanation": "Anode hút ion âm nên pH phải lớn hơn 5,97. Lysine cần mang điện dương nên pH nhỏ hơn 9,74. Chỉ 8,00 thỏa mãn.",
+      "options": [
+        "3,00",
+        "4,50",
+        "5,97",
+        "8,00"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "p1-q27",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 27",
+      "type": "mcq",
+      "prompt": "Chuẩn độ 20,0 mmol glycine ban đầu ở dạng cation bằng NaOH. Cho pKₐ₁ = 2,34 và pKₐ₂ = 9,60. Sau khi thêm 35,0 mmol NaOH, bỏ qua lượng H⁺, OH⁻ tự do trong cân bằng vật chất. pH gần nhất là bao nhiêu?",
+      "trapHint": "Sau nấc đầu còn phải xét cặp ion lưỡng cực và anion.",
+      "firstStepHint": "Trừ 20,0 mmol kiềm dùng cho nấc đầu.",
+      "explanation": "Có 15 mmol anion và 20 − 15 = 5 mmol ion lưỡng cực. Theo cân bằng nấc hai, pH = 9,60 + log(15/5) ≈ 10,08.",
+      "options": [
+        "9,12",
+        "10,08",
+        "9,60",
+        "5,97"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "p1-q28",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 28",
+      "type": "mcq",
+      "prompt": "Pentapeptide mạch hở có thành phần 2 Gly, 2 Ala và 1 Val. Thủy phân không hoàn toàn các phân tử của cùng peptide thu được các đoạn Gly–Ala–Gly, Ala–Gly–Val và Val–Ala. Đếm từ đầu N, liên kết peptide thứ ba nối hai gốc nào theo đúng chiều mạch?",
+      "trapHint": "Hai đoạn có thể chồng lên nhau tại nhiều gốc.",
+      "firstStepHint": "Ghép hai tripeptide qua đoạn chung Ala–Gly.",
+      "explanation": "Ghép được Gly–Ala–Gly–Val. Vì chỉ có một Val nên phải nối Ala sau Val. Trong Gly–Ala–Gly–Val–Ala, vị trí 3 và 4 là Gly và Val.",
+      "options": [
+        "Ala–Gly",
+        "Val–Ala",
+        "Gly–Val",
+        "Gly–Ala"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "p1-q29",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 29",
+      "type": "mcq",
+      "prompt": "Một mẫu cao su Buna-N chỉ chứa mắt xích từ buta-1,3-diene và acrylonitrile. Cứ 21,5 g mẫu có 1,40 g nitrogen. Tỉ lệ số mắt xích từ buta-1,3-diene so với acrylonitrile là bao nhiêu?",
+      "trapHint": "Mỗi mắt xích acrylonitrile chứa một nguyên tử N.",
+      "firstStepHint": "Trừ khối lượng phần C₃H₃N khỏi mẫu.",
+      "explanation": "Có 1,40/14 = 0,10 mol mắt xích C₃H₃N, nặng 5,30 g. Số mol mắt xích C₄H₆ là (21,5 − 5,3)/54 = 0,30. Tỉ lệ là 3 : 1.",
+      "options": [
+        "1 : 3",
+        "2 : 1",
+        "4 : 1",
+        "3 : 1"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "p1-q30",
+      "part": 1,
+      "numberLabel": "Phần I • Câu 30",
+      "type": "mcq",
+      "prompt": "Một mạch PET thẳng được tạo từ đúng 100 phân tử ethylene glycol và 100 phân tử terephthalic acid, không tạo vòng. Mạch chỉ còn một đầu OH và một đầu COOH. Phân tử khối của mạch là bao nhiêu?",
+      "trapHint": "Không bỏ qua hai đầu mạch trong phân tử hữu hạn.",
+      "firstStepHint": "Đếm số liên kết cần để nối 200 phân tử thành một mạch.",
+      "explanation": "Có 200 − 1 = 199 liên kết ester, tách 199 phân tử nước. Phân tử khối là 100 × (62 + 166) − 199 × 18 = 19218.",
+      "options": [
+        "19218",
+        "19200",
+        "19182",
+        "22800"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "p2-q7",
+      "part": 2,
+      "numberLabel": "Phần II • Câu 7",
+      "type": "true_false",
+      "prompt": "Ba ống chứa riêng dung dịch glycine, Gly–Gly và Gly–Gly–Gly. Thử màu biuret với Cu(OH)₂ trong môi trường kiềm ở nhiệt độ thường. Xét thêm một mẫu dung dịch albumin lòng trắng trứng.",
+      "trapHint": "Phân biệt màu xanh của phức copper(II) và màu tím biuret.",
+      "firstStepHint": "Đếm nhóm –CO–NH– trong từng mạch.",
+      "explanation": "(a) Sai. Dipeptide chỉ có một liên kết peptide, tripeptide có hai nên chỉ tripeptide cho màu tím trong ba ống. (b) Đúng. Cắt 3 − 1 = 2 liên kết cần 2 mol nước mỗi mol chất. (c) Đúng. Albumin có nhiều nhóm peptide tham gia tạo phức màu tím. (d) Sai. Amino acid tự do không còn liên kết peptide.",
+      "statements": [
+        {
+          "label": "a",
+          "text": "Cả hai peptide đều cho màu tím đặc trưng.",
+          "isTrue": false
+        },
+        {
+          "label": "b",
+          "text": "Thủy phân hoàn toàn 1 mol tripeptide cần 2 mol nước để cắt các liên kết peptide.",
+          "isTrue": true
+        },
+        {
+          "label": "c",
+          "text": "Albumin cho màu tím vì có nhiều liên kết peptide.",
+          "isTrue": true
+        },
+        {
+          "label": "d",
+          "text": "Sau khi thủy phân hoàn toàn albumin thành amino acid tự do, màu tím biuret vẫn xuất hiện do còn nhóm amino.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "id": "p2-q8",
+      "part": 2,
+      "numberLabel": "Phần II • Câu 8",
+      "type": "true_false",
+      "prompt": "Xét nylon-6 (capron), PVC, polycarbonate tạo từ bisphenol A và nhựa phenol–formaldehyde đã đóng rắn hoàn toàn (Bakelite). Bỏ qua nhóm cuối mạch.",
+      "trapHint": "Phân biệt số nguyên tử chlorine với số nguyên tử carbon.",
+      "firstStepHint": "Viết mắt xích PVC và xác định kiểu liên kết giữa các mạch Bakelite.",
+      "explanation": "(a) Đúng. Mở vòng giữ đủ 5 + 1 = 6 carbon và tạo liên kết amide. (b) Sai. Mắt xích –CH₂–CHCl– có thể tách một HCl tạo –CH=CH– theo mô hình lí tưởng. (c) Đúng. Nhóm carbonate nối hai phần hữu cơ qua hai O. (d) Sai. Mạng không gian của nhựa nhiệt rắn ngăn các mạch trượt để nóng chảy.",
+      "statements": [
+        {
+          "label": "a",
+          "text": "Mở vòng ε-caprolactam tạo nylon-6 có mắt xích –NH–(CH₂)₅–CO–.",
+          "isTrue": true
+        },
+        {
+          "label": "b",
+          "text": "Từ 1 mol mắt xích PVC có thể tách tối đa 0,5 mol HCl vì mỗi mắt xích chứa hai nguyên tử carbon.",
+          "isTrue": false
+        },
+        {
+          "label": "c",
+          "text": "Trong mạch polycarbonate có nhóm –O–CO–O–.",
+          "isTrue": true
+        },
+        {
+          "label": "d",
+          "text": "Có thể nung chảy Bakelite rồi ép lại nhiều lần mà vẫn giữ nguyên mạng liên kết cộng hóa trị.",
+          "isTrue": false
+        }
+      ]
+    },
+    {
+      "id": "p3-q5",
+      "part": 3,
+      "numberLabel": "Phần III • Câu 5",
+      "type": "short_answer",
+      "prompt": "Hỗn hợp hai peptide mạch hở chỉ gồm các gốc Gly và Ala, mỗi phân tử có một đầu amino và một đầu carboxyl. Thủy phân hoàn toàn 9,18 g hỗn hợp trong nước thu 6,00 g glycine và 5,34 g alanine. Tính số gốc amino acid trung bình trên một phân tử peptide theo số phân tử.",
+      "trapHint": "Khối lượng tăng do nước cộng vào mỗi liên kết bị cắt.",
+      "firstStepHint": "Tính tổng mol gốc và tổng mol liên kết peptide.",
+      "explanation": "Có 6/75 + 5,34/89 = 0,14 mol gốc. Lượng nước là (6 + 5,34 − 9,18)/18 = 0,12 mol. Số mol mạch là 0,14 − 0,12 = 0,02 nên trung bình có 0,14/0,02 = 7 gốc.",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "shortAnswerMode": "numeric",
+      "numericTolerance": 0,
+      "unit": "gốc",
+      "formatHint": "Nhập giá trị số theo đơn vị đã cho."
+    },
+    {
+      "id": "p3-q6",
+      "part": 3,
+      "numberLabel": "Phần III • Câu 6",
+      "type": "short_answer",
+      "prompt": "Một lô phế liệu 120 kg chỉ gồm PET và PVC. Phân tích thấy lô chứa 13,632 kg chlorine. Tách hết PVC, thủy phân hoàn toàn PET bằng NaOH dư rồi acid hóa và thu hồi 90% lượng terephthalic acid lí thuyết. Bỏ qua đầu mạch. Tính khối lượng acid khô thu được.",
+      "trapHint": "Hiệu suất thu hồi áp dụng cho acid sau khi quy đổi từ PET.",
+      "firstStepHint": "Từ chlorine tính khối lượng PVC qua mắt xích C₂H₃Cl.",
+      "explanation": "PVC nặng 13,632 × 62,5/35,5 = 24 kg. Còn 96 kg PET ứng với 96/192 = 0,5 kmol mắt xích. Mỗi mắt xích cho một phân tử acid nên thu 0,5 × 166 × 0,90 = 74,7 kg.",
+      "acceptedAnswers": [
+        "74.7"
+      ],
+      "shortAnswerMode": "numeric",
+      "numericTolerance": 0,
+      "unit": "kg",
+      "formatHint": "Nhập giá trị số theo đơn vị đã cho."
+    }
+  ]
+}

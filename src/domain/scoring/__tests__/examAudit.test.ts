@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import mock44 from '../../../../public/data/chem/boss-exams/bac-ninh-2026-mock-44.json'
 import mock02 from '../../../../public/data/chem/boss-exams/bac-ninh-2026-mock-02.json'
 import mock03 from '../../../../public/data/chem/boss-exams/bac-ninh-2026-mock-03.json'
+import mock04 from '../../../../public/data/chem/boss-exams/bac-ninh-2026-mock-04.json'
 import real0304 from '../../../../public/data/chem/boss-exams/bac-ninh-2025-0304.json'
 import type { BossExam, BossQuestion, ShortAnswerQuestion } from '../../schemas'
 import { gradeBossQuestion, summarizeBossRun, type BossAnswer } from '../bossScoring'
@@ -24,10 +25,11 @@ describe('shipped Bac Ninh Boss exams end-to-end audit', () => {
   const fullExam = mock44 as BossExam
   const fullExam2 = mock02 as BossExam
   const fullExam3 = mock03 as BossExam
+  const fullExam4 = mock04 as BossExam
   const officialSample = real0304 as BossExam
 
   it('scores all 44-question mock exams as full 20-point provincial exams', () => {
-    for (const exam of [fullExam, fullExam2, fullExam3]) {
+    for (const exam of [fullExam, fullExam2, fullExam3, fullExam4]) {
       const summary = summarizeBossRun(exam.questions, perfectAnswers(exam), exam.scoring)
       expect(summary.isFull20Scale).toBe(true)
       expect(summary.part1).toEqual({ count: 30, earned: 9, max: 9 })
@@ -98,7 +100,7 @@ describe('shipped Bac Ninh Boss exams end-to-end audit', () => {
     expect(gradeBossQuestion(scrubber, '87', fullExam3.scoring).pointsEarned).toBe(0)
     expect(gradeBossQuestion(nylon, '60', fullExam3.scoring).pointsEarned).toBe(0.5)
 
-    for (const exam of [fullExam, fullExam2, fullExam3, officialSample]) {
+    for (const exam of [fullExam, fullExam2, fullExam3, fullExam4, officialSample]) {
       const ids = exam.questions.map((q) => q.id)
       expect(new Set(ids).size).toBe(ids.length)
       const assigned = exam.bosses.flatMap((b) => b.questionIds)
