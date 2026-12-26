@@ -104,6 +104,11 @@
       "id": "chem12-olympiad-cards",
       "title": "Thẻ Olympic HSG Hóa 12",
       "itemCount": 3
+    },
+    {
+      "id": "chem12-applied-cards",
+      "title": "Phổ IR, Amino acid & Điện hóa ứng dụng",
+      "itemCount": 3
     }
   ],
   "electrochemPacks": [
@@ -132,6 +137,11 @@
     {
       "id": "chem12-olympiad-lechatelier",
       "title": "Cân bằng công nghiệp & phức chất đổi màu",
+      "itemCount": 3
+    },
+    {
+      "id": "chem12-applied-lechatelier",
+      "title": "Cân bằng dung dịch, reforming & ester hóa",
       "itemCount": 3
     }
   ]

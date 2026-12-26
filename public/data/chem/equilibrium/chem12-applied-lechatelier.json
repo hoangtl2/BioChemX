@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-applied-lechatelier",
+  "title": "Cân bằng dung dịch, reforming & ester hóa",
+  "topicTags": [
+    "Cân bằng hóa học"
+  ],
+  "updatedAt": "2026-12-26",
+  "systems": [
+    {
+      "id": "chromate-dichromate",
+      "title": "Cân bằng giữa chromate và dichromate",
+      "equation": "\\ce{2CrO4^2-(aq) + 2H+(aq) <=> Cr2O7^2-(aq) + H2O(l)}",
+      "deltaH": "\\Delta_r H^\\circ < 0",
+      "enthalpyType": "exothermic",
+      "deltaNGas": 0,
+      "timePerTurnSec": 6,
+      "lives": 3,
+      "turns": [
+        {
+          "id": "acid",
+          "stimulus": "Thêm vài giọt HNO₃ để giảm pH.",
+          "direction": "forward",
+          "explanation": "Nồng độ H⁺ tăng, thúc đẩy tạo ion dichromate màu da cam."
+        },
+        {
+          "id": "base",
+          "stimulus": "Thêm NaOH để tăng pH.",
+          "direction": "backward",
+          "explanation": "OH⁻ trung hòa H⁺. Chiều nghịch tạo thêm H⁺ và ion chromate màu vàng."
+        },
+        {
+          "id": "barium",
+          "stimulus": "Thêm Ba(NO₃)₂ để kết tủa BaCrO₄.",
+          "direction": "backward",
+          "explanation": "Kết tủa tách CrO₄²⁻ khỏi dung dịch nên cân bằng dịch chuyển để bù lượng ion này."
+        },
+        {
+          "id": "dichromate",
+          "stimulus": "Hòa tan thêm K₂Cr₂O₇ ở thể tích không đổi.",
+          "direction": "backward",
+          "explanation": "Nồng độ Cr₂O₇²⁻ tăng nên chiều tiêu thụ dichromate được ưu tiên."
+        },
+        {
+          "id": "chromate",
+          "stimulus": "Hòa tan thêm K₂CrO₄ ở thể tích không đổi.",
+          "direction": "forward",
+          "explanation": "Thêm CrO₄²⁻ thúc đẩy phản ứng giữa chromate và H⁺."
+        },
+        {
+          "id": "heat",
+          "stimulus": "Đun nóng, không để nước bay hơi.",
+          "direction": "backward",
+          "explanation": "Chiều nghịch thu nhiệt nên được ưu tiên khi tăng nhiệt độ."
+        },
+        {
+          "id": "cool",
+          "stimulus": "Làm lạnh, giữ dung dịch đồng nhất.",
+          "direction": "forward",
+          "explanation": "Chiều thuận tỏa nhiệt nên tạo thêm dichromate khi làm lạnh."
+        },
+        {
+          "id": "pressure",
+          "stimulus": "Tăng nhẹ áp suất lên dung dịch ở nhiệt độ không đổi.",
+          "direction": "none",
+          "explanation": "Hệ không có chất khí và thể tích dung dịch gần như không đổi."
+        },
+        {
+          "id": "catalyst",
+          "stimulus": "Thêm chất xúc tác không phản ứng với các ion.",
+          "direction": "none",
+          "explanation": "Xúc tác làm tăng tốc độ cả hai chiều và giữ nguyên hằng số cân bằng."
+        },
+        {
+          "id": "salt",
+          "stimulus": "Thêm ít NaCl rắn, bỏ qua hiệu ứng lực ion và thay đổi thể tích.",
+          "direction": "none",
+          "explanation": "Na⁺ và Cl⁻ là các ion trơ trong điều kiện này nên thương số phản ứng không đổi."
+        },
+        {
+          "id": "dilute",
+          "stimulus": "Pha loãng dung dịch bằng nước cất.",
+          "direction": "backward",
+          "explanation": "Khi thể tích tăng gấp đôi, các nồng độ ion giảm một nửa. Thương số phản ứng tăng gấp tám nên hệ chuyển dịch nghịch."
+        },
+        {
+          "id": "remove",
+          "stimulus": "Tách chọn lọc một phần Cr₂O₇²⁻, giữ nguyên pH và thể tích.",
+          "direction": "forward",
+          "explanation": "Nồng độ sản phẩm giảm nên phản ứng thuận tạo thêm dichromate."
+        }
+      ]
+    },
+    {
+      "id": "steam-reforming",
+      "title": "Reforming methane bằng hơi nước",
+      "equation": "\\ce{CH4(g) + H2O(g) <=> CO(g) + 3H2(g)}",
+      "deltaH": "\\Delta_r H^\\circ = +206\\text{ kJ}",
+      "enthalpyType": "endothermic",
+      "deltaNGas": 2,
+      "timePerTurnSec": 6,
+      "lives": 3,
+      "turns": [
+        {
+          "id": "heat",
+          "stimulus": "Tăng nhiệt độ ở áp suất không đổi.",
+          "direction": "forward",
+          "explanation": "Chiều thuận thu nhiệt nên khi đun nóng, hệ tạo thêm CO và H₂."
+        },
+        {
+          "id": "cool",
+          "stimulus": "Giảm nhiệt độ ở áp suất không đổi, giữ nước ở thể khí.",
+          "direction": "backward",
+          "explanation": "Chiều nghịch tỏa nhiệt nên được ưu tiên khi làm lạnh."
+        },
+        {
+          "id": "compress",
+          "stimulus": "Nén hỗn hợp khí đẳng nhiệt.",
+          "direction": "backward",
+          "explanation": "Chiều nghịch làm số mol khí giảm từ 4 xuống 2."
+        },
+        {
+          "id": "expand",
+          "stimulus": "Tăng thể tích bình ở nhiệt độ không đổi.",
+          "direction": "forward",
+          "explanation": "Áp suất giảm ưu tiên chiều tạo nhiều khí hơn, từ 2 mol lên 4 mol."
+        },
+        {
+          "id": "steam",
+          "stimulus": "Bơm hơi nước dư vào bình ở nhiệt độ và thể tích không đổi.",
+          "direction": "forward",
+          "explanation": "Áp suất riêng phần của hơi nước tăng nên hệ tiêu thụ thêm CH₄ và H₂O."
+        },
+        {
+          "id": "remove-h2",
+          "stimulus": "Tách H₂ qua màng ở nhiệt độ và thể tích không đổi.",
+          "direction": "forward",
+          "explanation": "Áp suất riêng phần của H₂ giảm nên phản ứng thuận tạo thêm H₂."
+        },
+        {
+          "id": "nickel",
+          "stimulus": "Thêm xúc tác Ni, giữ nguyên nhiệt độ.",
+          "direction": "none",
+          "explanation": "Ni giúp hệ đạt cân bằng nhanh hơn mà không làm thay đổi thành phần cân bằng."
+        },
+        {
+          "id": "argon-v",
+          "stimulus": "Bơm Ar vào bình ở nhiệt độ và thể tích không đổi.",
+          "direction": "none",
+          "explanation": "Áp suất toàn phần tăng nhưng áp suất riêng phần của từng khí tham gia phản ứng giữ nguyên."
+        },
+        {
+          "id": "argon-p",
+          "stimulus": "Bơm Ar ở nhiệt độ và áp suất toàn phần không đổi.",
+          "direction": "forward",
+          "explanation": "Bình giãn nở làm giảm các áp suất riêng phần. Chiều tạo nhiều mol khí hơn được ưu tiên."
+        },
+        {
+          "id": "co",
+          "stimulus": "Bơm thêm CO ở nhiệt độ và thể tích không đổi.",
+          "direction": "backward",
+          "explanation": "Áp suất riêng phần của CO tăng, thúc đẩy phản ứng giữa CO và H₂."
+        },
+        {
+          "id": "methane",
+          "stimulus": "Bơm thêm CH₄ ở nhiệt độ và thể tích không đổi.",
+          "direction": "forward",
+          "explanation": "Thêm methane làm giảm thương số phản ứng nên hệ chuyển dịch thuận."
+        },
+        {
+          "id": "remove-steam",
+          "stimulus": "Tách bớt hơi nước ở nhiệt độ và thể tích không đổi.",
+          "direction": "backward",
+          "explanation": "Áp suất riêng phần của H₂O giảm nên hệ tạo thêm hơi nước và methane."
+        }
+      ]
+    },
+    {
+      "id": "esterification",
+      "title": "Ester hóa acetic acid bằng ethanol",
+      "equation": "\\ce{CH3COOH(l) + C2H5OH(l) <=> CH3COOC2H5(l) + H2O(l)}",
+      "deltaH": "\\Delta_r H^\\circ \\approx -4\\text{ kJ}",
+      "enthalpyType": "exothermic",
+      "deltaNGas": 0,
+      "timePerTurnSec": 6,
+      "lives": 3,
+      "turns": [
+        {
+          "id": "dry",
+          "stimulus": "Dùng H₂SO₄ đặc để hút nước khỏi hỗn hợp.",
+          "direction": "forward",
+          "explanation": "Hoạt độ của nước giảm nên hệ tạo thêm ester và nước."
+        },
+        {
+          "id": "acid",
+          "stimulus": "Chỉ tăng lượng xúc tác H⁺, không tách nước.",
+          "direction": "none",
+          "explanation": "H⁺ xúc tác cả quá trình ester hóa và thủy phân, giữ nguyên hằng số cân bằng."
+        },
+        {
+          "id": "distill",
+          "stimulus": "Chưng cất tách riêng ester, giữ nhiệt độ phản ứng không đổi.",
+          "direction": "forward",
+          "explanation": "Tách ethyl acetate làm giảm lượng sản phẩm trong pha lỏng nên hệ tạo thêm ester."
+        },
+        {
+          "id": "ethanol",
+          "stimulus": "Thêm dư ethanol khan.",
+          "direction": "forward",
+          "explanation": "Tăng lượng ethanol thúc đẩy chiều tạo ethyl acetate."
+        },
+        {
+          "id": "water",
+          "stimulus": "Thêm nước, giữ hỗn hợp ở một pha lỏng.",
+          "direction": "backward",
+          "explanation": "Nước tham gia thủy phân ester thành acetic acid và ethanol."
+        },
+        {
+          "id": "base",
+          "stimulus": "Thêm ít NaOH vừa đủ trung hòa một phần acetic acid.",
+          "direction": "backward",
+          "explanation": "NaOH tiêu thụ acetic acid và tạo nước. Cả hai thay đổi đều ưu tiên chiều thủy phân."
+        },
+        {
+          "id": "pressure",
+          "stimulus": "Tăng nhẹ áp suất ở nhiệt độ không đổi, giữ hệ ở pha lỏng.",
+          "direction": "none",
+          "explanation": "Các chất đều ở pha lỏng, thể tích thay đổi không đáng kể nên có thể bỏ qua tác động của áp suất."
+        },
+        {
+          "id": "heat",
+          "stimulus": "Tăng nhiệt độ, giữ toàn bộ hỗn hợp ở pha lỏng.",
+          "direction": "backward",
+          "explanation": "Phản ứng thuận tỏa ít nhiệt nên đun nóng làm cân bằng dịch nhẹ theo chiều nghịch."
+        },
+        {
+          "id": "cool",
+          "stimulus": "Giảm nhiệt độ, giữ hỗn hợp lỏng đồng nhất.",
+          "direction": "forward",
+          "explanation": "Làm lạnh ưu tiên chiều ester hóa vì chiều này tỏa nhiệt nhẹ."
+        },
+        {
+          "id": "acetic",
+          "stimulus": "Thêm acetic acid khan.",
+          "direction": "forward",
+          "explanation": "Hệ tiêu thụ thêm acetic acid và ethanol để tạo ester."
+        },
+        {
+          "id": "ester",
+          "stimulus": "Thêm ethyl acetate tinh khiết, giữ hệ một pha.",
+          "direction": "backward",
+          "explanation": "Tăng lượng ester thúc đẩy chiều thủy phân tạo acid và alcohol."
+        },
+        {
+          "id": "remove-ethanol",
+          "stimulus": "Tách chọn lọc một phần ethanol ở nhiệt độ không đổi.",
+          "direction": "backward",
+          "explanation": "Hệ thủy phân một phần ester để bù lượng ethanol đã tách."
+        }
+      ]
+    }
+  ]
+}

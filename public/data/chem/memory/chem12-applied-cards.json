@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-applied-cards",
+  "title": "Phổ IR, Amino acid & Điện hóa ứng dụng",
+  "topicTags": [
+    "Phổ hồng ngoại",
+    "Hợp chất chứa nitrogen",
+    "Điện hóa học"
+  ],
+  "updatedAt": "2026-12-26",
+  "decks": [
+    {
+      "id": "ir-wavenumbers",
+      "title": "Nhận diện nhóm chức qua phổ IR",
+      "topic": "Phổ hồng ngoại",
+      "timeLimitSec": 60,
+      "pairs": [
+        {
+          "id": "ir-wavenumbers-alcohol",
+          "left": {
+            "text": "3200–3600 cm⁻¹"
+          },
+          "right": {
+            "text": "O–H của alcohol, dải rộng"
+          },
+          "fact": "Liên kết hydrogen giữa các phân tử alcohol làm dải hấp thụ O–H rộng ra."
+        },
+        {
+          "id": "ir-wavenumbers-acid",
+          "left": {
+            "text": "2500–3300 cm⁻¹"
+          },
+          "right": {
+            "text": "O–H của carboxylic acid, dải rất rộng"
+          },
+          "fact": "Dải O–H thường phủ cả vùng hấp thụ C–H. Cần tìm thêm dải C=O mạnh."
+        },
+        {
+          "id": "ir-wavenumbers-amine",
+          "left": {
+            "text": "3300–3500 cm⁻¹, hai đỉnh"
+          },
+          "right": {
+            "text": "N–H của amine bậc một"
+          },
+          "fact": "Nhóm NH₂ có hai dao động hóa trị đối xứng và bất đối xứng."
+        },
+        {
+          "id": "ir-wavenumbers-alkane",
+          "left": {
+            "text": "2850–2960 cm⁻¹"
+          },
+          "right": {
+            "text": "C–H của alkane"
+          },
+          "fact": "Liên kết C–H ở nguyên tử carbon lai hóa sp³ thường hấp thụ dưới 3000 cm⁻¹."
+        },
+        {
+          "id": "ir-wavenumbers-alkene",
+          "left": {
+            "text": "1620–1680 cm⁻¹"
+          },
+          "right": {
+            "text": "C=C của alkene"
+          },
+          "fact": "Dải này có thể rất yếu nếu liên kết đôi nằm trong môi trường đối xứng."
+        },
+        {
+          "id": "ir-wavenumbers-aldehyde",
+          "left": {
+            "text": "Khoảng 2720 và 2820 cm⁻¹"
+          },
+          "right": {
+            "text": "C–H của aldehyde, hai đỉnh yếu"
+          },
+          "fact": "Cặp đỉnh đặc trưng của nhóm CHO giúp phân biệt aldehyde với ketone."
+        },
+        {
+          "id": "ir-wavenumbers-ester",
+          "left": {
+            "text": "1735–1750 cm⁻¹"
+          },
+          "right": {
+            "text": "C=O của ester no, mạch hở, đỉnh mạnh"
+          },
+          "fact": "Dải C–O mạnh trong vùng 1000–1300 cm⁻¹ giúp củng cố nhận định về ester."
+        },
+        {
+          "id": "ir-wavenumbers-ketone",
+          "left": {
+            "text": "Khoảng 1715 cm⁻¹"
+          },
+          "right": {
+            "text": "C=O của ketone no, mạch hở, đỉnh mạnh"
+          },
+          "fact": "Vị trí đỉnh C=O còn phụ thuộc vào cấu tạo phân tử. Cần đối chiếu thêm các dải khác."
+        }
+      ]
+    },
+    {
+      "id": "amino-acids-bio",
+      "title": "Amino acid, amine và phản ứng màu của protein",
+      "topic": "Hợp chất chứa nitrogen",
+      "timeLimitSec": 90,
+      "pairs": [
+        {
+          "id": "amino-acids-bio-gly",
+          "left": {
+            "text": "Glycine (Gly)"
+          },
+          "right": {
+            "text": "H₂NCH₂COOH"
+          },
+          "fact": "Glycine có khối lượng mol 75 g/mol và không có nguyên tử carbon bất đối."
+        },
+        {
+          "id": "amino-acids-bio-ala",
+          "left": {
+            "text": "Alanine (Ala)"
+          },
+          "right": {
+            "text": "CH₃CH(NH₂)COOH"
+          },
+          "fact": "Alanine có nhóm thế methyl và khối lượng mol 89 g/mol."
+        },
+        {
+          "id": "amino-acids-bio-val",
+          "left": {
+            "text": "Valine (Val)"
+          },
+          "right": {
+            "text": "(CH₃)₂CHCH(NH₂)COOH"
+          },
+          "fact": "Valine có mạch nhánh và khối lượng mol 117 g/mol."
+        },
+        {
+          "id": "amino-acids-bio-glu",
+          "left": {
+            "text": "Glutamic acid (Glu)"
+          },
+          "right": {
+            "text": "HOOCCH₂CH₂CH(NH₂)COOH"
+          },
+          "fact": "Glutamic acid có hai nhóm carboxyl và khối lượng mol 147 g/mol."
+        },
+        {
+          "id": "amino-acids-bio-lys",
+          "left": {
+            "text": "Lysine (Lys)"
+          },
+          "right": {
+            "text": "H₂N(CH₂)₄CH(NH₂)COOH"
+          },
+          "fact": "Lysine có hai nhóm amino và khối lượng mol 146 g/mol."
+        },
+        {
+          "id": "amino-acids-bio-aniline",
+          "left": {
+            "text": "Aniline"
+          },
+          "right": {
+            "text": "C₆H₅NH₂"
+          },
+          "fact": "Nhóm amino liên kết trực tiếp với vòng benzene. Khối lượng mol của aniline là 93 g/mol."
+        },
+        {
+          "id": "amino-acids-bio-biuret",
+          "left": {
+            "text": "Phản ứng biuret của albumin"
+          },
+          "right": {
+            "text": "Phức chất màu tím",
+            "colorHex": "#8846A3"
+          },
+          "fact": "Trong môi trường kiềm, ion Cu²⁺ tạo phức màu tím với các liên kết peptide của protein."
+        },
+        {
+          "id": "amino-acids-bio-xan",
+          "left": {
+            "text": "Phản ứng xanthoproteic của albumin với HNO₃ đặc"
+          },
+          "right": {
+            "text": "Kết tủa màu vàng",
+            "colorHex": "#F4CE35"
+          },
+          "fact": "HNO₃ đặc nitro hóa vòng thơm của một số gốc amino acid trong albumin, tạo sản phẩm màu vàng."
+        }
+      ]
+    },
+    {
+      "id": "electrochem-benchmarks",
+      "title": "Thế điện cực chuẩn và ứng dụng điện hóa",
+      "topic": "Điện hóa học",
+      "timeLimitSec": 90,
+      "pairs": [
+        {
+          "id": "electrochem-benchmarks-zn",
+          "left": {
+            "text": "Gắn Zn vào vỏ tàu thép"
+          },
+          "right": {
+            "text": "Zn làm anode hi sinh"
+          },
+          "fact": "E°(Zn²⁺/Zn) ≈ −0,76 V, thấp hơn E°(Fe²⁺/Fe). Zn bị oxi hóa trước, bảo vệ thép."
+        },
+        {
+          "id": "electrochem-benchmarks-cu",
+          "left": {
+            "text": "Cu trong HCl loãng, không có O₂"
+          },
+          "right": {
+            "text": "Không giải phóng H₂"
+          },
+          "fact": "E°(Cu²⁺/Cu) ≈ +0,34 V, cao hơn E°(H⁺/H₂) = 0 V nên H⁺ không oxi hóa được Cu trong điều kiện này."
+        },
+        {
+          "id": "electrochem-benchmarks-ag",
+          "left": {
+            "text": "Ag⁺ + e⁻ → Ag"
+          },
+          "right": {
+            "text": "E° ≈ +0,80 V"
+          },
+          "fact": "Thế điện cực chuẩn của cặp Ag⁺/Ag cao hơn của cặp Cu²⁺/Cu nên Cu có thể khử Ag⁺ thành Ag."
+        },
+        {
+          "id": "electrochem-benchmarks-divided",
+          "left": {
+            "text": "Điện phân dung dịch NaCl bão hòa có màng ngăn"
+          },
+          "right": {
+            "text": "Thu riêng Cl₂, H₂ và dung dịch NaOH"
+          },
+          "fact": "Màng ngăn hạn chế Cl₂ từ anode tiếp xúc với OH⁻ tạo ra ở cathode."
+        },
+        {
+          "id": "electrochem-benchmarks-mixed",
+          "left": {
+            "text": "Điện phân dung dịch NaCl lạnh, không có màng ngăn"
+          },
+          "right": {
+            "text": "Tạo nước Javel chứa NaClO"
+          },
+          "fact": "Cl₂ phản ứng với NaOH loãng, lạnh tạo NaCl, NaClO và nước."
+        },
+        {
+          "id": "electrochem-benchmarks-al",
+          "left": {
+            "text": "Điện phân Al₂O₃ hòa tan trong cryolite nóng chảy"
+          },
+          "right": {
+            "text": "Thu Al lỏng ở cathode"
+          },
+          "fact": "Cryolite giúp hạ nhiệt độ nóng chảy của hỗn hợp và tăng độ dẫn điện."
+        },
+        {
+          "id": "electrochem-benchmarks-refine",
+          "left": {
+            "text": "Tinh luyện Cu bằng điện phân"
+          },
+          "right": {
+            "text": "Anode bằng Cu thô, cathode bằng Cu tinh khiết"
+          },
+          "fact": "Cu ở anode bị oxi hóa thành Cu²⁺. Tại cathode, Cu²⁺ nhận electron tạo Cu."
+        },
+        {
+          "id": "electrochem-benchmarks-fuel",
+          "left": {
+            "text": "Pin nhiên liệu H₂–O₂"
+          },
+          "right": {
+            "text": "2H₂ + O₂ → 2H₂O"
+          },
+          "fact": "H₂ bị oxi hóa ở anode, O₂ bị khử ở cathode. Pin chuyển hóa năng lượng hóa học thành điện năng."
+        }
+      ]
+    }
+  ]
+}

@@ -230,3 +230,10 @@ git merge --ff-only overnight/2026-12-26-pack-expansion && git push origin main
   - Added regression tests in `src/games/chem/electrochem/ElectrochemGame.test.tsx` (verifying `Ag (anode tan)` dynamic label, `Ag tan` / `Ag bám` live solve, and applied Galvani voltages `3.155 V`, `2.016 V`, `0.637 V`) and `src/games/chem/domino/DominoGame.test.tsx` (auditing all 5 applied chains & mhchem formulas) -> **66/66 tests passing across 11 files**.
   - Full Python + XML + KaTeX/mhchem audit passed 100% (`0` errors, `18` valid SVGs `< 15 KB`), `validate:data`, `typecheck`, `test`, `build` all green, `/tmp` cleaned.
   - **Cycle 2 Totals:** Boss **4 exams / 152q** · Detective **4 packs / 24** · Impostor **4 packs / 24** · Domino **4 packs / 20** · Memory **3 packs / 8 decks (64 pairs)** · Electrochem **3 packs / 24** · Equilibrium **2 packs / 8 systems (96 turns)** · **18 SVGs**.
+- **Cycle 3 · Round 1 — Applied Equilibrium (+3 systems -> 11 / 132 turns) & Applied Memory (+3 decks -> 11 / 88 pairs) (`original-hsg-creative` | `dual-ai`):**
+  - Created `public/data/chem/equilibrium/chem12-applied-lechatelier.json` (+3 systems × 12 turns = +36 turns -> **11 total systems / 132 turns**: `chromate-dichromate` aqueous pH & 8× dilution shift, `steam-reforming` `CH₄ + H₂O ⇌ CO + 3H₂` `Δn=+2`, and `esterification` `CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O`).
+  - Created `public/data/chem/memory/chem12-applied-cards.json` (+3 decks × 8 pairs = +24 pairs -> **11 total decks / 88 pairs**: IR wavenumbers, Amino acids/amines/protein color tests, and Electrochem/industrial benchmarks).
+  - Updated `src/games/shared/memory/MemoryGame.test.tsx` to cover all 4 packs / 11 decks (`66/66` tests passing).
+  - **`human-review-flags` (Cycle 3 R1):**
+    1. `equilibrium/chem12-applied-lechatelier.json` `esterification`: uses `ΔrH° ≈ −4 kJ` (slightly exothermic liquid-phase esterification); some textbooks treat ethyl acetate esterification as nearly thermoneutral (`ΔH ≈ 0`).
+    2. `equilibrium/chem12-applied-lechatelier.json` `chromate-dichromate` (`dilute` turn): doubling volume raises `Q = [Cr₂O₇²⁻]/([CrO₄²⁻]²[H⁺]²)` by `2³ = 8×`, shifting backward toward yellow `CrO₄²⁻`.
