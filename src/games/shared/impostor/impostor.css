@@ -90,3 +90,31 @@
   .examiner input::before { transition: transform 180ms ease-out }
 }
 .examiner :is(.mark-bar h1, .case-grid strong, .fixes button) { max-width: 100%; overflow-x: auto }
+
+.exam-stamp {
+  justify-self: start;
+  margin: 5px;
+  padding: 4px 12px;
+  font-weight: 800;
+  color: color-mix(in srgb, var(--accent-danger) 72%, var(--text-primary));
+  border: 4px double currentColor;
+  border-radius: 8px;
+  transform: rotate(-3deg);
+}
+.examiner .step-line:is([aria-expanded=true], :focus-visible, :enabled:hover) {
+  border-color: var(--accent-danger);
+  box-shadow: inset 4px 0 var(--accent-danger), 0 0 12px color-mix(in srgb, var(--accent-danger) 26%, transparent);
+}
+.exam-urgent { padding: 4px 8px; border-radius: 10px; background: var(--accent-danger-soft) }
+@media (prefers-reduced-motion: no-preference) {
+  .exam-stamp { animation: exam-impact 260ms ease-out }
+  .exam-urgent { animation: exam-count 1s ease-in-out infinite }
+}
+@keyframes exam-impact {
+  from { transform: translateY(-10px) scale(1.12) rotate(-8deg); opacity: 0 }
+  55% { transform: scale(.91) rotate(-2deg) }
+  80% { transform: scale(1.04) rotate(-4deg) }
+}
+@keyframes exam-count {
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-danger) 30%, transparent) }
+}

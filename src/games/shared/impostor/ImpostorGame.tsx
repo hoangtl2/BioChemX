@@ -1,3 +1,4 @@
+import { CelebrationBurst } from '../../../components/CelebrationBurst'
 import { useEffect, useState } from 'react'
 import { ArrowLeft, FilePenLine } from 'lucide-react'
 import { ChemText, renderChemInline } from '../../../components/ChemText'
@@ -157,7 +158,8 @@ function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) 
   }
 
   if (outcome) return <section className="examiner">
-    <div className="panel mark-bar">
+    <div className="panel mark-bar burst-host">
+      {caught === errors.length && score === 100 && <CelebrationBurst/>}
       <div><span>{renderChemInline(item.title)}</span><h1>{outcome}</h1></div>
       <strong className="font-lab-mono">{score} / 100</strong>
     </div>
@@ -186,7 +188,7 @@ function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) 
       <span>Lỗi đã bắt <b>{caught} / {errors.length}</b></span>
       <span>Lượt nhầm <b>{strikes} / {rules.maxStrikes}</b></span>
       {untimed ? <span className="topic">Ôn thong thả</span> :
-        <strong role="timer" className={'font-lab-mono ' + (remaining < 15 ? 'red-ink' : '')}>{remaining} giây</strong>}
+        <strong role="timer" className={'font-lab-mono ' + (remaining <= 15 ? 'red-ink exam-urgent' : '')}>{remaining} giây</strong>}
     </div>
     <div className="panel">
       <h2>Đề bài</h2>
@@ -217,6 +219,7 @@ function Exam({ subject, packId, item, untimed, back, retry, next }: ExamProps) 
             <ChemText text={step.correctStatement!}/><ChemText text={step.errorReason!}/>
           </aside> : <small className="green-ink">Đã kiểm tra · Bước đúng</small>)}
           {editing && <div className="fixes">
+            <span className="exam-stamp">Bắt trúng lỗi!</span>
             <b>Chọn cách sửa</b>
             {step.fixOptions?.map((option, index) => <button key={index} onClick={() => {
               if (!inTime()) return

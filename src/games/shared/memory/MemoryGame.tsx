@@ -1,3 +1,4 @@
+import { CelebrationBurst } from '../../../components/CelebrationBurst'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Check, Timer, Trophy, Zap } from 'lucide-react'
 import { ChemText } from '../../../components/ChemText'
@@ -171,10 +172,16 @@ function Round({ pack, deck, count, back }: Selection & { count: number; back: (
       <strong>{deck.title}</strong>
     </div>
     <div className="memory-stats">
-      <span><Timer size={18}/>{seconds} giây</span>
-      <span>{moves} lượt</span><span>Chuỗi {combo}</span><span>{matched.length}/{count} cặp</span>
+      <span className={seconds <= 15 ? 'memory-warning' : undefined}><Timer size={18}/>{seconds} giây</span>
+      <span>{moves} lượt</span>
+      {combo >= 2 ? <span key={combo} className="memory-combo">Combo ×{combo}</span> : <span>Chuỗi {combo}</span>}
+      <span>{matched.length}/{count} cặp</span>
     </div>
-    {done ? <div className="memory-result" role="status">
+    {!done && <div aria-hidden="true" className={seconds <= 15 ? 'memory-clock memory-warning' : 'memory-clock'}>
+      <div style={{ transform: `scaleX(${seconds / limit})` }}/>
+    </div>}
+    {done ? <div className="memory-result burst-host" role="status">
+      {won && score === 100 && <CelebrationBurst/>}
       <Trophy/><h2>{won ? 'Đã ghép đủ cặp!' : 'Hết giờ!'}</h2>
       <strong>{score}/100 điểm</strong>
       {saveFailed && <p>Không thể lưu đầy đủ tiến độ.</p>}

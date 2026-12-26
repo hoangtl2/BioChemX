@@ -35,10 +35,8 @@
 .dm-error { background: var(--accent-danger-soft) }
 .dm-error svg { color: var(--accent-danger) }
 .dm-result { display: grid; justify-items: center; gap: .75rem }
-.dm-result svg { width: 40px; height: 40px; color: var(--accent-amber) }
-@media (prefers-reduced-motion: no-preference) {
-  .dm-error svg { animation: dm-shake 260ms ease-in-out }
-}
+.dm-result svg:not(.celebration-burst) { width: 40px; height: 40px; color: var(--accent-amber) }
+
 @keyframes dm-shake {
   20%,60% { transform: translateX(-4px) rotate(-12deg) }
   40%,80% { transform: translateX(4px) rotate(12deg) }
@@ -79,4 +77,28 @@
 .dm-key { color: var(--text-secondary); font-size: .8125rem; font-weight: 500 }
 @media (hover: none), (max-width: 640px) {
   .dm-key { display: none }
+}
+
+.dm-medal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--accent-amber);
+  border-radius: 999px;
+  font-weight: 700;
+}
+.dm-result .dm-medal svg { width: 22px; height: 22px }
+.dm-error svg { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 50% }
+.dm-error { gap: 1rem }
+@media (prefers-reduced-motion: no-preference) {
+  .dm-link[data-linked=true] { animation: dm-spark 420ms ease-out }
+  .dm-error svg { animation: dm-shake 260ms ease-in-out, dm-ring 360ms ease-out }
+}
+@keyframes dm-spark {
+  30% { color: var(--accent-amber); box-shadow: 0 0 16px 3px var(--accent-amber); transform: scale(1.06) }
+}
+@keyframes dm-ring {
+  40% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent-danger) 32%, transparent) }
 }

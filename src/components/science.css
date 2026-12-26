@@ -44,3 +44,23 @@
 .science-reference { width: min(68ch, 94vw); padding: 0 1.25rem 1.5rem }
 .science-reference h2 { font-size: 1.25rem; margin-bottom: 1rem }
 .science-reference ul { margin: 1rem 0 0 1.25rem; list-style: disc; color: var(--text-secondary) }
+
+.burst-host { position: relative }
+svg.celebration-burst {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100%, 280px);
+  height: 100%;
+  pointer-events: none;
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  svg.celebration-burst { display: block }
+  .celebration-ray { animation: celebration-flight 720ms cubic-bezier(.22,1,.36,1) both }
+}
+@keyframes celebration-flight {
+  from { transform: scale(.24); opacity: 0 }
+  22% { opacity: 1 }
+  to { transform: scale(1.06); opacity: 0 }
+}

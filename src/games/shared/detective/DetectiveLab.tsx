@@ -1,3 +1,4 @@
+import { CelebrationBurst } from '../../../components/CelebrationBurst'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Activity, ArrowLeft, ArrowRight, ChartNoAxesColumn, Check, FlaskRound, Lightbulb, Microscope, TestTubes } from 'lucide-react'
 import { ChemText, renderChemInline } from '../../../components/ChemText'
@@ -146,7 +147,8 @@ function Investigation({pack,index,back,next}: Session) {
       {balance}
       {!finished && <button className="primary" onClick={() => choose(true)}>Chốt danh tính chất</button>}
     </div>
-    {finished ? <section className="panel dl-stack" aria-live="polite">
+    {finished ? <section className="panel dl-stack burst-host" aria-live="polite">
+      {won && budget === 100 && <CelebrationBurst/>}
       <h2>{won ? 'Chính xác!' : 'Đã hết vốn · Cùng xem lời giải'}</h2>
       <strong className="dl-mass font-lab-mono">{budget} điểm · Hạng {calculateDetectiveRank(budget)}</strong>
       <h2>{renderChemInline(sample.name)}</h2>
