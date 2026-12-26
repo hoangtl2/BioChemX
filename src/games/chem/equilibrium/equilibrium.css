@@ -69,3 +69,27 @@
 .eq-packs button { padding:8px 16px; border:1px solid var(--border-strong); background:var(--bg-surface) }
 .eq-packs button:hover { border-color:var(--accent-primary) }
 .eq-packs button[aria-pressed=true] { background:var(--subject-chem-soft); color:var(--accent-primary); border-color:currentColor }
+
+.eq-reactor[data-tint=rose] { --chamber: #ee527e }
+.eq-reactor[data-tint=cobalt] { --chamber: #0875dd }
+.eq-reactor[data-tint=brown] { --chamber: #994507 }
+.eq-reactor[data-tint=pale] { --chamber: #ffda84 }
+.eq-reactor[data-tint=warm] { --chamber: #ef920a }
+.eq-reactor[data-tint=cool] { --chamber: #12afc5 }
+.eq-reactor {
+  background-image: radial-gradient(ellipse at center, color-mix(in srgb, var(--chamber, transparent) 16%, transparent), transparent 72%);
+}
+.eq-gauge {
+  max-width: 100%; color: var(--text-primary);
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--chamber, transparent) 25%, transparent), transparent 72%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eq-tremble { transform-origin: 80px 71px; animation: eq-tremble 1.6s ease-in-out infinite }
+}
+@keyframes eq-tremble {
+  6% { transform: rotate(3deg) }
+  13% { transform: rotate(-2deg) }
+  20% { transform: rotate(1deg) }
+  27% { transform: rotate(-.5deg) }
+  34%, 100% { transform: rotate(0) }
+}

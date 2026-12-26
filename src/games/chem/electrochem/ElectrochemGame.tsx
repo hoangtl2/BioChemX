@@ -1,3 +1,4 @@
+import { CelebrationBurst } from '../../../components/CelebrationBurst'
 import { useEffect, useState } from 'react'
 import { renderChemInline } from '../../../components/ChemText'
 import type { PackEntry, ElectrochemPack } from '../../../domain/schemas'
@@ -145,7 +146,7 @@ function Experiment({ active, item, save }: { active: boolean; item: Item; save:
       </fieldset>
       <div aria-live="polite">
         {!!issues.length && <p className="ec-error">{item.mode === 'galvani' ? 'Ngắn mạch!' : 'Sai thứ tự phóng điện!'} Kiểm tra lại {issues.join(', ')}.</p>}
-        {solved && <p className="ec-ok"><strong>Chính xác · {points(mistakes)} điểm</strong><br/>{item.explanation}</p>}
+        {solved && <p className="ec-ok">{points(mistakes) === 100 && <CelebrationBurst/>}<strong>Chính xác · {points(mistakes)} điểm</strong><br/>{item.explanation}</p>}
       </div>
       <button className="ec-check" onClick={() => {
         if (!solved) return check()

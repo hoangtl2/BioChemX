@@ -19,7 +19,7 @@
   background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:20px }
 .ec article > div,.ec fieldset { min-width:0 }
 .ec p { margin:.6rem 0; line-height:1.6 }
-.ec svg { width:100%; margin-top:1rem; background:radial-gradient(var(--border-subtle) 1px,transparent 1px) 0 0/16px 16px; border-radius:14px }
+.ec svg[role=img] { width:100%; margin-top:1rem; background:radial-gradient(var(--border-subtle) 1px,transparent 1px) 0 0/16px 16px; border-radius:14px }
 .ec text { stroke:none; fill:var(--text-primary); font-size:17px; font-weight:600 }
 .ec fieldset,.ec label { display:grid; gap:.5rem; grid-template-columns:minmax(0,1fr) }
 .ec label { gap:.2rem }
@@ -34,10 +34,8 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   .ec-flow { animation:ec-current 720ms linear infinite }
-  .ec-bubble { animation:ec-rise 2s linear infinite }
 }
 @keyframes ec-current { to { stroke-dashoffset:-24 } }
-@keyframes ec-rise { to { transform:translateY(-42px); opacity:0 } }
 
 .ec { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
 .ec :is(input, table, .ec-ok strong), .ec svg > text:first-of-type { font-family: "JetBrains Mono", monospace }
@@ -66,3 +64,21 @@
 
 .ec-packs { display:flex; flex-wrap:wrap; gap:8px; }
 .ec-packs button { border-radius:999px; overflow-wrap:anywhere; font-weight:600 }
+
+.ec-ok { position: relative }
+.ec-electrons { stroke-dasharray: .1 29.9 }
+.ec-halo { transform-origin: 304px 44px; opacity: .32 }
+@media (prefers-reduced-motion: no-preference) {
+  .ec-electrons { animation: ec-electron 360ms linear infinite }
+  .ec-halo { animation: ec-radiance 1.2s ease-in-out infinite alternate }
+  .ec-bubble { cy: 0; animation: ec-rise 1.92s linear infinite }
+  .ec-plating { transform-origin: 0 247px; animation: ec-deposit 1.4s ease-out both }
+}
+@keyframes ec-electron { to { stroke-dashoffset: -30 } }
+@keyframes ec-radiance { to { opacity: .55; transform: scale(1.2) } }
+@keyframes ec-rise {
+  from { opacity: 0; transform: scale(.5) }
+  15%, 80% { opacity: .9 }
+  to { opacity: 0; transform: translateY(-60px) scale(1.15) }
+}
+@keyframes ec-deposit { from { transform: scale(.7,.06); opacity: .5 } }

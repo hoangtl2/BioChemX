@@ -1,3 +1,4 @@
+import { CelebrationBurst } from '../../../components/CelebrationBurst'
 import { useEffect, useRef, useState } from 'react'
 import { Heart } from 'lucide-react'
 import { renderChemInline } from '../../../components/ChemText'
@@ -95,6 +96,18 @@ export default function EquilibriumGame() {
 
 type Props = { system: EquilibriumSystem; slow: boolean; save: (score: number) => void; exit: () => void }
 
+function chamberTint(system: string, shift: Direction | undefined, stimulus = '') {
+  if (system === 'cobalt-complex') {
+    return shift === 'forward' ? 'cobalt' : shift === 'backward' ? 'rose' : 'neutral'
+  }
+  if (system === 'n2o4-no2' || system === 'nitrogen-dioxide') {
+    return shift === 'forward' ? 'brown' : shift === 'backward' ? 'pale' : 'neutral'
+  }
+  if (['heat', 'heat-remove', 'compress'].includes(stimulus)) return 'warm'
+  if (['cool', 'cool-compress', 'expand', 'double'].includes(stimulus)) return 'cool'
+  return 'neutral'
+}
+
 function Reactor({ system, slow, save, exit }: Props) {
   const [index, advance] = useState(0)
   const [lives, setLives] = useState<number>(system.lives)
@@ -104,6 +117,9 @@ function Reactor({ system, slow, save, exit }: Props) {
   const total = system.turns.length
   const done = !turn || (!lives && !feedback)
   const score = (remaining: number) => Math.round(100 * (total - system.lives + remaining) / total)
+  // Only reveal the chemical shift once the learner has answered.
+  const shift = system.turns[feedback ? index : index - 1]?.direction
+  const tint = chamberTint(system.id, shift, turn?.id)
   const panel = useRef<HTMLDivElement>(null)
   useEffect(() => { panel.current?.focus() }, [index, feedback])
 
@@ -126,7 +142,7 @@ function Reactor({ system, slow, save, exit }: Props) {
     }
   }
 
-  return <div className="panel eq-reactor" ref={panel} tabIndex={-1} onKeyDown={e => {
+  return <div className="panel eq-reactor" data-tint={tint} ref={panel} tabIndex={-1} onKeyDown={e => {
     if (feedback && e.key === 'Enter' && !e.repeat && e.target === e.currentTarget) next()
   }}>
     <div className="eq-status">
@@ -136,8 +152,8 @@ function Reactor({ system, slow, save, exit }: Props) {
       <span>Chuỗi đúng · {combo}</span>
     </div>
     <Reaction system={system}/>
-    {done ? <h2 role="status">{lives ? 'Lò ổn định · ' + score(lives) + '/100 điểm' : 'Lò mất ổn định'}</h2> : <>
-      <ReactorGauge lives={lives} stimulus={turn.id}/>
+    {done ? <h2 role="status">{score(lives) === 100 && <CelebrationBurst/>}{lives ? 'Lò ổn định · ' + score(lives) + '/100 điểm' : 'Lò mất ổn định'}</h2> : <>
+      <ReactorGauge lives={lives} stimulus={turn.id} active={!feedback}/>
       <h2 aria-live="polite">{turn.stimulus}</h2>
       {feedback ? <div className="eq-feedback" role="status">
         <strong>{feedback} · {labels[turn.direction]}</strong>
