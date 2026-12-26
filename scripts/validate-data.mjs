@@ -116,20 +116,23 @@ function electrochem(data) {
         c.id + ': sai chiều electron hoặc cầu muối')
       continue
     }
-    check(c.mode === 'electrolysis' && text(c.electrolyte) && ['inert','active_cu'].includes(c.electrodeType),
+    check(c.mode === 'electrolysis' && text(c.electrolyte) && ['inert','active_cu','active_ag'].includes(c.electrodeType),
       c.id + ': sai loại bình')
     const water = '\\ce{H2O}'
-    const copper = '\\ce{Cu (anode tan)}'
+    const activeAnodes = { active_cu: '\\ce{Cu (anode tan)}', active_ag: '\\ce{Ag (anode tan)}' }
+    const activeSpecies = activeAnodes[c.electrodeType]
     const priorities = {
       cathode: ['\\ce{Ag+}', '\\ce{Cu^2+}', water],
-      anode: [copper, '\\ce{Cl-}', water],
+      anode: [activeAnodes.active_cu, activeAnodes.active_ag, '\\ce{I-}', '\\ce{Br-}', '\\ce{Cl-}', water],
     }
     for (const side of ['anode', 'cathode']) {
       const choices = c[side + 'Candidates']
       const order = c[side + 'Order']
-      const active = side === 'anode' && c.electrodeType === 'active_cu'
+      const isActive = side === 'anode' && Boolean(activeSpecies)
       check(Array.isArray(choices) && choices.every(text) && new Set(choices).size === choices.length
-        && choices.includes(active ? copper : water) && choices.includes(copper) === active, c.id + ': sai lựa chọn ' + side)
+        && choices.includes(isActive ? activeSpecies : water)
+        && Object.values(activeAnodes).every(sp => choices.includes(sp) === (isActive && sp === activeSpecies)),
+        c.id + ': sai lựa chọn ' + side)
       const expected = priorities[side].filter(x => choices.includes(x))
       check(Array.isArray(order) && order.length === expected.length && expected.every((x,i) => order[i] === x),
         c.id + ': sai thứ tự ' + side)

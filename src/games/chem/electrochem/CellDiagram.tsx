@@ -22,11 +22,13 @@ export function CellDiagram({ item, answer, solved }: { item: Item; answer: Answ
   const wire = 'M76 143V44H344V143'
   const right = answer.electrons === 'anode_to_cathode'
   const positiveRight = answer.ions === 'to_cathode'
-  const active = !pin && item.electrodeType === 'active_cu'
+  const activeMetal = pin ? '' : item.electrodeType === 'active_cu' ? 'Cu' : item.electrodeType === 'active_ag' ? 'Ag' : ''
+  const active = Boolean(activeMetal)
   const gradient = useId()
   const anode = pin ? '' : species(item.anodeOrder[0])
   const cathode = pin ? '' : species(item.cathodeOrder[0])
   const chlorine = anode === 'Cl-' || anode === 'Cl2'
+  const halideMembrane = chlorine || anode === 'I-' || anode === 'Br-'
   const anodeGas = active ? undefined : gases[anode] ?? (chlorine ? 'Cl₂' : ['H2O', 'OH-'].includes(anode) ? 'O₂' : undefined)
   const cathodeGas = gases[cathode] ?? (['H2O', 'H+'].includes(cathode) ? 'H₂' : undefined)
   const metal = !cathodeGas && cathode.match(/^([A-Z][a-z]?)(?:\d*\+|\(s\))?$/)?.[1]
@@ -78,8 +80,8 @@ export function CellDiagram({ item, answer, solved }: { item: Item; answer: Answ
           <rect className="ec-plating" x="-17" y="186" width="34" height="66" rx="5"
             fill={`url(#${gradient})`} strokeWidth="1.5"/>
         </>}
-        <text y="306">{pin ? pair ? pair.metal : '?' : !solved ? active ? 'Cu' : 'Than chì' :
-          gas || (i && metal ? metal + ' bám' : !i && active ? 'Cu tan' : '')}</text>
+        <text y="306">{pin ? pair ? pair.metal : '?' : !solved ? activeMetal || 'Than chì' :
+          gas || (i && metal ? metal + ' bám' : !i && activeMetal ? activeMetal + ' tan' : !i && anode === 'I-' ? 'I₂' : '')}</text>
       </g>
     })}
     {pin ? <>
@@ -94,7 +96,7 @@ export function CellDiagram({ item, answer, solved }: { item: Item; answer: Answ
       <text x="210" y="226">{item.saltBridge.anion}{answer.ions && (positiveRight ? ' ←' : ' →')}</text>
     </> : <>
       <text x="210" y="169">{item.electrolyte}</text>
-      {chlorine && <><path d="M210 180V280" strokeDasharray="4 5"/><text x="210" y="306">Màng ngăn</text></>}
+      {halideMembrane && <><path d="M210 180V280" strokeDasharray="4 5"/><text x="210" y="306">Màng ngăn</text></>}
     </>}
   </svg>
 }

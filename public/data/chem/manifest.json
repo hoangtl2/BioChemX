@@ -82,6 +82,11 @@
       "id": "chem12-olympiad-chains",
       "title": "Năm chuỗi chuyển hóa Olympic HSG Hóa 12",
       "itemCount": 5
+    },
+    {
+      "id": "chem12-applied-chains",
+      "title": "Chuỗi tổng hợp dược phẩm, polymer & phức chất",
+      "itemCount": 5
     }
   ],
   "memoryPacks": [
@@ -110,6 +115,11 @@
     {
       "id": "chem12-olympiad-cells",
       "title": "Pin điện & điện phân nâng cao Olympic",
+      "itemCount": 6
+    },
+    {
+      "id": "chem12-applied-cells",
+      "title": "Pin điện năng cao & Điện phân ứng dụng",
       "itemCount": 6
     }
   ],

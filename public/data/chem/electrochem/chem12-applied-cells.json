@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "id": "chem12-applied-cells",
+  "title": "Pin điện năng cao & Điện phân ứng dụng",
+  "subject": "chem",
+  "topicTags": [
+    "Điện hóa"
+  ],
+  "updatedAt": "2026-12-26",
+  "standardPotentials": [
+    {
+      "couple": "Mg²⁺/Mg",
+      "e0": -2.356
+    },
+    {
+      "couple": "Al³⁺/Al",
+      "e0": -1.676
+    },
+    {
+      "couple": "Zn²⁺/Zn",
+      "e0": -0.763
+    },
+    {
+      "couple": "Fe²⁺/Fe",
+      "e0": -0.44
+    },
+    {
+      "couple": "Ni²⁺/Ni",
+      "e0": -0.257
+    },
+    {
+      "couple": "Pb²⁺/Pb",
+      "e0": -0.126
+    },
+    {
+      "couple": "2H⁺/H₂",
+      "e0": 0
+    },
+    {
+      "couple": "Cu²⁺/Cu",
+      "e0": 0.34
+    },
+    {
+      "couple": "Fe³⁺/Fe²⁺",
+      "e0": 0.771
+    },
+    {
+      "couple": "Ag⁺/Ag",
+      "e0": 0.799
+    },
+    {
+      "couple": "Au³⁺/Au",
+      "e0": 1.52
+    }
+  ],
+  "cases": [
+    {
+      "id": "mg-ag",
+      "title": "Pin Mg–Ag có suất điện động lớn",
+      "prompt": "Ghép hai bán pin chuẩn Mg²⁺/Mg và Ag⁺/Ag bằng cầu muối KNO₃. Đặt anode bên trái, xác định chiều chuyển động của electron, K⁺ và tính suất điện động chuẩn.",
+      "mode": "galvani",
+      "couples": [
+        {
+          "id": "ag",
+          "metal": "Ag",
+          "couple": "Ag⁺/Ag",
+          "e0": 0.799
+        },
+        {
+          "id": "mg",
+          "metal": "Mg",
+          "couple": "Mg²⁺/Mg",
+          "e0": -2.356
+        }
+      ],
+      "saltBridge": {
+        "cation": "K⁺",
+        "anion": "NO₃⁻"
+      },
+      "targetAnodeId": "mg",
+      "targetCathodeId": "ag",
+      "targetElectronDir": "left_to_right",
+      "targetVoltage": 3.155,
+      "explanation": "Mg nhường hai electron cho hai ion Ag⁺ qua mạch ngoài. NO₃⁻ đi về phía Mg, K⁺ đi về phía Ag. Khi cân bằng electron, không nhân thế điện cực với hệ số phản ứng. E°pin = 0,799 − (−2,356) = 3,155 V."
+    },
+    {
+      "id": "al-cu",
+      "title": "Ăn mòn điện hóa trong pin Al–Cu",
+      "prompt": "Bỏ qua màng oxide trên Al. Ở điều kiện chuẩn, điện cực nào bị ăn mòn? Đặt điện cực đó bên trái, xác định chiều electron, chiều di chuyển của K⁺ và tính E°pin.",
+      "mode": "galvani",
+      "couples": [
+        {
+          "id": "al",
+          "metal": "Al",
+          "couple": "Al³⁺/Al",
+          "e0": -1.676
+        },
+        {
+          "id": "cu",
+          "metal": "Cu",
+          "couple": "Cu²⁺/Cu",
+          "e0": 0.34
+        }
+      ],
+      "saltBridge": {
+        "cation": "K⁺",
+        "anion": "NO₃⁻"
+      },
+      "targetAnodeId": "al",
+      "targetCathodeId": "cu",
+      "targetElectronDir": "left_to_right",
+      "targetVoltage": 2.016,
+      "explanation": "Al có thế khử chuẩn thấp hơn nên bị oxi hóa. Electron đi từ Al sang Cu. Cứ 2 mol Al tan thì 3 mol Cu²⁺ bị khử. NO₃⁻ về phía Al, K⁺ về phía Cu. E°pin = 0,340 − (−1,676) = 2,016 V."
+    },
+    {
+      "id": "zn-pb",
+      "title": "Bảo vệ chì bằng anode hi sinh",
+      "prompt": "Dùng pin chuẩn Zn–Pb để mô hình hóa sự bảo vệ chì. Đặt anode hi sinh bên trái. Xác định chiều electron, chiều di chuyển của K⁺ và suất điện động chuẩn.",
+      "mode": "galvani",
+      "couples": [
+        {
+          "id": "pb",
+          "metal": "Pb",
+          "couple": "Pb²⁺/Pb",
+          "e0": -0.126
+        },
+        {
+          "id": "zn",
+          "metal": "Zn",
+          "couple": "Zn²⁺/Zn",
+          "e0": -0.763
+        }
+      ],
+      "saltBridge": {
+        "cation": "K⁺",
+        "anion": "NO₃⁻"
+      },
+      "targetAnodeId": "zn",
+      "targetCathodeId": "pb",
+      "targetElectronDir": "left_to_right",
+      "targetVoltage": 0.637,
+      "explanation": "Zn tan thành Zn²⁺, cung cấp electron cho điện cực Pb. Tại đây Pb²⁺ nhận electron tạo Pb. NO₃⁻ đi về phía Zn, K⁺ đi về phía Pb. E°pin = −0,126 − (−0,763) = 0,637 V."
+    },
+    {
+      "id": "na2so4-inert",
+      "title": "Điện phân nước trong dung dịch Na₂SO₄",
+      "mode": "electrolysis",
+      "electrolyte": "Na₂SO₄(aq)",
+      "electrodeType": "inert",
+      "prompt": "Điện phân dung dịch Na₂SO₄ loãng bằng hai điện cực than chì trơ, không có màng ngăn. Chọn các chất phóng điện ở mỗi cực.",
+      "cathodeCandidates": [
+        "\\ce{Na+}",
+        "\\ce{H2O}"
+      ],
+      "cathodeOrder": [
+        "\\ce{H2O}"
+      ],
+      "anodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{SO4^2-}"
+      ],
+      "anodeOrder": [
+        "\\ce{H2O}"
+      ],
+      "productQuestion": {
+        "prompt": "Ở cùng nhiệt độ và áp suất, tỉ lệ thể tích khí ở cathode và anode cùng pH sau khi khuấy đều là bao nhiêu?",
+        "options": [
+          "1 : 2, pH không đổi",
+          "2 : 1, pH tăng",
+          "2 : 1, pH không đổi"
+        ],
+        "correctIndex": 2
+      },
+      "explanation": "Tại cathode, 2H₂O + 2e⁻ → H₂ + 2OH⁻. Tại anode, 2H₂O → O₂ + 4H⁺ + 4e⁻. Với cùng điện lượng, lượng H₂ gấp đôi lượng O₂. H⁺ và OH⁻ sinh ra với số mol bằng nhau nên sau khi trộn, pH coi như không đổi."
+    },
+    {
+      "id": "ki-membrane",
+      "title": "Điện phân KI có màng ngăn xốp",
+      "mode": "electrolysis",
+      "electrolyte": "KI(aq)",
+      "electrodeType": "inert",
+      "prompt": "Điện phân dung dịch KI có màng ngăn xốp với hai điện cực than chì trơ. Sắp xếp thứ tự phóng điện ở mỗi cực (kể cả khi hết I⁻) và xác định sản phẩm.",
+      "cathodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{K+}"
+      ],
+      "cathodeOrder": [
+        "\\ce{H2O}"
+      ],
+      "anodeCandidates": [
+        "\\ce{I-}",
+        "\\ce{H2O}"
+      ],
+      "anodeOrder": [
+        "\\ce{I-}",
+        "\\ce{H2O}"
+      ],
+      "productQuestion": {
+        "prompt": "Khi I⁻ còn dư và hai ngăn chưa trộn lẫn, sản phẩm tại cathode, tại anode và biến đổi pH ngăn cathode lần lượt là gì?",
+        "options": [
+          "H₂ và OH⁻, I₂, pH tăng",
+          "H₂ và OH⁻, O₂, pH tăng",
+          "K, I₂, pH không đổi",
+          "H₂ và OH⁻, I₂, pH giảm"
+        ],
+        "correctIndex": 0
+      },
+      "explanation": "Tại anode, I⁻ dễ bị oxi hóa hơn H₂O nên 2I⁻ → I₂ + 2e⁻ xảy ra trước (sau khi hết I⁻ mới đến H₂O tạo O₂). Tại cathode, K⁺ không bị khử trong nước nên 2H₂O + 2e⁻ → H₂ + 2OH⁻. Màng ngăn hạn chế iodine tiếp xúc với OH⁻ nên pH ngăn cathode tăng."
+    },
+    {
+      "id": "agno3-plating",
+      "title": "Mạ bạc bằng anode bạc tan",
+      "mode": "electrolysis",
+      "electrolyte": "AgNO₃(aq)",
+      "electrodeType": "active_ag",
+      "prompt": "Mạ bạc lên vật kim loại nối với cathode (−) trong dung dịch AgNO₃ dùng anode bằng bạc tinh khiết (anode tan). Chọn quá trình xảy ra ở mỗi cực và hiện tượng khi hiệu suất dòng 100%.",
+      "cathodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Ag+}"
+      ],
+      "cathodeOrder": [
+        "\\ce{Ag+}",
+        "\\ce{H2O}"
+      ],
+      "anodeCandidates": [
+        "\\ce{Ag (anode tan)}",
+        "\\ce{NO3-}"
+      ],
+      "anodeOrder": [
+        "\\ce{Ag (anode tan)}"
+      ],
+      "productQuestion": {
+        "prompt": "Trong bình mạ có anode bạc và hiệu suất dòng điện 100%, hiện tượng nào xảy ra?",
+        "options": [
+          "Ag bám ở cathode, O₂ thoát ở anode, pH giảm",
+          "Ag bám ở cathode, Ag tan ở anode, pH không đổi",
+          "Ag tan ở cathode, Ag bám ở anode, pH không đổi"
+        ],
+        "correctIndex": 1
+      },
+      "explanation": "Với anode bạc tan, bản thân điện cực bị oxi hóa: Ag → Ag⁺ + e⁻ (nên không thoát O₂). Trên vật cần mạ (cathode), Ag⁺ + e⁻ → Ag tạo lớp mạ bạc sáng bóng. Lượng Ag⁺ sinh ra bù đúng lượng Ag⁺ bị khử nên nồng độ dung dịch và pH không đổi."
+    }
+  ]
+}

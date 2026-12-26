@@ -239,7 +239,7 @@ export interface GalvaniCase extends CellCase {
 export interface ElectrolysisCase extends CellCase {
   mode: 'electrolysis'
   electrolyte: string
-  electrodeType: 'inert' | 'active_cu'
+  electrodeType: 'inert' | 'active_cu' | 'active_ag'
   cathodeCandidates: string[]
   cathodeOrder: string[]
   anodeCandidates: string[]
