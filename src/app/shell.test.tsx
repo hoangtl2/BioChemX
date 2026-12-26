@@ -59,7 +59,8 @@ it('shows item totals and exam counts from the manifest alone', async () => {
   vi.stubGlobal('fetch', request)
   render(<App/>)
   const sum = (list?: Array<{ itemCount?: number }>) => (list ?? []).reduce((n, p) => n + (p.itemCount ?? 0), 0)
-  expect(await screen.findAllByText(/· 44 câu/)).toHaveLength(2)
+  const fullExams = manifest.bossExams.filter((e) => e.itemCount === 44 && !e.title.includes('44 câu')).length
+  expect(await screen.findAllByText(/· 44 câu/)).toHaveLength(fullExams)
   for (const label of [
     `${sum(manifest.detectivePacks)} mẫu chất`,
     `${sum(manifest.impostorPacks)} hồ sơ`,

@@ -194,4 +194,15 @@ git merge --ff-only overnight/2026-12-26-pack-expansion && git push origin main
 - *(QA verified)* **Task 4 — Full Chromium Visual QA (`/tmp/biochemx-qa` cleaned):** Checked Home (Light/Dark, `1440px`/`390px`/`320px`) + all 7 live interactive games: **`0` JS errors, `0` HTTP 404s, `0px` horizontal overflow**; visually inspected every screenshot by eye.
 
 ## Phase B — Continuous Enhancement Loop (Running until `.stop-overnight` or user stop)
-- *(in progress)* Cycle 1 · Round 1 starting...
+- **Cycle 1 · Round 1 — Full 44-Question Provincial Mock Exam 03 + 3 Python-Computed SVGs (`original-hsg-creative` | `dual-ai`):**
+  - Created 3 mathematically computed, Chromium eye-inspected scientific SVGs (`< 15 KB`, `#FFFFFF` canvas, 0 violet, 0 label overlap):
+    - `public/data/chem/images/methyl-salicylate-ir-ms.svg` (`14.1 KB`, IR 4000→500 cm⁻¹ + EI-MS `M⁺=152`, base peak `m/z=120`).
+    - `public/data/chem/images/solubility-cooling-curve.svg` (`5.4 KB`, `KNO₃` & `CuSO₄` 0→80 °C solubility curves).
+    - `public/data/chem/images/electrolysis-cuso4-nacl-curve.svg` (`5.6 KB`, 3-stage `n_gas` vs `n_e` curve for `CuSO₄ 0.20 mol + NaCl 0.24 mol`).
+  - Created `public/data/chem/boss-exams/bac-ninh-2026-mock-03.json` (**44 questions / 20.0 pts**, 4 Bosses × 11q: Haber–Bosch recycle, solubility cooling, SO₂ scrubber, Latimer `Fe³⁺/Fe`, `CuSO₄+NaCl` electrolysis curve, Werner Cr complex, `[FeSCN]²⁺`, Omega-3/6, Nitrocellulose, Methyl salicylate IR+MS, Glu pI electrophoresis, hexapeptide combinatorics, end-group Nylon-6,6) — **100% independently solved & Python-audited (44/44 Qs, 32/32 T/F, 600 KaTeX exprs 0 errors)**.
+  - Total Boss bank: **4 exams / 152 verified questions** (1 official 20q sample + 3 full 44q / 20.0pt exams); total SVGs: **18**.
+  - Updated `src/app/shell.test.tsx` (dynamic 44q exam count) & `src/domain/scoring/__tests__/examAudit.test.ts` (full 20-point end-to-end audit of all 3 full mock exams).
+  - **`human-review-flags` (Mock 03):**
+    1. `p3-q1` (`SO₂` limestone scrubber): exact `5000/57 = 87,72 kg` rounded to nearest integer `88 kg` (`numericTolerance: 0`).
+    2. `p1-q21` & `p2-q6` (`methyl-salicylate-ir-ms.svg`): ester `C=O` at `1680 cm⁻¹` reflects intramolecular H-bonding + ring conjugation (lower than typical aliphatic ester `1735–1750 cm⁻¹`), and `m/z = 120` is the classic ortho-effect loss of `CH₃OH` (`32 Da`).
+    3. `p1-q9` (`Fe³⁺/Fe` Latimer potential): uses `ΔG° = −nFE°` (`(0,77 + 2×(−0,44))/3 = −0,037 V`), an Olympiad-grade extension beyond standard E° subtraction.
