@@ -241,3 +241,7 @@ git merge --ff-only overnight/2026-12-26-pack-expansion && git push origin main
   - Added authentic golden-yellow (`#eab308`) ↔ dichromate-orange (`#ea580c`) chamber tints for `chromate-dichromate` in `EquilibriumGame.tsx` and `equilibrium.css`.
   - Eye-inspection caught `Áp suất` appearing on aqueous pH/concentration turns; upgraded `ReactorGauge.tsx` to display context-accurate labels (`Nhiệt độ`, `Áp suất`, `pH / Nồng độ`, `Nồng độ`) and tuned needle deflection for removal/dilution/neutral turns.
   - Verified live in Playwright Chromium (`1440px` Light & `390px` Dark) across both new Equilibrium & Memory packs (`0` JS errors, `0` 404s, `0px` overflow) and cleaned `/tmp/biochemx-qa`.
+- **Cycle 3 · Round 3 — Regression Tests & Comprehensive Cycle 3 Audit:**
+  - Added regression test in `src/games/chem/equilibrium/EquilibriumGame.test.tsx` auditing all 36 shifts of `chem12-applied-lechatelier.json`, verifying smart `pH / Nồng độ` gauge label and `data-tint="dichromate"` chamber glow -> **67/67 tests passing across 11 files**.
+  - Re-ran full 100% Python + XML + KaTeX/mhchem audit (`0` errors, `18` valid SVGs `< 15 KB`, `validate:data`, `typecheck`, `test`, `build` green), cleaned `/tmp`.
+  - **Cycle 3 Totals:** Boss **4 exams / 152q** · Detective **4 packs / 24** · Impostor **4 packs / 24** · Domino **4 packs / 20** · Memory **4 packs / 11 decks (88 pairs)** · Electrochem **3 packs / 24** · Equilibrium **3 packs / 11 systems (132 turns)** · **18 SVGs**.

@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import katex from 'katex'
 import data from '../../../../public/data/chem/equilibrium/chem12-lechatelier.json'
 import olympiad from '../../../../public/data/chem/equilibrium/chem12-olympiad-lechatelier.json'
+import applied from '../../../../public/data/chem/equilibrium/chem12-applied-lechatelier.json'
 import type { EquilibriumPack } from '../../../domain/schemas'
 import { contentRepository, progressStore } from '../../../services'
 import EquilibriumGame from './EquilibriumGame'
@@ -107,4 +108,27 @@ it('audits all 36 Olympic shifts and renders each reaction and enthalpy', () => 
     katex.renderToString(s.equation)
     katex.renderToString(s.deltaH)
   }
+})
+
+it('audits all 36 applied shifts and shows pH/concentration gauge label with dichromate glow', async () => {
+  const extra = applied as EquilibriumPack
+  expect(extra.systems.map(s => [s.id, s.deltaNGas, s.enthalpyType, s.turns.map(t => t.direction[0]).join('')])).toEqual([
+    ['chromate-dichromate', 0, 'exothermic', 'fbbbfbfnnnbf'],
+    ['steam-reforming', 2, 'endothermic', 'fbbfffnnfbfb'],
+    ['esterification', 0, 'exothermic', 'fnffbbnbffbb'],
+  ])
+  for (const s of extra.systems) {
+    expect(s.turns).toHaveLength(12)
+    katex.renderToString(s.equation)
+    katex.renderToString(s.deltaH)
+  }
+  vi.spyOn(contentRepository, 'getManifest').mockResolvedValue({
+    schemaVersion: 1, subject: 'chem', detectivePacks: [], impostorPacks: [], bossExams: [], equilibriumPacks: [extra],
+  })
+  vi.spyOn(contentRepository, 'getEquilibriumPack').mockResolvedValue(extra)
+  render(<EquilibriumGame/>)
+  fireEvent.click(await screen.findByText(extra.systems[0].title))
+  expect(screen.getByText('pH / Nồng độ')).toBeTruthy()
+  fireEvent.click(screen.getByText('Thuận (→)'))
+  expect(document.querySelector('.eq-reactor')?.getAttribute('data-tint')).toBe('dichromate')
 })
