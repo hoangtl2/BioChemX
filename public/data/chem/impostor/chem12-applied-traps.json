@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-applied-traps",
+  "title": "Tìm lỗi sai • Sáu bẫy thực tiễn & cơ chế HSG",
+  "topicTags": [
+    "Hóa hữu cơ",
+    "Nhiệt hóa học",
+    "Độ tan",
+    "Điện hóa"
+  ],
+  "updatedAt": "2026-12-26",
+  "cases": [
+    {
+      "id": "imp-19",
+      "title": "Ba chai dung môi trong xưởng in",
+      "topic": "Phản ứng iodoform",
+      "problemPrompt": "Thử riêng ethanol, methanol và acetone với I₂/NaOH khi đun nhẹ. Mẫu nào tạo kết tủa vàng?",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Kết tủa vàng cần nhận diện là iodoform (CHI₃).",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Acetone có nhóm CH₃–CO– nên cho phản ứng iodoform.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Chỉ ketone mới cho phản ứng này nên ethanol không tạo kết tủa vàng.",
+          "isImpostor": true,
+          "errorReason": "Có thể viết ethanol dưới dạng CH₃–CH(OH)–H. Ethanol bị oxi hóa thành ethanal (CH₃CHO), rồi tạo CHI₃.",
+          "correctStatement": "Chỉ ethanol và acetone tạo CHI₃.",
+          "fixOptions": [
+            "Cả ba mẫu đều tạo CHI₃.",
+            "Chỉ ethanol và acetone tạo CHI₃.",
+            "Chỉ methanol và acetone tạo CHI₃."
+          ],
+          "correctFixIndex": 1
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Methanol bị oxi hóa thành methanal, chất không có nhóm CH₃–CO–.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Khi xét alcohol, hãy viết sản phẩm oxi hóa trước khi kết luận về phản ứng iodoform."
+    },
+    {
+      "id": "imp-20",
+      "title": "Dòng thải từ xưởng keo",
+      "topic": "Thủy phân ester",
+      "problemPrompt": "Một dòng thải giả định chỉ chứa vinyl acetate và nước. Đun nóng với NaOH dư đến khi ester phản ứng hết. Xác định hai sản phẩm hữu cơ.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Vinyl acetate có công thức CH₃COOCH=CH₂.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Phần CH₃COO– tạo sodium acetate (CH₃COONa).",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Phần vinyl tạo enol CH₂=CHOH ở giai đoạn đầu.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Vinyl alcohol bền nên sản phẩm cuối là CH₃COONa và CH₂=CHOH.",
+          "isImpostor": true,
+          "errorReason": "Nhóm –OH của enol gắn trực tiếp với carbon của liên kết đôi. Vinyl alcohol chuyển nhanh thành ethanal bền hơn.",
+          "correctStatement": "Sản phẩm là CH₃COONa và CH₃CHO.",
+          "fixOptions": [
+            "Sản phẩm là CH₃COONa và CH₃CHO.",
+            "Sản phẩm là CH₃COONa và C₂H₅OH.",
+            "Sản phẩm là HCOONa và CH₃COCH₃."
+          ],
+          "correctFixIndex": 0
+        }
+      ],
+      "takeaway": "Phản ứng tổng quát khi đun nóng là CH₃COOCH=CH₂ + NaOH → CH₃COONa + CH₃CHO."
+    },
+    {
+      "id": "imp-21",
+      "title": "Thư viện hương liệu thiếu mẫu",
+      "topic": "Đồng phân ester",
+      "problemPrompt": "Phòng kiểm nghiệm cần đủ các đồng phân cấu tạo ester no, đơn chức, mạch hở C₄H₈O₂. Cần bao nhiêu mẫu và bao nhiêu mẫu cho phản ứng tráng bạc?",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Chia số nguyên tử carbon giữa phần acid và phần alcohol theo ba cách 1 + 3, 2 + 2 và 3 + 1.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Mỗi cách chỉ cho một ester nên có tổng cộng ba chất là HCOOCH₂CH₂CH₃, CH₃COOC₂H₅ và C₂H₅COOCH₃.",
+          "isImpostor": true,
+          "errorReason": "Gốc C₃H₇ có thể liên kết với O qua carbon đầu mạch hoặc carbon giữa mạch. Danh sách thiếu isopropyl formate HCOOCH(CH₃)₂.",
+          "correctStatement": "Có 4 ester, trong đó 2 ester tráng bạc.",
+          "fixOptions": [
+            "Có 4 ester, trong đó 1 ester tráng bạc.",
+            "Có 5 ester, trong đó 2 ester tráng bạc.",
+            "Có 4 ester, trong đó 2 ester tráng bạc."
+          ],
+          "correctFixIndex": 2
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Các ester dạng HCOOR cho phản ứng tráng bạc khi đun nhẹ với thuốc thử Tollens.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Ethyl acetate và methyl propanoate đều không cho phản ứng tráng bạc.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Hai ester tráng bạc là HCOOCH₂CH₂CH₃ và HCOOCH(CH₃)₂."
+    },
+    {
+      "id": "imp-22",
+      "title": "Kiểm toán nhiệt của lò methane",
+      "topic": "Enthalpy phản ứng",
+      "problemPrompt": "Đốt cháy hoàn toàn 1 mol CH₄(g), thu nước lỏng. Cho ΔfH° của CH₄(g), CO₂(g) và H₂O(l) lần lượt là −75, −394 và −286 kJ/mol. Tính ΔrH° cho phản ứng.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l).",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "O₂(g) là đơn chất ở trạng thái chuẩn nên ΔfH° bằng 0. Tổng cho chất đầu là −75 kJ.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Tổng cho sản phẩm là −394 + 2 × (−286) = −966 kJ.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Áp dụng cách trừ như khi dùng năng lượng liên kết, ta có ΔrH° = −75 − (−966) = +891 kJ.",
+          "isImpostor": true,
+          "errorReason": "Với enthalpy tạo thành chuẩn, lấy tổng của sản phẩm trừ tổng của chất đầu. Đảo thứ tự làm đổi dấu kết quả.",
+          "correctStatement": "ΔrH° = −966 − (−75) = −891 kJ.",
+          "fixOptions": [
+            "ΔrH° = −966 − 75 = −1041 kJ.",
+            "ΔrH° = −966 − (−75) = −891 kJ.",
+            "ΔrH° = −394 − 286 + 75 = −605 kJ."
+          ],
+          "correctFixIndex": 1
+        }
+      ],
+      "takeaway": "Lò tỏa 891 kJ khi đốt 1 mol methane theo dữ kiện đề bài. Biến thiên enthalpy của hệ mang dấu âm."
+    },
+    {
+      "id": "imp-23",
+      "title": "Mẻ tinh thể xanh trong bể làm lạnh",
+      "topic": "Muối ngậm nước",
+      "problemPrompt": "Làm lạnh dung dịch chứa 75,5 g CuSO₄ và 200 g nước đến nhiệt độ có độ tan 20 g CuSO₄ trên 100 g nước. Chỉ CuSO₄·5H₂O kết tinh, nước không bay hơi. Tính khối lượng tinh thể khi đạt cân bằng. Cho Cu = 64, S = 32, O = 16, H = 1.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Gọi x là khối lượng tinh thể tính bằng gam. Mỗi 250 g tinh thể chứa 160 g CuSO₄ và 90 g nước.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Khối lượng CuSO₄ còn hòa tan là (75,5 − 0,64x) g.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Nước không bay hơi nên 75,5 − 0,64x = 0,20 × 200, suy ra x ≈ 55,47 g.",
+          "isImpostor": true,
+          "errorReason": "Nước đi vào mạng tinh thể cũng rời khỏi dung dịch. Với x gam tinh thể, khối lượng nước còn lại là (200 − 0,36x) g.",
+          "correctStatement": "75,5 − 0,64x = 0,20(200 − 0,36x), suy ra x = 62,5 g.",
+          "fixOptions": [
+            "75,5 − 0,64x = 0,20(200 − 0,36x), suy ra x = 62,5 g.",
+            "75,5 − x = 0,20(200 − 0,36x), suy ra x ≈ 38,25 g.",
+            "75,5 − 0,64x = 0,20(200 − x), suy ra x ≈ 80,68 g."
+          ],
+          "correctFixIndex": 0
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Trong dung dịch bão hòa, tỉ số khối lượng CuSO₄ hòa tan và khối lượng nước còn lại bằng 0,20.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Sau khi tách 62,5 g tinh thể, còn 35,5 g CuSO₄ trong 177,5 g nước, đúng bằng 20 g muối trên 100 g nước."
+    },
+    {
+      "id": "imp-24",
+      "title": "Sơ đồ điện trên xe pin nhiên liệu",
+      "topic": "Pin nhiên liệu",
+      "problemPrompt": "Pin hydrogen–oxygen dùng dung dịch KOH đang cấp điện cho động cơ. Xác định cực của mỗi khí và viết các bán phản ứng.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Trong pin đang phát điện, electron đi qua mạch ngoài từ anode (−) đến cathode (+).",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "H₂ bị khử ở cathode (+), còn O₂ bị oxi hóa ở anode (−).",
+          "isImpostor": true,
+          "errorReason": "Số oxi hóa của H tăng từ 0 lên +1 nên H₂ nhường electron. Số oxi hóa của O giảm từ 0 xuống −2 nên O₂ nhận electron.",
+          "correctStatement": "H₂ bị oxi hóa ở anode (−), O₂ bị khử ở cathode (+).",
+          "fixOptions": [
+            "H₂ bị oxi hóa ở anode (+), O₂ bị khử ở cathode (−).",
+            "H₂ bị oxi hóa ở cathode (+), O₂ bị khử ở anode (−).",
+            "H₂ bị oxi hóa ở anode (−), O₂ bị khử ở cathode (+)."
+          ],
+          "correctFixIndex": 2
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Cân bằng các bán phản ứng trong môi trường kiềm bằng H₂O, OH⁻ và electron.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Phản ứng toàn pin là 2H₂ + O₂ → 2H₂O.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Tại anode, H₂ + 2OH⁻ → 2H₂O + 2e⁻. Tại cathode, O₂ + 2H₂O + 4e⁻ → 4OH⁻. Nhân đôi bán phản ứng ở anode rồi cộng để triệt tiêu electron và OH⁻."
+    }
+  ]
+}

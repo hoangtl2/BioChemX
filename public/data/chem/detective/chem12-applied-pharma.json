@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-applied-pharma",
+  "title": "Thám tử hóa học • Dược phẩm & Hữu cơ ứng dụng",
+  "topicTags": [
+    "Phổ IR",
+    "Nhận biết chất hữu cơ"
+  ],
+  "updatedAt": "2026-12-26",
+  "description": "Dùng mẫu mới cho từng phép thử. Quan sát ngay ở nhiệt độ thường với nước bromine, HCl loãng và Cu(OH)₂ mới kết tủa đã rửa sạch. Dùng dư mẫu khi thử với Cu(OH)₂. Đun nhẹ với thuốc thử Tollens. Đun nóng với NaOH dư đến khi phản ứng hoàn toàn.",
+  "reagentCatalog": [
+    {
+      "id": "tollens",
+      "label": "Thuốc thử Tollens",
+      "formula": "\\ce{[Ag(NH3)2]OH}"
+    },
+    {
+      "id": "br2",
+      "label": "Nước bromine",
+      "formula": "\\ce{Br2}"
+    },
+    {
+      "id": "cuoh2",
+      "label": "Copper(II) hydroxide",
+      "formula": "\\ce{Cu(OH)2}"
+    },
+    {
+      "id": "naoh",
+      "label": "Kiềm nóng",
+      "formula": "\\ce{NaOH}"
+    },
+    {
+      "id": "hcl",
+      "label": "Acid loãng",
+      "formula": "\\ce{HCl}"
+    },
+    {
+      "id": "quytim",
+      "label": "Quỳ tím",
+      "formula": "Chỉ thị acid–base"
+    }
+  ],
+  "cases": [
+    {
+      "id": "det-19",
+      "codeName": "Viên thuốc mất nhãn",
+      "name": "Aspirin",
+      "formula": "\\ce{o-CH3COO-C6H4-COOH}",
+      "category": "Acid carboxylic có nhóm ester",
+      "irPeaks": [
+        {
+          "wavenumber": 2950,
+          "bond": "O–H của nhóm carboxyl",
+          "intensity": "rộng"
+        },
+        {
+          "wavenumber": 1755,
+          "bond": "C=O của ester phenol",
+          "intensity": "mạnh"
+        },
+        {
+          "wavenumber": 1690,
+          "bond": "C=O của acid thơm",
+          "intensity": "mạnh"
+        }
+      ],
+      "msData": {
+        "molarMass": 180
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Không thấy nước bromine mất màu ngay.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa xanh vẫn còn, không thấy biến đổi rõ.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "naoh": {
+          "phenomenon": "Mẫu tan hết. Mỗi mol mẫu tiêu thụ 3 mol NaOH.",
+          "visualEffect": "dissolve",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy biến đổi rõ khi thêm HCl loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím chuyển đỏ.",
+          "visualEffect": "color_change",
+          "colorHex": "#DC2626"
+        }
+      },
+      "extraHint": "Hoạt chất trong viên giảm đau có hai nhóm thế kề nhau trên vòng benzene.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Methyl benzoate",
+          "formula": "\\ce{C6H5COOCH3}"
+        },
+        {
+          "id": "b",
+          "label": "Ethyl salicylate",
+          "formula": "\\ce{o-HO-C6H4-COOC2H5}"
+        },
+        {
+          "id": "c",
+          "label": "Aspirin",
+          "formula": "\\ce{o-CH3COO-C6H4-COOH}"
+        },
+        {
+          "id": "d",
+          "label": "Propyl salicylate",
+          "formula": "\\ce{o-HO-C6H4-COOCH2CH2CH3}"
+        },
+        {
+          "id": "e",
+          "label": "Dimethyl phthalate",
+          "formula": "\\ce{o-C6H4(COOCH3)2}"
+        },
+        {
+          "id": "f",
+          "label": "Benzoic acid",
+          "formula": "\\ce{C6H5COOH}"
+        }
+      ],
+      "correctChoiceId": "c",
+      "optimalPathNote": "Quỳ tím hóa đỏ và hai đỉnh C=O cho thấy mẫu có cả –COOH và nhóm ester. Một mol aspirin cần 1 mol NaOH để trung hòa acid, 1 mol để thủy phân ester và 1 mol để phản ứng với nhóm –OH phenol vừa tạo."
+    },
+    {
+      "id": "det-20",
+      "codeName": "Vệt dầu trên nhãn xanh",
+      "name": "Methyl salicylate",
+      "formula": "\\ce{o-HO-C6H4-COOCH3}",
+      "category": "Ester có nhóm –OH phenol",
+      "irPeaks": [
+        {
+          "wavenumber": 3180,
+          "bond": "O–H phenol có liên kết hydrogen nội phân tử",
+          "intensity": "rộng"
+        },
+        {
+          "wavenumber": 1680,
+          "bond": "C=O của ester liên hợp",
+          "intensity": "mạnh"
+        }
+      ],
+      "msData": {
+        "molarMass": 152
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Nước bromine mất màu, xuất hiện kết tủa trắng.",
+          "visualEffect": "precipitate",
+          "colorHex": "#FFFFFF"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa xanh vẫn còn, không thấy biến đổi rõ.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "naoh": {
+          "phenomenon": "Lớp dầu tan hết. Mỗi mol mẫu tiêu thụ 2 mol NaOH.",
+          "visualEffect": "dissolve",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy biến đổi rõ khi thêm HCl loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím hầu như không đổi màu.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        }
+      },
+      "extraHint": "Mẫu được tách từ dầu gió xanh. Hai nhóm thế ở vị trí ortho.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Ethyl benzoate",
+          "formula": "\\ce{C6H5COOC2H5}"
+        },
+        {
+          "id": "b",
+          "label": "2-Methoxybenzoic acid",
+          "formula": "\\ce{o-CH3O-C6H4-COOH}"
+        },
+        {
+          "id": "c",
+          "label": "Methyl benzoate",
+          "formula": "\\ce{C6H5COOCH3}"
+        },
+        {
+          "id": "d",
+          "label": "Ethyl salicylate",
+          "formula": "\\ce{o-HO-C6H4-COOC2H5}"
+        },
+        {
+          "id": "e",
+          "label": "Methyl salicylate",
+          "formula": "\\ce{o-HO-C6H4-COOCH3}"
+        },
+        {
+          "id": "f",
+          "label": "Benzyl acetate",
+          "formula": "\\ce{CH3COOCH2C6H5}"
+        }
+      ],
+      "correctChoiceId": "e",
+      "optimalPathNote": "Ở M = 152, quỳ tím gần như không đổi màu giúp loại acid carboxylic. Nhóm –OH phenol hoạt hóa vòng thơm trong phản ứng thế với bromine. Nhóm này và nhóm ester mỗi nhóm tiêu thụ 1 mol NaOH trên 1 mol mẫu."
+    },
+    {
+      "id": "det-21",
+      "codeName": "Hạt gel giữ nước",
+      "name": "Acrylic acid",
+      "formula": "\\ce{CH2=CHCOOH}",
+      "category": "Acid carboxylic không no",
+      "irPeaks": [
+        {
+          "wavenumber": 3050,
+          "bond": "O–H của nhóm carboxyl",
+          "intensity": "rộng"
+        },
+        {
+          "wavenumber": 1705,
+          "bond": "C=O của acid liên hợp",
+          "intensity": "mạnh"
+        },
+        {
+          "wavenumber": 1635,
+          "bond": "C=C",
+          "intensity": "trung bình"
+        }
+      ],
+      "msData": {
+        "molarMass": 72
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Nước bromine mất màu, không có kết tủa.",
+          "visualEffect": "color_change",
+          "colorHex": "#F8FAFC"
+        },
+        "cuoh2": {
+          "phenomenon": "Mẫu dư hòa tan kết tủa, tạo dung dịch màu xanh.",
+          "visualEffect": "dissolve",
+          "colorHex": "#2563EB"
+        },
+        "naoh": {
+          "phenomenon": "Mỗi mol mẫu trung hòa 1 mol NaOH, tạo muối tan.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy biến đổi rõ khi thêm HCl loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím chuyển đỏ.",
+          "visualEffect": "color_change",
+          "colorHex": "#DC2626"
+        }
+      },
+      "extraHint": "Dạng muối sodium của monomer này dùng để sản xuất polymer siêu thấm.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Butanal",
+          "formula": "\\ce{CH3CH2CH2CHO}"
+        },
+        {
+          "id": "b",
+          "label": "Acrylic acid",
+          "formula": "\\ce{CH2=CHCOOH}"
+        },
+        {
+          "id": "c",
+          "label": "Butan-2-one",
+          "formula": "\\ce{CH3COCH2CH3}"
+        },
+        {
+          "id": "d",
+          "label": "Propanoic acid",
+          "formula": "\\ce{CH3CH2COOH}"
+        },
+        {
+          "id": "e",
+          "label": "Methacrylic acid",
+          "formula": "\\ce{CH2=C(CH3)COOH}"
+        },
+        {
+          "id": "f",
+          "label": "Methyl acrylate",
+          "formula": "\\ce{CH2=CHCOOCH3}"
+        }
+      ],
+      "correctChoiceId": "b",
+      "optimalPathNote": "Trong ba chất có M = 72, chỉ acrylic acid làm đỏ quỳ tím. Đỉnh 1635 cm⁻¹ và phản ứng cộng bromine xác nhận liên kết C=C."
+    },
+    {
+      "id": "det-22",
+      "codeName": "Bí mật của keo sữa",
+      "name": "Vinyl acetate",
+      "formula": "\\ce{CH3COOCH=CH2}",
+      "category": "Ester không no",
+      "irPeaks": [
+        {
+          "wavenumber": 1760,
+          "bond": "C=O của vinyl ester",
+          "intensity": "mạnh"
+        },
+        {
+          "wavenumber": 1648,
+          "bond": "C=C",
+          "intensity": "trung bình"
+        },
+        {
+          "wavenumber": 1220,
+          "bond": "C–O của ester",
+          "intensity": "mạnh"
+        }
+      ],
+      "msData": {
+        "molarMass": 86
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Nước bromine mất màu, không có kết tủa.",
+          "visualEffect": "color_change",
+          "colorHex": "#F8FAFC"
+        },
+        "cuoh2": {
+          "phenomenon": "Kết tủa xanh vẫn còn, không thấy biến đổi rõ.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "naoh": {
+          "phenomenon": "Lớp ester biến mất. Thu được sodium acetate và ethanal.",
+          "visualEffect": "dissolve",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy biến đổi rõ khi thêm HCl loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím hầu như không đổi màu.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        }
+      },
+      "extraHint": "Polymer của monomer này là thành phần của keo dán gỗ.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Methyl acrylate",
+          "formula": "\\ce{CH2=CHCOOCH3}"
+        },
+        {
+          "id": "b",
+          "label": "Allyl acetate",
+          "formula": "\\ce{CH3COOCH2CH=CH2}"
+        },
+        {
+          "id": "c",
+          "label": "Methacrylic acid",
+          "formula": "\\ce{CH2=C(CH3)COOH}"
+        },
+        {
+          "id": "d",
+          "label": "Ethyl acrylate",
+          "formula": "\\ce{CH2=CHCOOC2H5}"
+        },
+        {
+          "id": "e",
+          "label": "Ethyl propanoate",
+          "formula": "\\ce{CH3CH2COOC2H5}"
+        },
+        {
+          "id": "f",
+          "label": "Vinyl acetate",
+          "formula": "\\ce{CH3COOCH=CH2}"
+        }
+      ],
+      "correctChoiceId": "f",
+      "optimalPathNote": "Methyl acrylate cũng có M = 86 và làm mất màu nước bromine nhưng thủy phân cho methanol. Với vinyl acetate, CH₂=CHOH vừa sinh ra chuyển nhanh thành CH₃CHO."
+    },
+    {
+      "id": "det-23",
+      "codeName": "Bình hấp thụ hơi acid",
+      "name": "Diethylamine",
+      "formula": "\\ce{(C2H5)2NH}",
+      "category": "Amine bậc hai",
+      "irPeaks": [
+        {
+          "wavenumber": 3285,
+          "bond": "N–H duy nhất của amine bậc hai",
+          "intensity": "trung bình"
+        }
+      ],
+      "msData": {
+        "molarMass": 73
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Không thấy nước bromine mất màu ngay.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "cuoh2": {
+          "phenomenon": "Khi amine dư, kết tủa tan do tạo phức màu xanh với ion Cu²⁺.",
+          "visualEffect": "dissolve",
+          "colorHex": "#2563EB"
+        },
+        "naoh": {
+          "phenomenon": "Dung dịch vẫn trong, không có phản ứng trung hòa.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Tạo muối diethylammonium chloride tan trong nước.",
+          "visualEffect": "dissolve",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím chuyển xanh.",
+          "visualEffect": "color_change",
+          "colorHex": "#2563EB"
+        }
+      },
+      "extraHint": "Phổ IR không có đỉnh C=O. Hai nhóm alkyl gắn với N giống nhau.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Butan-1-amine",
+          "formula": "\\ce{CH3CH2CH2CH2NH2}"
+        },
+        {
+          "id": "b",
+          "label": "Butan-2-amine",
+          "formula": "\\ce{CH3CH(NH2)CH2CH3}"
+        },
+        {
+          "id": "c",
+          "label": "N,N-Dimethylethanamine",
+          "formula": "\\ce{C2H5N(CH3)2}"
+        },
+        {
+          "id": "d",
+          "label": "Diethylamine",
+          "formula": "\\ce{(C2H5)2NH}"
+        },
+        {
+          "id": "e",
+          "label": "Triethylamine",
+          "formula": "\\ce{(C2H5)3N}"
+        },
+        {
+          "id": "f",
+          "label": "Ethanamine",
+          "formula": "\\ce{C2H5NH2}"
+        }
+      ],
+      "correctChoiceId": "d",
+      "optimalPathNote": "Quỳ tím hóa xanh và sự tạo muối với HCl gợi ý amine. Trong các chất có M = 73, chỉ diethylamine có đúng một liên kết N–H, cho một đỉnh kéo giãn N–H."
+    },
+    {
+      "id": "det-24",
+      "codeName": "Mẻ sữa lên men",
+      "name": "Lactic acid",
+      "formula": "\\ce{CH3CH(OH)COOH}",
+      "category": "Hydroxy acid",
+      "irPeaks": [
+        {
+          "wavenumber": 3400,
+          "bond": "O–H của alcohol",
+          "intensity": "rộng"
+        },
+        {
+          "wavenumber": 3000,
+          "bond": "O–H của nhóm carboxyl",
+          "intensity": "rộng"
+        },
+        {
+          "wavenumber": 1725,
+          "bond": "C=O của acid",
+          "intensity": "mạnh"
+        }
+      ],
+      "msData": {
+        "molarMass": 90
+      },
+      "reagents": {
+        "tollens": {
+          "phenomenon": "Không xuất hiện gương bạc.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "br2": {
+          "phenomenon": "Không thấy nước bromine mất màu ngay.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "cuoh2": {
+          "phenomenon": "Mẫu dư hòa tan kết tủa, tạo dung dịch màu xanh.",
+          "visualEffect": "dissolve",
+          "colorHex": "#2563EB"
+        },
+        "naoh": {
+          "phenomenon": "Mỗi mol mẫu trung hòa 1 mol NaOH, tạo muối tan.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "hcl": {
+          "phenomenon": "Không thấy biến đổi rõ khi thêm HCl loãng.",
+          "visualEffect": "none",
+          "colorHex": "#CBD5E1"
+        },
+        "quytim": {
+          "phenomenon": "Quỳ tím chuyển đỏ.",
+          "visualEffect": "color_change",
+          "colorHex": "#DC2626"
+        }
+      },
+      "extraHint": "Acid tạo vị chua trong sữa chua cũng là nguyên liệu sản xuất nhựa PLA.",
+      "candidateChoices": [
+        {
+          "id": "a",
+          "label": "Lactic acid",
+          "formula": "\\ce{CH3CH(OH)COOH}"
+        },
+        {
+          "id": "b",
+          "label": "Methyl glycolate",
+          "formula": "\\ce{HOCH2COOCH3}"
+        },
+        {
+          "id": "c",
+          "label": "Oxalic acid",
+          "formula": "\\ce{HOOC-COOH}"
+        },
+        {
+          "id": "d",
+          "label": "Glycolic acid",
+          "formula": "\\ce{HOCH2COOH}"
+        },
+        {
+          "id": "e",
+          "label": "2-Hydroxybutanoic acid",
+          "formula": "\\ce{CH3CH2CH(OH)COOH}"
+        },
+        {
+          "id": "f",
+          "label": "Pyruvic acid",
+          "formula": "\\ce{CH3COCOOH}"
+        }
+      ],
+      "correctChoiceId": "a",
+      "optimalPathNote": "Ở M = 90, quỳ tím hóa đỏ loại methyl glycolate. Oxalic acid cần 2 mol NaOH cho mỗi mol acid. Mẫu chỉ cần 1 mol và có thêm –OH alcohol, phù hợp với lactic acid."
+    }
+  ]
+}

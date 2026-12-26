@@ -118,7 +118,7 @@ git switch main && git merge --ff-only overnight/2026-12-26 && git push origin m
 - [x] M1: Real item counts on `HomeHub` + multi-pack pill selectors in `ElectrochemGame` & `EquilibriumGame` — **COMPLETE** (`59/59` tests)
 - [x] M2: HSG 12 provincial research + 6 new Olympiad/creative packs (`detective`, `impostor`, `domino`, `memory`, `electrochem`, `equilibrium`) — **COMPLETE** (`61/61` tests, 100% dual-ai + Python + KaTeX audited)
 - [x] M3: Expanded unit tests & Chromium QA (`/tmp/biochemx-qa`) — **COMPLETE** (`0` JS/404/overflow issues; visual eye-check fixed long Cobalt complex formula clipping via 2-col Equilibrium cards & `nowrap` exam count)
-- [ ] M4: Bounded 3-round enhancement loop
+- [ ] M4: Bounded 3-round enhancement loop (Round 1/3 complete — Detective 24 cases & Impostor 24 cases)
 
 ## Expansion Commit Log
 - **M1 (Real Counts & Multi-Pack Selectors):** Added validated optional `itemCount` to `PackEntry` / `manifest.json` / `scripts/validate-data.mjs`, updated `HomeHub.tsx` to display real counts (`12 mẫu chất`, `12 hồ sơ`, `10 chuỗi`, `5 bộ thẻ`, `12 bài tập`, `5 hệ cân bằng`, `· 44 câu`) without extra JSON fetches, added accessible pill-bar multi-pack selectors in `ElectrochemGame` & `EquilibriumGame`, and added 3 unit tests (`59/59` passing).
@@ -132,9 +132,12 @@ git switch main && git merge --ff-only overnight/2026-12-26 && git push origin m
   - `electrochem/chem12-olympiad-cells.json` (+6 cases -> **18 total Electrochem cases**: Al–Ag `2.475 V`, Zn–Fe sacrificial `0.323 V`, Ni–Ag 4-electrode `1.056 V`, CuCl₂ inert, CuSO₄+NaCl anode switch, Copper electroplating active Cu anode).
   - `equilibrium/chem12-olympiad-lechatelier.json` (+3 systems / 36 turns -> **8 systems / 96 total Le Chatelier turns**: Methanol synthesis, Water–Gas Shift `Δn=0`, Thermochromic `[Co(H₂O)₆]²⁺ + 4Cl⁻ ⇌ [CoCl₄]²⁻ + 6H₂O` pink↔blue aqueous complex).
   - Added audit unit tests for both packs (`61/61` tests passing).
-- *(this commit)* **M3 — Live Chromium Visual QA & Layout Refinements:**
+- `6b4e119` **M3 — Live Chromium Visual QA & Layout Refinements:**
   - Verified real item counts (`18 mẫu chất`, `18 hồ sơ`, `15 chuỗi`, `8 bộ thẻ`, `18 bài tập`, `8 hệ cân bằng`) and interactive pack switching across all 6 games at `1440px` & `390px`, Light & Dark (`0` JS errors, `0` 404s, `0px` horizontal overflow).
   - Eye-check catches fixed & re-verified: switched `.eq-systems` to 2-column desktop cards so long aqueous complex equation `[Co(H₂O)₆]²⁺ + 4Cl⁻ ⇌ [CoCl₄]²⁻ + 6H₂O` renders with `0px` clipping; added muted `white-space: nowrap` styling on `.exam-title small` (`· 44 câu`). Cleaned `/tmp/biochemx-qa`.
+- *(this commit)* **M4 Round 1 — Applied Pharma & Industrial Creative Packs (`original-hsg-creative` | `dual-ai`):**
+  - `detective/chem12-applied-pharma.json` (+6 samples `det-19`..`det-24`: Aspirin, Methyl salicylate, Acrylic acid, Vinyl acetate, Diethylamine, Lactic acid -> **24 total Detective samples**).
+  - `impostor/chem12-applied-traps.json` (+6 real-world HSG mechanism/math traps `imp-19`..`imp-24`: Iodoform ethanol/acetone, Vinyl acetate hydrolysis to ethanal, 4 `C₄H₈O₂` ester isomers, Hess's law `−891 kJ`, `CuSO₄·5H₂O` crystallization `62.5 g`, Alkaline `H₂–O₂` fuel cell -> **24 total Impostor traps**).
 
 ### Expansion `human-review-flags`
 1. **`det-13` (Salicylic acid + `Br₂` water):** Decolorizes bromine water and forms white precipitate (bromination / decarboxylative 2,4,6-tribromophenol under excess bromine water).
