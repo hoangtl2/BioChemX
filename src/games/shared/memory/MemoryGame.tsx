@@ -33,6 +33,7 @@ export default function MemoryGame({ subject }: { subject: SubjectConfig }) {
   const [attempt, retry] = useState(0)
   const [best, setBest] = useState<Record<string, number>>({})
   const [count, setCount] = useState<6 | 8>(6)
+  const [filterId, setFilterId] = useState<string>()
   const [selection, select] = useState<Selection>()
   useEffect(() => {
     setFailed(false)
@@ -49,6 +50,11 @@ export default function MemoryGame({ subject }: { subject: SubjectConfig }) {
     return () => { active = false }
   }, [subject.id, selection])
 
+  const allDecks = packs?.flatMap(pack => pack.decks.map(deck => ({
+    pack, deck, key: JSON.stringify([pack.id, deck.id]),
+  }))) ?? []
+  const done = allDecks.filter(({ key }) => best[key] != null).length
+  const visibleDecks = filterId ? allDecks.filter(({ pack }) => pack.id === filterId) : allDecks
   return <section className="memory">
     <h1>Phản Xạ Chớp Nhoáng</h1>
     {selection ? <Round {...selection} count={count} back={() => select(undefined)}/> :
@@ -62,16 +68,25 @@ export default function MemoryGame({ subject }: { subject: SubjectConfig }) {
             4 × {n / 2} · {n === 6 ? 60 : 90} giây
           </button>)}
         </div>
+        <div className="memory-pack-row">
+          {packs.length > 1 && <div className="memory-filters" role="group" aria-label="Lọc theo gói thẻ">
+            <button type="button" aria-pressed={!filterId} onClick={() => setFilterId(undefined)}>Tất cả</button>
+            {packs.map(pack => <button type="button" key={pack.id} aria-pressed={filterId === pack.id}
+              onClick={() => setFilterId(pack.id)}>{pack.title}</button>)}
+          </div>}
+          <span className="inline-block w-fit max-w-full rounded-full border border-(--border-strong) bg-(--soft) px-3 py-1 text-sm font-semibold text-(--text-primary)">
+            Đã hoàn thành <span className="font-lab-mono">{done}/{allDecks.length}</span> bộ
+          </span>
+        </div>
         <div className="memory-decks">
-          {packs.map(pack => pack.decks.map(deck => {
-            const key = JSON.stringify([pack.id, deck.id])
-            return <button key={key} disabled={deck.pairs.length < count} onClick={() => select({ pack, deck })}>
+          {visibleDecks.map(({ pack, deck, key }) =>
+            <button key={key} disabled={deck.pairs.length < count} onClick={() => select({ pack, deck })}>
               <small>{deck.topic}</small>
               <strong>{deck.title}</strong>
               <span><Trophy size={18}/> Kỷ lục {best[key] === undefined ? '—' : best[key] + '/100'}</span>
               {deck.pairs.length < count && <small>Chỉ chơi được 4 × 3</small>}
             </button>
-          }))}
+          )}
         </div>
       </>}
   </section>

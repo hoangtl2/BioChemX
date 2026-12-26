@@ -53,6 +53,7 @@ export default function ImpostorGame({ subject: { id } }: { subject: SubjectConf
     retry={() => start({ ...run, attempt: run.attempt + 1 })}
     next={() => start({ index: (run.index + 1) % pack.cases.length, attempt: run.attempt + 1 })}/>
 
+  const done = pack?.cases.filter(item => best[JSON.stringify([pack.id, item.id])] != null).length
   return <section className="examiner">
     <div className="panel">
       <div className="eyebrow"><FilePenLine/>Bắt Lỗi Lời Giải</div>
@@ -63,8 +64,11 @@ export default function ImpostorGame({ subject: { id } }: { subject: SubjectConf
           setError('')
           select(e.target.value)
         }}>
-          {entries?.map(entry => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
+          {entries?.map(entry => <option key={entry.id} value={entry.id}>{entry.title}{entry.itemCount != null && ` (${entry.itemCount} hồ sơ)`}</option>)}
         </select>}
+        {pack && <span className="inline-block w-fit max-w-full rounded-full border border-(--border-strong) bg-(--soft) px-3 py-1 text-sm font-semibold text-(--text-primary)">
+          Đã xử lí <span className="font-lab-mono">{done}/{pack.cases.length}</span> hồ sơ
+        </span>}
         <label><input type="checkbox" role="switch" checked={untimed}
           onChange={e => setUntimed(e.target.checked)}/>Chế độ ôn thong thả (tắt đồng hồ)</label>
       </div>

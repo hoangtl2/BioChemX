@@ -30,7 +30,7 @@ export default function DetectiveLab({ subject }: { subject: SubjectConfig }) {
       <Shelf key={id} subject={subject} id={id}>
         <h1>Thám Tử Phòng Lab</h1>
         <select aria-label="Bộ lọ bí mật" value={id} onChange={e => select(e.target.value)}>
-          {entries.map(entry => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
+          {entries.map(entry => <option key={entry.id} value={entry.id}>{entry.title}{entry.itemCount != null && ` (${entry.itemCount} mẫu)`}</option>)}
         </select>
       </Shelf>}
   </div>
@@ -57,8 +57,12 @@ function Shelf({subject, id, children}: {subject: SubjectConfig; id: string; chi
   }, [subject.id,index])
   if (pack && index !== undefined) return <Investigation key={index} pack={pack} index={index}
     back={() => open(undefined)} next={() => open((index+1)%pack.cases.length)}/>
+  const done = pack?.cases.filter(item => best[JSON.stringify([pack.id, item.id])] != null).length
   return <section className="dl-stack">
     {children}
+    {pack && <span className="inline-block w-fit max-w-full rounded-full border border-(--border-strong) bg-(--soft) px-3 py-1 text-sm font-semibold text-(--text-primary)">
+      Đã giải <span className="font-lab-mono">{done}/{pack.cases.length}</span> mẫu
+    </span>}
     {failed ? <div role="alert">Không thể tải bộ lọ.{' '}
       <button type="button" className="panel" style={{ minHeight: 44, minWidth: 44, paddingInline: 14 }} onClick={() => retry(n => n + 1)}>Thử lại</button>
     </div> : !pack ? 'Đang tải bộ lọ…' : <>

@@ -48,6 +48,7 @@ export default function EquilibriumGame() {
       .catch(() => warn('Không thể đọc kỷ lục.'))
   }, [])
 
+  const done = pack?.systems.filter(item => best[JSON.stringify([pack.id, item.id])] != null).length
   async function save(score: number) {
     if (!pack || !system) return
     const key = JSON.stringify([pack.id, system.id])
@@ -69,6 +70,9 @@ export default function EquilibriumGame() {
           select(undefined)
         }}>{entry.title}</button>)}
     </div>}
+    {pack && <span className="inline-block w-fit max-w-full rounded-full border border-(--border-strong) bg-(--soft) px-3 py-1 text-sm font-semibold text-(--text-primary) mb-4">
+      Đã vượt <span className="font-lab-mono">{done}/{pack.systems.length}</span> hệ
+    </span>}
     {warning && <p role="alert">{warning}</p>}
     {system ? <Reactor system={system} slow={slow} save={save} exit={() => select(undefined)}/> :
       pack ? <>

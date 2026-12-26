@@ -56,7 +56,11 @@ function Lab({ pack }: { pack: ElectrochemPack }) {
       await progressStore.touchStudyDay('chem')
     } catch { warn('Không thể lưu đầy đủ tiến độ.') }
   }
+  const done = pack.cases.filter(c => best[key(c)] != null).length
   return <>
+    <span className="inline-block w-fit max-w-full rounded-full border border-(--border-strong) bg-(--soft) px-3 py-1 text-sm font-semibold text-(--text-primary)">
+      Đã hoàn thành <span className="font-lab-mono">{done}/{pack.cases.length}</span> bài
+    </span>
     <details>
       <summary>Bảng thế điện cực chuẩn E° · CTGDPT 2018</summary>
       <table><thead><tr><th>Cặp oxi hóa – khử</th><th>E° (V)</th></tr></thead>
