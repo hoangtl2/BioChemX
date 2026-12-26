@@ -264,3 +264,12 @@ git merge --ff-only overnight/2026-12-26-pack-expansion && git push origin main
   - Added Mock 04 Part III edge-case scoring test (`38`, `4,76`, `88,64`, `10,26`, `7`, `74,7`) in `src/domain/scoring/__tests__/examAudit.test.ts` -> **68/68 tests passing across 11 files**.
   - Re-ran full 100% Python + XML + KaTeX/mhchem audit across all packs & **21 valid SVGs** (`< 15 KB`, 0 violet, 0 KaTeX errors), `validate:data`, `typecheck`, `test`, `build` green, `/tmp` cleaned.
   - **Cycle 4 Totals:** Boss **5 exams / 196q (4 full 44q/20pt)** · Detective **4 packs / 24** · Impostor **4 packs / 24** · Domino **4 packs / 20** · Memory **4 packs / 11 decks (88 pairs)** · Electrochem **3 packs / 24** · Equilibrium **3 packs / 11 systems (132 turns)** · **21 SVGs**.
+- **Cycle 5 · Round 1 — Quick-Game Olympiad Expansion (Detective +6 → 30 & Impostor +6 → 30):**
+  - Nguồn: `original-hsg-creative` (bám sát xu hướng đề HSG Hóa 12 CTGDPT 2018 2025–2026: phổ IR–MS đồng phân, chuẩn độ hai nấc, động học Maxwell–Boltzmann, thế phối tử phức chất, chuẩn độ permanganate, biuret, điện phân Faraday).
+  - Kiểm toán: `dual-ai` (Codex CLI `gpt-6.3-astra` low + Gemini review độc lập + Python math/uniqueness/MS-spacing audit + 119 biểu thức KaTeX/mhchem `0` lỗi).
+  - Bổ sung `public/data/chem/detective/chem12-spectra-challenge.json` (`det-25`..`det-30`: Methyl benzoate, Formic acid, Propanal, Allyl alcohol, Benzyl alcohol, Benzoic acid — mỗi mẫu có phổ MS phân mảnh thực nghiệm căn khoảng cách ≥ 53 px, đã chuyển nhãn `<title>` mảnh MS sang Unicode chuẩn thay vì raw LaTeX).
+  - Bổ sung `public/data/chem/impostor/chem12-olympiad-traps-2.json` (`imp-25`..`imp-30`: chuẩn độ `Na₂CO₃/HCl` kèm `na2co3-hcl-titration-curve.svg`, xúc tác Maxwell–Boltzmann kèm `maxwell-boltzmann-catalyst.svg`, thế phối tử `[Fe(H₂O)₆]³⁺/SCN⁻`, chuẩn độ `Fe²⁺/KMnO₄`, phản ứng màu biuret dipeptide vs tripeptide, điện phân `CuSO₄` điện cực graphite trơ `m(Cu)=3,20 g` & pH giảm).
+  - `human-review-flags`:
+    1. `det-26` (Formic acid + nước bromine): phản ứng oxi hóa chậm $\ce{HCOOH + Br2 -> CO2 + 2HBr}$ thường dùng trong phân biệt HSG; giáo viên có thể rà lại diễn đạt nhiệt độ phòng nếu muốn nhấn mạnh đun nhẹ.
+    2. `det-29` (Benzyl alcohol): cả 6 thuốc thử đều không đổi màu rõ ở nhiệt độ thường — đây là chủ đích thiết kế để loại trừ đồng phân cresol (phản ứng NaOH/Br₂) và anisole (mất dải O–H trên IR).
+    3. `det-30` (Benzoic acid + $\ce{Cu(OH)2}$): ghi rõ ít tan trong nước lạnh nên chưa hòa tan kết tủa ngay ở nhiệt độ thường, tránh xung đột với thực hành lạnh.

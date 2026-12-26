@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-olympiad-traps-2",
+  "title": "Tìm lỗi sai • Sáu bẫy HSG hiện đại: Phức chất, Chuẩn độ & Phổ",
+  "topicTags": [
+    "Chuẩn độ",
+    "Động học hóa học",
+    "Phức chất",
+    "Peptide",
+    "Điện phân"
+  ],
+  "updatedAt": "2026-12-26",
+  "cases": [
+    {
+      "id": "imp-25",
+      "title": "Một đường cong, hai điểm tương đương",
+      "topic": "Chuẩn độ acid–base",
+      "problemPrompt": "Chuẩn độ 25,0 mL $\\ce{Na2CO3}$ 0,10 M bằng $\\ce{HCl}$ 0,10 M. Chọn chỉ thị nào để nhận biết từng điểm tương đương?",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Mẫu chứa 2,50 mmol $\\ce{CO3^2-}$. Mỗi ion này có thể nhận lần lượt hai proton.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Ở giai đoạn đầu, $\\ce{CO3^2- + H+ -> HCO3-}$. Khi thêm đủ 25,0 mL acid, pH xấp xỉ 8,34.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Phenolphthalein có khoảng chuyển màu từ pH 8,2 đến 10,0 nên báo trung hòa hoàn toàn ở 50,0 mL.",
+          "isImpostor": true,
+          "errorReason": "Điểm tương đương thứ hai có pH xấp xỉ 3,91, nằm trong khoảng chuyển màu của methyl orange (3,1–4,4). Khi đó phenolphthalein đã mất màu từ lâu.",
+          "correctStatement": "Dùng phenolphthalein ở 25,0 mL và methyl orange ở 50,0 mL.",
+          "fixOptions": [
+            "Dùng methyl orange ở cả hai điểm.",
+            "Dùng phenolphthalein ở 25,0 mL và methyl orange ở 50,0 mL.",
+            "Dùng methyl orange ở 25,0 mL và phenolphthalein ở 50,0 mL."
+          ],
+          "correctFixIndex": 1
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Ở giai đoạn sau, $\\ce{HCO3- + H+ -> CO2 + H2O}$. Tổng lượng acid cần dùng là 5,00 mmol.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Chọn chỉ thị theo bước nhảy pH quanh từng điểm tương đương.",
+      "images": [
+        "images/na2co3-hcl-titration-curve.svg"
+      ]
+    },
+    {
+      "id": "imp-26",
+      "title": "Đường cong hay ngưỡng năng lượng thay đổi?",
+      "topic": "Phân bố Maxwell–Boltzmann",
+      "problemPrompt": "Thêm chất xúc tác vào một hệ phản ứng thuận nghịch ở nhiệt độ không đổi. Phân bố động năng và vị trí cân bằng thay đổi thế nào?",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Diện tích dưới đường phân bố đã chuẩn hóa bằng 1.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Phần diện tích bên phải ngưỡng năng lượng hoạt hóa biểu thị tỉ lệ phân tử có động năng đạt hoặc vượt ngưỡng đó.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Chất xúc tác làm tăng động năng trung bình và chỉ tăng tốc phản ứng thuận nên cân bằng dịch về phía sản phẩm.",
+          "isImpostor": true,
+          "errorReason": "Nhiệt độ không đổi nên phân bố động năng giữ nguyên. Chất xúc tác tạo con đường phản ứng có năng lượng hoạt hóa thấp hơn cho cả hai chiều.",
+          "correctStatement": "Cả hai chiều đều nhanh hơn, vị trí cân bằng giữ nguyên.",
+          "fixOptions": [
+            "Chỉ phản ứng nghịch nhanh hơn.",
+            "Động năng trung bình tăng, hằng số cân bằng tăng.",
+            "Cả hai chiều đều nhanh hơn, vị trí cân bằng giữ nguyên."
+          ],
+          "correctFixIndex": 2
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Trên hình, ngưỡng năng lượng hoạt hóa thấp hơn ứng với phần diện tích bên phải lớn hơn.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Chất xúc tác giúp hệ đạt cân bằng nhanh hơn ở cùng nhiệt độ.",
+      "images": [
+        "images/maxwell-boltzmann-catalyst.svg"
+      ]
+    },
+    {
+      "id": "imp-27",
+      "title": "Điện tích giảm, iron có bị khử?",
+      "topic": "Thế phối tử",
+      "problemPrompt": "Xét cân bằng $\\ce{[Fe(H2O)6]^3+ + SCN- <=> [Fe(H2O)5(SCN)]^2+ + H2O}$. Xác định số oxi hóa của iron và số phối trí trong phức màu đỏ máu.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Trong phức ban đầu, sáu phối tử nước đều trung hòa nên iron có số oxi hóa +3.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Một phối tử $\\ce{H2O}$ được thay bằng một phối tử một càng $\\ce{SCN-}$.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Điện tích phức giảm từ 3+ xuống 2+ chứng tỏ $\\ce{Fe^3+}$ bị khử thành $\\ce{Fe^2+}$ và số phối trí giảm từ 6 xuống 5.",
+          "isImpostor": true,
+          "errorReason": "Gọi số oxi hóa của iron là $x$, ta có $x-1=2$. Năm phân tử nước và một ion thiocyanate cung cấp sáu nguyên tử cho liên kết với iron.",
+          "correctStatement": "Iron vẫn có số oxi hóa +3 và số phối trí 6.",
+          "fixOptions": [
+            "Iron vẫn có số oxi hóa +3 và số phối trí 6.",
+            "Iron có số oxi hóa +2 và số phối trí 6.",
+            "Iron có số oxi hóa +3 và số phối trí 5."
+          ],
+          "correctFixIndex": 0
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Tổng điện tích ở mỗi vế đều bằng 2+.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Tính số oxi hóa từ điện tích các phối tử và đếm nguyên tử liên kết trực tiếp với ion trung tâm."
+    },
+    {
+      "id": "imp-28",
+      "title": "Hệ số 5 nằm ở đâu?",
+      "topic": "Chuẩn độ oxi hóa – khử",
+      "problemPrompt": "Acid hóa 20,0 mL dung dịch $\\ce{FeSO4}$ bằng $\\ce{H2SO4}$ loãng. Chuẩn độ vừa hết 16,0 mL $\\ce{KMnO4}$ 0,020 M. Tính nồng độ mol ban đầu của $\\ce{FeSO4}$.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Dùng $\\ce{H2SO4}$ loãng vì ion chloride trong $\\ce{HCl}$ có thể bị permanganate oxi hóa.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Theo phương trình $\\ce{MnO4- + 5Fe^2+ + 8H+ -> Mn^2+ + 5Fe^3+ + 4H2O}$, lượng permanganate đã dùng là 0,32 mmol.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Số mol $\\ce{Fe^2+}$ bằng một phần năm số mol $\\ce{MnO4-}$, tức 0,064 mmol.",
+          "isImpostor": true,
+          "errorReason": "Mỗi ion $\\ce{MnO4-}$ nhận 5 electron, còn mỗi ion $\\ce{Fe^2+}$ nhường 1 electron. Vậy lượng $\\ce{Fe^2+}$ là $5\\times 0{,}32=1{,}60$ mmol, tương ứng $1{,}60\\times 10^{-3}$ mol.",
+          "correctStatement": "Lượng $\\ce{Fe^2+}$ là 1,60 mmol, nồng độ là 0,080 M.",
+          "fixOptions": [
+            "Lượng $\\ce{Fe^2+}$ là 0,32 mmol, nồng độ là 0,016 M.",
+            "Lượng $\\ce{Fe^2+}$ là 1,60 mmol, nồng độ là 0,080 M.",
+            "Lượng $\\ce{Fe^2+}$ là 0,064 mmol, nồng độ là 0,0032 M."
+          ],
+          "correctFixIndex": 1
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Để tính nồng độ ban đầu, chia số mol $\\ce{Fe^2+}$ cho thể tích mẫu ban đầu là 0,0200 L.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Một mol permanganate trong môi trường acid oxi hóa được năm mol iron(II)."
+    },
+    {
+      "id": "imp-29",
+      "title": "Thêm một gốc amino acid",
+      "topic": "Phản ứng màu biuret",
+      "problemPrompt": "Cho $\\ce{Cu(OH)2}$ mới kết tủa vào từng dung dịch Ala–Gly và Ala–Gly–Val trong môi trường kiềm. Mẫu nào cho màu tím đặc trưng?",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Ala–Gly là dipeptide có một liên kết peptide.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Ala–Gly–Val là tripeptide có hai liên kết peptide.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Cả hai mẫu đều tạo phức màu tím với copper(II) vì đều có liên kết peptide.",
+          "isImpostor": true,
+          "errorReason": "Phản ứng màu biuret của peptide cần ít nhất hai liên kết peptide trong cùng phân tử. Ala–Gly chỉ có một liên kết như vậy.",
+          "correctStatement": "Chỉ Ala–Gly–Val cho màu tím.",
+          "fixOptions": [
+            "Chỉ Ala–Gly cho màu tím.",
+            "Cả hai đều không cho màu tím.",
+            "Chỉ Ala–Gly–Val cho màu tím."
+          ],
+          "correctFixIndex": 2
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Trong hai mạch hở này, số liên kết peptide ít hơn số gốc amino acid một đơn vị.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Với peptide mạch hở, tripeptide là loại ngắn nhất cho màu tím biuret."
+    },
+    {
+      "id": "imp-30",
+      "title": "Khí nào thoát ra ở anode?",
+      "topic": "Điện phân dung dịch",
+      "problemPrompt": "Điện phân 200 mL $\\ce{CuSO4}$ 0,50 M bằng điện cực graphite trơ ở 1,93 A trong 5000 s. Cho $F=96500$ C/mol, nguyên tử khối của copper là 64 và hiệu suất dòng điện là 100%. Tính khối lượng copper và dự đoán sự thay đổi pH.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Lượng electron trao đổi là $It/F=0{,}10$ mol.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Ban đầu có 0,10 mol $\\ce{Cu^2+}$. Theo $\\ce{Cu^2+ + 2e- -> Cu}$, chỉ 0,050 mol $\\ce{Cu^2+}$ bị khử, thu được 3,20 g copper.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Tại anode graphite, $\\ce{SO4^2-}$ bị oxi hóa thành $\\ce{SO2}$ nên pH không đổi.",
+          "isImpostor": true,
+          "errorReason": "Chuyển từ sulfate thành $\\ce{SO2}$ sẽ làm số oxi hóa của sulfur giảm từ +6 xuống +4. Thực tế xảy ra quá trình $\\ce{2H2O -> O2 + 4H+ + 4e-}$, tạo 0,10 mol $\\ce{H+}$ theo phương trình và làm dung dịch tích lũy $\\ce{H2SO4}$.",
+          "correctStatement": "Nước bị oxi hóa tạo $\\ce{O2}$ và $\\ce{H+}$, pH giảm mạnh.",
+          "fixOptions": [
+            "Nước bị oxi hóa tạo $\\ce{O2}$ và $\\ce{H+}$, pH giảm mạnh.",
+            "Nước bị khử tạo $\\ce{H2}$, pH tăng.",
+            "Sulfate tạo $\\ce{O2}$, pH không đổi."
+          ],
+          "correctFixIndex": 0
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Sau điện phân, dung dịch còn 0,050 mol $\\ce{Cu^2+}$ nên vẫn có màu xanh.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Khi copper còn bám lên cathode và nước bị oxi hóa ở anode, dung dịch ngày càng acid."
+    }
+  ]
+}

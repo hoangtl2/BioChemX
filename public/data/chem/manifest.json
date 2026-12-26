@@ -48,6 +48,11 @@
       "id": "chem12-applied-pharma",
       "title": "Thám tử hóa học • Dược phẩm & Hữu cơ ứng dụng",
       "itemCount": 6
+    },
+    {
+      "id": "chem12-spectra-challenge",
+      "title": "Thám tử hóa học • Thử thách phổ IR–MS & Đồng phân",
+      "itemCount": 6
     }
   ],
   "impostorPacks": [
@@ -69,6 +74,11 @@
     {
       "id": "chem12-applied-traps",
       "title": "Tìm lỗi sai • Sáu bẫy thực tiễn & cơ chế HSG",
+      "itemCount": 6
+    },
+    {
+      "id": "chem12-olympiad-traps-2",
+      "title": "Tìm lỗi sai • Sáu bẫy HSG hiện đại: Phức chất, Chuẩn độ & Phổ",
       "itemCount": 6
     }
   ],
