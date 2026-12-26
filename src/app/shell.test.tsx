@@ -58,8 +58,16 @@ it('shows item totals and exam counts from the manifest alone', async () => {
   const request = vi.fn()
   vi.stubGlobal('fetch', request)
   render(<App/>)
+  const sum = (list?: Array<{ itemCount?: number }>) => (list ?? []).reduce((n, p) => n + (p.itemCount ?? 0), 0)
   expect(await screen.findAllByText(/· 44 câu/)).toHaveLength(2)
-  for (const label of ['12 mẫu chất', '12 hồ sơ', '10 chuỗi', '5 bộ thẻ', '12 bài tập', '5 hệ cân bằng']) {
+  for (const label of [
+    `${sum(manifest.detectivePacks)} mẫu chất`,
+    `${sum(manifest.impostorPacks)} hồ sơ`,
+    `${sum(manifest.dominoPacks)} chuỗi`,
+    `${sum(manifest.memoryPacks)} bộ thẻ`,
+    `${sum(manifest.electrochemPacks)} bài tập`,
+    `${sum(manifest.equilibriumPacks)} hệ cân bằng`,
+  ]) {
     expect(screen.getByText(label)).toBeTruthy()
   }
   expect(request).not.toHaveBeenCalled()

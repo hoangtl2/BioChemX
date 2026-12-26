@@ -28,6 +28,11 @@
       "id": "chem12-advanced",
       "title": "Thám tử hóa học • Sáu mẫu hữu cơ nâng cao",
       "itemCount": 6
+    },
+    {
+      "id": "chem12-olympiad",
+      "title": "Thám tử hóa học • Sáu mẫu hữu cơ Olympic HSG",
+      "itemCount": 6
     }
   ],
   "impostorPacks": [
@@ -39,6 +44,11 @@
     {
       "id": "chem12-advanced-traps",
       "title": "Tìm lỗi sai • Sáu bẫy HSG chuyên sâu",
+      "itemCount": 6
+    },
+    {
+      "id": "chem12-olympiad-traps",
+      "title": "Tìm lỗi sai • Sáu bẫy Olympic HSG",
       "itemCount": 6
     }
   ],

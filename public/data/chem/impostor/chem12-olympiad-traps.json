@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "subject": "chem",
+  "id": "chem12-olympiad-traps",
+  "title": "Tìm lỗi sai • Sáu bẫy Olympic HSG",
+  "topicTags": [
+    "Hóa hữu cơ",
+    "Điện hóa",
+    "Cân bằng hóa học",
+    "Chuẩn độ",
+    "Cấu tạo nguyên tử"
+  ],
+  "updatedAt": "2026-12-26",
+  "cases": [
+    {
+      "id": "imp-13",
+      "title": "Thủy phân aspirin trong kiềm dư",
+      "topic": "Ester",
+      "problemPrompt": "Đun nóng 1 mol aspirin \\ce{o-CH3COO-C6H4-COOH} với NaOH dư đến khi phản ứng hoàn toàn. Tính lượng NaOH phản ứng và lượng nước tạo thành.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Nhóm –COOH phản ứng với 1 mol NaOH, tạo 1 mol H₂O.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Thủy phân liên kết ester bằng 1 mol NaOH tạo sodium acetate và hợp chất có nhóm –OH phenol.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Aspirin không có sẵn –OH phenol nên tỉ lệ mol aspirin và NaOH phản ứng là 1 ∶ 2.",
+          "isImpostor": true,
+          "errorReason": "Nhóm –OH phenol vừa hình thành tiếp tục phản ứng với 1 mol NaOH dư.",
+          "correctStatement": "Tỉ lệ mol aspirin và NaOH phản ứng là 1 ∶ 3.",
+          "fixOptions": [
+            "Tỉ lệ mol aspirin và NaOH phản ứng là 1 ∶ 1.",
+            "Tỉ lệ mol aspirin và NaOH phản ứng là 1 ∶ 3.",
+            "Tỉ lệ mol aspirin và NaOH phản ứng là 1 ∶ 4."
+          ],
+          "correctFixIndex": 1
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Tổng cộng thu được hai muối hữu cơ và 2 mol H₂O.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Phương trình tổng quát là o-CH₃COO–C₆H₄–COOH + 3NaOH → CH₃COONa + o-NaO–C₆H₄–COONa + 2H₂O."
+    },
+    {
+      "id": "imp-14",
+      "title": "Hai diol cùng công thức phân tử",
+      "topic": "Alcohol",
+      "problemPrompt": "Cho dư từng alcohol vào hai ống nghiệm chứa cùng lượng nhỏ Cu(OH)₂ mới kết tủa ở nhiệt độ thường. Có thể phân biệt propane-1,2-diol và propane-1,3-diol không?",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Cả hai chất đều có công thức phân tử C₃H₈O₂.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Propane-1,2-diol có cấu tạo CH₃–CH(OH)–CH₂OH, còn propane-1,3-diol có cấu tạo HOCH₂–CH₂–CH₂OH.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Mỗi phân tử đều có hai nhóm –OH nên cả hai ống đều cho dung dịch xanh lam đậm.",
+          "isImpostor": true,
+          "errorReason": "Chỉ propane-1,2-diol có hai nhóm –OH trên hai carbon liền kề, thuận lợi cho sự tạo phức tan với copper(II) trong phép thử này.",
+          "correctStatement": "Chỉ propane-1,2-diol hòa tan kết tủa, tạo dung dịch xanh lam đậm.",
+          "fixOptions": [
+            "Chỉ propane-1,3-diol hòa tan kết tủa, tạo dung dịch xanh lam đậm.",
+            "Cả hai ống đều còn nguyên kết tủa.",
+            "Chỉ propane-1,2-diol hòa tan kết tủa, tạo dung dịch xanh lam đậm."
+          ],
+          "correctFixIndex": 2
+        }
+      ],
+      "takeaway": "Trong phép thử này, hãy xét vị trí tương đối của hai nhóm –OH trên mạch carbon."
+    },
+    {
+      "id": "imp-15",
+      "title": "Khi ion chloride vừa hết",
+      "topic": "Điện phân",
+      "problemPrompt": "Điện phân dung dịch chứa 0,03 mol CuSO₄ và 0,04 mol NaCl với điện cực trơ, có màng ngăn. Giả sử hiệu suất 100%, Cl⁻ bị oxi hóa trước nước và không có phản ứng phụ. Xét thời điểm ngay sau khi hết Cl⁻.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Tại anode, 2Cl⁻ → Cl₂ + 2e⁻. Khi hết Cl⁻, mạch ngoài đã chuyển 0,04 mol electron.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Tại cathode, Cu²⁺ + 2e⁻ → Cu. Để khử hết Cu²⁺ cần 0,06 mol electron.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Hai điện cực trao đổi cùng lượng electron nên H₂ và O₂ bắt đầu thoát ra đồng thời khi hết Cl⁻.",
+          "isImpostor": true,
+          "errorReason": "Khi đó mới có 0,02 mol Cu²⁺ bị khử. Còn 0,01 mol Cu²⁺ tiếp tục nhận electron trước nước.",
+          "correctStatement": "O₂ bắt đầu thoát ra ở anode, Cu vẫn bám ở cathode.",
+          "fixOptions": [
+            "O₂ bắt đầu thoát ra ở anode, Cu vẫn bám ở cathode.",
+            "H₂ bắt đầu thoát ra ở cathode, anode vẫn tạo Cl₂.",
+            "O₂ thoát ra ở anode, cathode ngừng nhận electron."
+          ],
+          "correctFixIndex": 0
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Khi mạch ngoài đã chuyển 0,06 mol electron, lượng O₂ tích lũy là (0,06 − 0,04)/4 = 0,005 mol.",
+          "isImpostor": false
+        }
+      ],
+      "takeaway": "Từ 0,04 đến 0,06 mol electron, anode thoát O₂ trong khi cathode vẫn có copper bám thêm."
+    },
+    {
+      "id": "imp-16",
+      "title": "Thêm argon vào hệ tổng hợp ammonia",
+      "topic": "Cân bằng hóa học",
+      "problemPrompt": "Hệ khí lí tưởng N₂(g) + 3H₂(g) ⇌ 2NH₃(g) đang cân bằng. Thêm Ar ở nhiệt độ không đổi trong hai thí nghiệm độc lập, lần lượt giữ nguyên thể tích và giữ nguyên áp suất toàn phần.",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Nhiệt độ không đổi nên hằng số cân bằng Kₚ không đổi.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Khi giữ nguyên thể tích, áp suất riêng phần của từng khí phản ứng không đổi nên cân bằng không chuyển dịch.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Khi giữ nguyên áp suất toàn phần, thể tích tăng. Ngay sau khi thêm Ar, mỗi áp suất riêng phần của N₂, H₂ và NH₃ đều giảm theo cùng hệ số k với 0 < k < 1.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Ar không tham gia phản ứng nên ở áp suất toàn phần không đổi, cân bằng cũng không chuyển dịch.",
+          "isImpostor": true,
+          "errorReason": "Trong Qₚ, tổng số mũ ở tử là 2 và ở mẫu là 4. Vì vậy Qₚ mới bằng Kₚ/k², lớn hơn Kₚ.",
+          "correctStatement": "Cân bằng chuyển dịch theo chiều nghịch, tạo thêm N₂ và H₂.",
+          "fixOptions": [
+            "Cân bằng chuyển dịch theo chiều thuận, tạo thêm NH₃.",
+            "Cân bằng chuyển dịch theo chiều nghịch, tạo thêm N₂ và H₂.",
+            "Cân bằng không chuyển dịch vì Kₚ không đổi."
+          ],
+          "correctFixIndex": 1
+        }
+      ],
+      "takeaway": "Ở áp suất toàn phần không đổi, thêm Ar làm hệ giãn nở. Cân bằng chuyển về phía có nhiều mol khí hơn."
+    },
+    {
+      "id": "imp-17",
+      "title": "Chỉ thị cho phép chuẩn độ acetic acid",
+      "topic": "Chuẩn độ acid–base",
+      "problemPrompt": "Chuẩn độ CH₃COOH 0,10 M bằng NaOH 0,10 M ở 25 °C. Cho Kₐ = 1,8 × 10⁻⁵. Chọn giữa methyl orange (pH 3,1–4,4) và phenolphthalein (pH 8,2–10,0).",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Tại điểm tương đương, thể tích dung dịch NaOH đã thêm bằng thể tích dung dịch acid ban đầu.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Nồng độ hình thức của sodium acetate lúc này là 0,050 M.",
+          "isImpostor": false
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Acid và base phản ứng vừa đủ nên pH tại điểm tương đương bằng 7,0.",
+          "isImpostor": true,
+          "errorReason": "CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻. Với Kᵦ = 10⁻¹⁴/Kₐ, suy ra [OH⁻] ≈ 5,3 × 10⁻⁶ M.",
+          "correctStatement": "pH tại điểm tương đương xấp xỉ 8,7.",
+          "fixOptions": [
+            "pH tại điểm tương đương xấp xỉ 5,3.",
+            "pH tại điểm tương đương xấp xỉ 9,9.",
+            "pH tại điểm tương đương xấp xỉ 8,7."
+          ],
+          "correctFixIndex": 2
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Methyl orange đổi màu khi acid vẫn còn nên giúp xác định chính xác điểm tương đương.",
+          "isImpostor": true,
+          "errorReason": "Methyl orange đổi màu quá sớm, khi dung dịch còn chứa lượng đáng kể CH₃COOH.",
+          "correctStatement": "Chọn phenolphthalein vì khoảng đổi màu nằm trong bước nhảy pH.",
+          "fixOptions": [
+            "Chọn phenolphthalein vì khoảng đổi màu nằm trong bước nhảy pH.",
+            "Chọn methyl orange vì dung dịch ban đầu có tính acid.",
+            "Hai chỉ thị cho cùng thể tích NaOH tại lúc đổi màu."
+          ],
+          "correctFixIndex": 0
+        }
+      ],
+      "takeaway": "Chọn chỉ thị có khoảng đổi màu nằm trong bước nhảy pH gần điểm tương đương."
+    },
+    {
+      "id": "imp-18",
+      "title": "Cấu hình electron của Cr và Fe³⁺",
+      "topic": "Cấu tạo nguyên tử",
+      "problemPrompt": "Viết cấu hình electron ở trạng thái cơ bản của nguyên tử chromium (Z = 24) và ion Fe³⁺ của iron (Z = 26).",
+      "timeLimitSec": 60,
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Bước 1",
+          "text": "Lõi [Ar] gồm 18 electron nên Cr có 6 electron ngoài lõi này.",
+          "isImpostor": false
+        },
+        {
+          "id": "s2",
+          "label": "Bước 2",
+          "text": "Điền đủ hai electron vào 4s trước 3d cho cấu hình cơ bản của Cr là [Ar]3d⁴4s².",
+          "isImpostor": true,
+          "errorReason": "Cr là ngoại lệ của thứ tự điền electron đơn giản. Cấu hình có phân lớp 3d bán bão hòa có năng lượng thấp hơn.",
+          "correctStatement": "Cr có cấu hình [Ar]3d⁵4s¹.",
+          "fixOptions": [
+            "Cr có cấu hình [Ar]3d⁵4s¹.",
+            "Cr có cấu hình [Ar]3d⁶.",
+            "Cr có cấu hình [Ar]3d⁴4s²."
+          ],
+          "correctFixIndex": 0
+        },
+        {
+          "id": "s3",
+          "label": "Bước 3",
+          "text": "Nguyên tử Fe có cấu hình [Ar]3d⁶4s². Ion Fe³⁺ có 23 electron.",
+          "isImpostor": false
+        },
+        {
+          "id": "s4",
+          "label": "Bước 4",
+          "text": "Phân lớp 3d được điền sau nên Fe mất ba electron 3d trước, tạo Fe³⁺ có cấu hình [Ar]3d³4s².",
+          "isImpostor": true,
+          "errorReason": "Fe mất hai electron 4s để tạo Fe²⁺, sau đó mất một electron 3d để tạo Fe³⁺.",
+          "correctStatement": "Fe³⁺ có cấu hình [Ar]3d⁵.",
+          "fixOptions": [
+            "Fe³⁺ có cấu hình [Ar]3d⁴4s¹.",
+            "Fe³⁺ có cấu hình [Ar]3d⁵.",
+            "Fe³⁺ có cấu hình [Ar]3d³4s²."
+          ],
+          "correctFixIndex": 1
+        }
+      ],
+      "takeaway": "Cr có phân lớp 3d bán bão hòa. Khi tạo cation từ Fe, electron 4s tách ra trước electron 3d."
+    }
+  ]
+}
