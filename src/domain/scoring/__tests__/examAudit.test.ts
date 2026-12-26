@@ -84,4 +84,25 @@ describe('shipped Bac Ninh Boss exams end-to-end audit', () => {
     expect(summary.correctCount).toBe(officialSample.questions.length)
     expect(summary.percentage).toBe(100)
   })
+
+  it('validates Mock 03 Part III comma decimals, exact integers, and boss-question uniqueness', () => {
+    const byId = new Map<string, BossQuestion>(fullExam3.questions.map((q) => [q.id, q]))
+    const trilinolein = byId.get('p3-q3') as ShortAnswerQuestion
+    const scrubber = byId.get('p3-q1') as ShortAnswerQuestion
+    const nylon = byId.get('p3-q6') as ShortAnswerQuestion
+
+    expect(gradeBossQuestion(trilinolein, '43,9', fullExam3.scoring).pointsEarned).toBe(0.5)
+    expect(gradeBossQuestion(trilinolein, '43.9', fullExam3.scoring).pointsEarned).toBe(0.5)
+    expect(gradeBossQuestion(trilinolein, '44.0', fullExam3.scoring).pointsEarned).toBe(0)
+    expect(gradeBossQuestion(scrubber, '88', fullExam3.scoring).pointsEarned).toBe(0.5)
+    expect(gradeBossQuestion(scrubber, '87', fullExam3.scoring).pointsEarned).toBe(0)
+    expect(gradeBossQuestion(nylon, '60', fullExam3.scoring).pointsEarned).toBe(0.5)
+
+    for (const exam of [fullExam, fullExam2, fullExam3, officialSample]) {
+      const ids = exam.questions.map((q) => q.id)
+      expect(new Set(ids).size).toBe(ids.length)
+      const assigned = exam.bosses.flatMap((b) => b.questionIds)
+      expect(new Set(assigned).size).toBe(ids.length)
+    }
+  })
 })
