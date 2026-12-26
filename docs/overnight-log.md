@@ -116,9 +116,24 @@ git switch main && git merge --ff-only overnight/2026-12-26 && git push origin m
 
 ## Expansion Status
 - [x] M1: Real item counts on `HomeHub` + multi-pack pill selectors in `ElectrochemGame` & `EquilibriumGame` — **COMPLETE** (`59/59` tests)
-- [ ] M2: HSG 12 provincial research + 6 new Olympiad/creative packs (`detective`, `impostor`, `domino`, `memory`, `electrochem`, `equilibrium`)
+- [x] M2: HSG 12 provincial research + 6 new Olympiad/creative packs (`detective`, `impostor`, `domino`, `memory`, `electrochem`, `equilibrium`) — **COMPLETE** (`61/61` tests, 100% dual-ai + Python + KaTeX audited)
 - [ ] M3: Expanded unit tests & Chromium QA (`/tmp/biochemx-qa`)
 - [ ] M4: Bounded 3-round enhancement loop
 
 ## Expansion Commit Log
 - **M1 (Real Counts & Multi-Pack Selectors):** Added validated optional `itemCount` to `PackEntry` / `manifest.json` / `scripts/validate-data.mjs`, updated `HomeHub.tsx` to display real counts (`12 mẫu chất`, `12 hồ sơ`, `10 chuỗi`, `5 bộ thẻ`, `12 bài tập`, `5 hệ cân bằng`, `· 44 câu`) without extra JSON fetches, added accessible pill-bar multi-pack selectors in `ElectrochemGame` & `EquilibriumGame`, and added 3 unit tests (`59/59` passing).
+- `ca8f11a` **M2.1 Olympiad Detective & Impostor Packs (`original-hsg-creative` | `dual-ai`):**
+  - `detective/chem12-olympiad.json` (+6 cases `det-13`..`det-18`: Salicylic acid, Methyl methacrylate, Glutamic acid, Lysine, Acetophenone, Phenyl acetate -> **18 total samples**).
+  - `impostor/chem12-olympiad-traps.json` (+6 trap cases `imp-13`..`imp-18`: Aspirin 1:3 NaOH, propane-1,2-diol vs 1,3-diol, CuSO₄+NaCl electrolysis timing, inert Ar constant P vs V, AcOH titration indicator pH 8.7, Cr & Fe³⁺ electron configs -> **18 total traps**).
+- `e6a8cc1` **M2.2 Olympiad Domino & Memory Packs (`original-hsg-creative` | `dual-ai`):**
+  - `domino/chem12-olympiad-chains.json` (+5 chains / 21 steps / 42 traps -> **15 total Domino chains**: Cumene→Picric acid, Phenol→Aspirin→2 salts, Starch→Maltose→Calcium gluconate, Ethylene→PET→recycling, Iron oxidation-state redox).
+  - `memory/chem12-olympiad-cards.json` (+3 decks / 24 pairs -> **8 decks / 64 total pairs**: 3d transition-metal complexes, Applied pharma & industry, HSG catalysts & conditions).
+- *(this commit)* **M2.3 Olympiad Electrochem & Equilibrium Packs (`original-hsg-creative` | `dual-ai`):**
+  - `electrochem/chem12-olympiad-cells.json` (+6 cases -> **18 total Electrochem cases**: Al–Ag `2.475 V`, Zn–Fe sacrificial `0.323 V`, Ni–Ag 4-electrode `1.056 V`, CuCl₂ inert, CuSO₄+NaCl anode switch, Copper electroplating active Cu anode).
+  - `equilibrium/chem12-olympiad-lechatelier.json` (+3 systems / 36 turns -> **8 systems / 96 total Le Chatelier turns**: Methanol synthesis, Water–Gas Shift `Δn=0`, Thermochromic `[Co(H₂O)₆]²⁺ + 4Cl⁻ ⇌ [CoCl₄]²⁻ + 6H₂O` pink↔blue aqueous complex).
+  - Added audit unit tests for both packs (`61/61` tests passing).
+
+### Expansion `human-review-flags`
+1. **`det-13` (Salicylic acid + `Br₂` water):** Decolorizes bromine water and forms white precipitate (bromination / decarboxylative 2,4,6-tribromophenol under excess bromine water).
+2. **`memory/chem12-olympiad-cards.json` `fe-aqua-iii`:** Clarifies pure `[Fe(H₂O)₆]³⁺` is pale violet while typical yellow-brown aqueous Fe(III) color comes from partial hydrolysis.
+3. **`equilibrium/chem12-olympiad-lechatelier.json` `cobalt-complex` (`ethanol` turn):** Explicitly states constant initial ion activities so decreasing water activity shifts cleanly toward blue `[CoCl₄]²⁻`.

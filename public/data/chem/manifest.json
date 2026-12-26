@@ -91,6 +91,11 @@
       "id": "chem12-cells",
       "title": "Pin điện và điện phân",
       "itemCount": 12
+    },
+    {
+      "id": "chem12-olympiad-cells",
+      "title": "Pin điện & điện phân nâng cao Olympic",
+      "itemCount": 6
     }
   ],
   "equilibriumPacks": [
@@ -98,6 +103,11 @@
       "id": "chem12-lechatelier",
       "title": "Chuyển dịch cân bằng hóa học",
       "itemCount": 5
+    },
+    {
+      "id": "chem12-olympiad-lechatelier",
+      "title": "Cân bằng công nghiệp & phức chất đổi màu",
+      "itemCount": 3
     }
   ]
 }

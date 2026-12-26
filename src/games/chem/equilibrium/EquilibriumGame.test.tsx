@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import katex from 'katex'
 import data from '../../../../public/data/chem/equilibrium/chem12-lechatelier.json'
+import olympiad from '../../../../public/data/chem/equilibrium/chem12-olympiad-lechatelier.json'
 import type { EquilibriumPack } from '../../../domain/schemas'
 import { contentRepository, progressStore } from '../../../services'
 import EquilibriumGame from './EquilibriumGame'
@@ -88,4 +89,22 @@ it('leaves the active reactor when switching packs', async () => {
   expect(screen.getByRole('button', { name: second.title, pressed: true })).toBeTruthy()
   expect(screen.queryByRole('progressbar')).toBeNull()
   expect(screen.getByRole('switch')).toBeTruthy()
+})
+
+it('audits all 36 Olympic shifts and renders each reaction and enthalpy', () => {
+  const advanced = olympiad as EquilibriumPack
+  expect(advanced.systems.map(s => [s.id, s.deltaNGas, s.enthalpyType, s.deltaH,
+    s.turns.map(t => t.direction[0]).join('')])).toEqual([
+    ['methanol', -2, 'exothermic', '\\Delta_r H^\\circ = -91\\text{ kJ}', 'bffbnfnfbbfb'],
+    ['water-gas-shift', 0, 'exothermic', '\\Delta_r H^\\circ = -41\\text{ kJ}', 'bfnnnnffbbfb'],
+    ['cobalt-complex', 0, 'endothermic', '\\Delta_r H^\\circ > 0', 'fbffbbfnnffb'],
+  ])
+  for (const s of advanced.systems) {
+    expect(s.timePerTurnSec).toBe(6)
+    expect(s.lives).toBe(3)
+    expect(s.turns).toHaveLength(12)
+    expect(s.equation).toMatch(/^\\ce\{.+<=>.+\}$/)
+    katex.renderToString(s.equation)
+    katex.renderToString(s.deltaH)
+  }
 })

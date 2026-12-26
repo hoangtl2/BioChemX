@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import data from '../../../../public/data/chem/electrochem/chem12-cells.json'
+import olympiad from '../../../../public/data/chem/electrochem/chem12-olympiad-cells.json'
 import type { ElectrochemPack } from '../../../domain/schemas'
 import { contentRepository, progressStore } from '../../../services'
 import ElectrochemGame from './ElectrochemGame'
@@ -95,4 +96,33 @@ it('starts a fresh experiment when switching packs with matching case ids', asyn
   expect(within(group).getByRole('button', { pressed: true }).textContent).toBe(second.title)
   expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('')
   expect(screen.getAllByRole('combobox')).toHaveLength(4)
+})
+
+it('audits Olympic electrode choices, voltages and discharge products', () => {
+  const advanced = olympiad as ElectrochemPack
+  expect(advanced.standardPotentials).toEqual(pack.standardPotentials)
+  expect(advanced.cases).toHaveLength(6)
+  const pins = advanced.cases.filter(c => c.mode === 'galvani')
+  expect(pins.map(c => [c.id, c.couples.map(p => p.id), c.targetAnodeId, c.targetCathodeId, c.targetVoltage])).toEqual([
+    ['al-ag', ['zn', 'ag', 'al'], 'al', 'ag', 2.475],
+    ['zn-fe', ['fe', 'zn'], 'zn', 'fe', 0.323],
+    ['pb-ag', ['ni', 'pb', 'cu', 'ag'], 'ni', 'ag', 1.056],
+  ])
+  for (const c of pins) {
+    expect(c.targetElectronDir).toBe('left_to_right')
+    expect(c.saltBridge).toEqual({ cation: 'K⁺', anion: 'NO₃⁻' })
+    const potentials = c.couples.map(p => p.e0)
+    expect(c.targetVoltage).toBeCloseTo(Math.max(...potentials) - Math.min(...potentials), 3)
+  }
+  const baths = advanced.cases.filter(c => c.mode === 'electrolysis')
+  expect(baths.map(c => [c.id, c.electrodeType, c.productQuestion.correctIndex])).toEqual([
+    ['cucl2-inert', 'inert', 1],
+    ['cuso4-nacl-mix', 'inert', 0],
+    ['copper-plating', 'active_cu', 2],
+  ])
+  for (const c of baths) {
+    const first = c.electrodeType === 'active_cu' ? '\\ce{Cu (anode tan)}' : '\\ce{Cl-}'
+    expect(c.anodeOrder).toEqual([first, '\\ce{H2O}'])
+    expect(c.cathodeOrder).toEqual(['\\ce{Cu^2+}', '\\ce{H2O}'])
+  }
 })

@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "id": "chem12-olympiad-cells",
+  "title": "Pin điện & điện phân nâng cao Olympic",
+  "subject": "chem",
+  "topicTags": [
+    "Điện hóa"
+  ],
+  "updatedAt": "2026-12-26",
+  "standardPotentials": [
+    {
+      "couple": "Mg²⁺/Mg",
+      "e0": -2.356
+    },
+    {
+      "couple": "Al³⁺/Al",
+      "e0": -1.676
+    },
+    {
+      "couple": "Zn²⁺/Zn",
+      "e0": -0.763
+    },
+    {
+      "couple": "Fe²⁺/Fe",
+      "e0": -0.44
+    },
+    {
+      "couple": "Ni²⁺/Ni",
+      "e0": -0.257
+    },
+    {
+      "couple": "Pb²⁺/Pb",
+      "e0": -0.126
+    },
+    {
+      "couple": "2H⁺/H₂",
+      "e0": 0
+    },
+    {
+      "couple": "Cu²⁺/Cu",
+      "e0": 0.34
+    },
+    {
+      "couple": "Fe³⁺/Fe²⁺",
+      "e0": 0.771
+    },
+    {
+      "couple": "Ag⁺/Ag",
+      "e0": 0.799
+    },
+    {
+      "couple": "Au³⁺/Au",
+      "e0": 1.52
+    }
+  ],
+  "cases": [
+    {
+      "id": "al-ag",
+      "title": "Chọn giữa Al và Zn",
+      "prompt": "Lắp pin có suất điện động chuẩn lớn nhất. Đặt anode bên trái, xác định chiều chuyển động của electron và các ion cầu muối rồi tính E°pin.",
+      "mode": "galvani",
+      "couples": [
+        {
+          "id": "zn",
+          "metal": "Zn",
+          "couple": "Zn²⁺/Zn",
+          "e0": -0.763
+        },
+        {
+          "id": "ag",
+          "metal": "Ag",
+          "couple": "Ag⁺/Ag",
+          "e0": 0.799
+        },
+        {
+          "id": "al",
+          "metal": "Al",
+          "couple": "Al³⁺/Al",
+          "e0": -1.676
+        }
+      ],
+      "saltBridge": {
+        "cation": "K⁺",
+        "anion": "NO₃⁻"
+      },
+      "targetAnodeId": "al",
+      "targetCathodeId": "ag",
+      "targetElectronDir": "left_to_right",
+      "targetVoltage": 2.475,
+      "explanation": "Al có thế khử chuẩn thấp hơn Zn nên ghép Al với Ag cho suất điện động lớn hơn. Electron đi từ Al sang Ag qua dây dẫn. NO₃⁻ đi về anode, K⁺ về cathode. E°pin = 0,799 − (−1,676) = 2,475 V."
+    },
+    {
+      "id": "zn-fe",
+      "title": "Lớp Zn bảo vệ thép",
+      "prompt": "Lắp pin có suất điện động chuẩn lớn nhất. Đặt anode bên trái, xác định chiều chuyển động của electron và các ion cầu muối rồi tính E°pin.",
+      "mode": "galvani",
+      "couples": [
+        {
+          "id": "fe",
+          "metal": "Fe",
+          "couple": "Fe²⁺/Fe",
+          "e0": -0.44
+        },
+        {
+          "id": "zn",
+          "metal": "Zn",
+          "couple": "Zn²⁺/Zn",
+          "e0": -0.763
+        }
+      ],
+      "saltBridge": {
+        "cation": "K⁺",
+        "anion": "NO₃⁻"
+      },
+      "targetAnodeId": "zn",
+      "targetCathodeId": "fe",
+      "targetElectronDir": "left_to_right",
+      "targetVoltage": 0.323,
+      "explanation": "Zn dễ bị oxi hóa hơn Fe. Khi lớp mạ bị xước trong môi trường điện li, Zn đóng vai trò anode hi sinh, bảo vệ phần thép lộ ra. Electron đi từ Zn sang Fe qua dây dẫn. NO₃⁻ đi về anode, K⁺ về cathode. E°pin = −0,440 − (−0,763) = 0,323 V."
+    },
+    {
+      "id": "pb-ag",
+      "title": "Chọn hai trong bốn điện cực",
+      "prompt": "Lắp pin có suất điện động chuẩn lớn nhất. Đặt anode bên trái, xác định chiều chuyển động của electron và các ion cầu muối rồi tính E°pin.",
+      "mode": "galvani",
+      "couples": [
+        {
+          "id": "ni",
+          "metal": "Ni",
+          "couple": "Ni²⁺/Ni",
+          "e0": -0.257
+        },
+        {
+          "id": "pb",
+          "metal": "Pb",
+          "couple": "Pb²⁺/Pb",
+          "e0": -0.126
+        },
+        {
+          "id": "cu",
+          "metal": "Cu",
+          "couple": "Cu²⁺/Cu",
+          "e0": 0.34
+        },
+        {
+          "id": "ag",
+          "metal": "Ag",
+          "couple": "Ag⁺/Ag",
+          "e0": 0.799
+        }
+      ],
+      "saltBridge": {
+        "cation": "K⁺",
+        "anion": "NO₃⁻"
+      },
+      "targetAnodeId": "ni",
+      "targetCathodeId": "ag",
+      "targetElectronDir": "left_to_right",
+      "targetVoltage": 1.056,
+      "explanation": "Ni có thế khử chuẩn thấp hơn cả Pb và Cu. Ghép Pb với Ag chỉ cho 0,925 V. Electron đi từ Ni sang Ag qua dây dẫn. NO₃⁻ đi về anode, K⁺ về cathode. E°pin = 0,799 − (−0,257) = 1,056 V."
+    },
+    {
+      "id": "cucl2-inert",
+      "title": "Điện phân copper(II) chloride",
+      "mode": "electrolysis",
+      "electrolyte": "CuCl₂(aq)",
+      "electrodeType": "inert",
+      "prompt": "Dùng hai điện cực graphite trơ. Coi Cl₂ thoát hết khỏi dung dịch. Xếp thứ tự phóng điện ở mỗi cực.",
+      "cathodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Cu^2+}"
+      ],
+      "cathodeOrder": [
+        "\\ce{Cu^2+}",
+        "\\ce{H2O}"
+      ],
+      "anodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Cl-}"
+      ],
+      "anodeOrder": [
+        "\\ce{Cl-}",
+        "\\ce{H2O}"
+      ],
+      "productQuestion": {
+        "prompt": "Ban đầu, sản phẩm ở cathode và anode lần lượt là gì? Màu xanh của dung dịch thay đổi thế nào?",
+        "options": [
+          "Cu và O₂, màu nhạt dần",
+          "Cu và Cl₂, màu nhạt dần",
+          "H₂ và Cl₂, màu không đổi"
+        ],
+        "correctIndex": 1
+      },
+      "explanation": "Cu²⁺ nhận electron tạo Cu nên màu xanh nhạt dần. Đồng thời, Cl⁻ nhường electron tạo Cl₂. Khi cả hai ion hết, nước bị điện phân."
+    },
+    {
+      "id": "cuso4-nacl-mix",
+      "title": "Đổi khí ở anode",
+      "mode": "electrolysis",
+      "electrolyte": "CuSO₄(aq) + NaCl(aq)",
+      "electrodeType": "inert",
+      "prompt": "Dùng hai điện cực graphite trơ và màng ngăn. Số mol NaCl nhỏ hơn hai lần số mol CuSO₄. Xếp thứ tự phóng điện ở mỗi cực.",
+      "cathodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Cu^2+}",
+        "\\ce{Na+}"
+      ],
+      "cathodeOrder": [
+        "\\ce{Cu^2+}",
+        "\\ce{H2O}"
+      ],
+      "anodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Cl-}",
+        "\\ce{SO4^2-}"
+      ],
+      "anodeOrder": [
+        "\\ce{Cl-}",
+        "\\ce{H2O}"
+      ],
+      "productQuestion": {
+        "prompt": "Ngay khi hết Cl⁻ mà vẫn còn Cu²⁺, hiện tượng nào xảy ra?",
+        "options": [
+          "Cu vẫn bám ở cathode, O₂ bắt đầu thoát ở anode",
+          "H₂ thoát ở cathode, Cl₂ vẫn thoát ở anode",
+          "H₂ và O₂ cùng bắt đầu thoát ra"
+        ],
+        "correctIndex": 0
+      },
+      "explanation": "Cứ 2 mol Cl⁻ bị oxi hóa thì 1 mol Cu²⁺ bị khử. Khi hết Cl⁻, nước bắt đầu bị oxi hóa tạo O₂. Cu²⁺ còn dư tiếp tục nhận electron tạo Cu."
+    },
+    {
+      "id": "copper-plating",
+      "title": "Mạ đồng",
+      "mode": "electrolysis",
+      "electrolyte": "CuSO₄(aq) + H₂SO₄(aq)",
+      "electrodeType": "active_cu",
+      "prompt": "Dùng anode bằng Cu. Nếu Cu tan hết, dây dẫn trơ vẫn tiếp xúc với dung dịch. Theo mô hình của bài, dùng H₂O để biểu diễn nguồn tạo H₂ sau khi hết Cu²⁺. Xếp thứ tự phóng điện ở mỗi cực.",
+      "cathodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Cu^2+}"
+      ],
+      "cathodeOrder": [
+        "\\ce{Cu^2+}",
+        "\\ce{H2O}"
+      ],
+      "anodeCandidates": [
+        "\\ce{H2O}",
+        "\\ce{Cu (anode tan)}",
+        "\\ce{SO4^2-}"
+      ],
+      "anodeOrder": [
+        "\\ce{Cu (anode tan)}",
+        "\\ce{H2O}"
+      ],
+      "productQuestion": {
+        "prompt": "Phải nối vật kim loại cần mạ vào đâu?",
+        "options": [
+          "Anode (cực dương)",
+          "Để vật ngập trong dung dịch, không nối nguồn",
+          "Cathode (cực âm)"
+        ],
+        "correctIndex": 2
+      },
+      "explanation": "Vật cần mạ nhận electron từ cực âm. Cu²⁺ + 2e⁻ → Cu tạo lớp mạ trên vật. Anode tan theo phản ứng Cu → Cu²⁺ + 2e⁻, bù lại lượng Cu²⁺ đã bị khử. Trong môi trường acid, H⁺ có thể nhận electron tạo H₂."
+    }
+  ]
+}
